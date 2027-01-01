@@ -25,7 +25,7 @@ npm run build
 1. Create a Cloudflare Pages project and connect this repository.
 2. Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`.
 3. Set `SITE_URL` to the actual deployed HTTPS URL in GitHub Actions Variables and Cloudflare environment variables.
-4. Add `GEMINI_API_KEY` as a GitHub Actions Secret. Optional: `GEMINI_MODEL` as a variable (default: `gemini-2.5-flash`).
+4. Add `GEMINI_API_KEY` as a GitHub Actions Secret. Optional: `GEMINI_MODEL` as a variable (default: `gemini-3.5-flash-lite`).
 5. Run the **Automated editorial publishing** workflow manually once to test. Scheduled runs need no laptop to stay on.
 
 ## Configure before public launch
