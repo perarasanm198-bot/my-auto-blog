@@ -1,0 +1,24 @@
+name: Search Console learning report
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/gsc-report.csv'
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run learn
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if ! git diff --cached --quiet; then git commit -m "report: update GSC learning signals" && git push; fi
