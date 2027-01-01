@@ -1,0 +1,8 @@
+{
+  "rules": [
+    "Explain who a tool is for and who should avoid it.",
+    "Separate verified facts from editorial judgement; link primary sources when available.",
+    "Include practical setup steps, meaningful trade-offs and realistic alternatives."
+  ],
+  "bannedFiller": ["In today's fast-paced digital world", "game-changer", "revolutionary", "unlock the power", "leverage cutting-edge"]
+}
