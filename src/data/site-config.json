@@ -1,0 +1,15 @@
+{
+  "brand": "TechFind360",
+  "tagline": "Clear-eyed guides to AI tools and automation.",
+  "description": "Independent, practical guides to AI tools, workflows and software for freelancers and small businesses.",
+  "siteUrl": "https://techfind360.pages.dev",
+  "author": "TechFind360 Editorial",
+  "email": "",
+  "social": { "x": "", "linkedin": "", "youtube": "" },
+  "newsletter": { "provider": "Beehiiv", "url": "NEWSLETTER_SIGNUP_URL" },
+  "products": { "digitalProductUrl": "DIGITAL_PRODUCT_URL" },
+  "affiliateDisclosure": "Some links may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you. We only recommend tools we believe are useful.",
+  "affiliateCatalog": [
+    { "name": "Replace with a tool you have tested", "url": "AFFILIATE_URL", "note": "Add a genuine affiliate URL after approval." }
+  ]
+}
