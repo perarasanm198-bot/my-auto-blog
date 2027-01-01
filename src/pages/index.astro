@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const guides = (await getCollection('guides', ({data}) => !data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const featured = guides.slice(0,6);
+---
+<Base title="Practical AI tools and automation guides" description="Independent guides to AI tools, automation workflows and software for freelancers and small businesses.">
+<div class="wrap"><section class="hero"><div class="eyebrow">Independent guides · Built for practical work</div><h1>Make AI useful.<br/>Skip the noise.</h1><p>Clear, practical guides to AI tools, automation and software — so you can choose wisely and get real work done.</p><a class="button" href="/guides/">Explore the guides ↗</a></section>
+<div class="section-head"><div><div class="eyebrow">The library</div><h2>Latest field notes</h2></div><a href="/guides/">All guides →</a></div>
+<div class="grid">{featured.map((post)=><a class="article-card" href={`/guides/${post.id}/`}><div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div><h3>{post.data.title}</h3><p>{post.data.description}</p><span class="read">Read guide ↗</span></a>)}</div>
+<section class="band" id="compare"><div class="eyebrow">A better way to choose</div><h2>Compare the workflow, not the hype.</h2><p>Look at real trade-offs, setup effort and who each tool is actually for.</p><a class="button" href="/guides/">Browse comparisons ↗</a></section></div>
+</Base>
