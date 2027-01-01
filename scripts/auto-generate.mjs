@@ -9,7 +9,7 @@ const topic=queue.find(x=>x.status==='queued'&&!existing.has(x.slug));
 if(!topic){console.log('No queued topic remains.');process.exit(0);}
 const key=process.env.GEMINI_API_KEY;
 if(!key){console.log('GEMINI_API_KEY is not configured; safely skipping generation.');process.exit(0);}
-const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
 const prompt=`Write a genuinely useful, balanced editorial guide in Markdown for TechFind360.
 Topic: ${topic.titleIdea}
 Primary keyword: ${topic.keyword}
