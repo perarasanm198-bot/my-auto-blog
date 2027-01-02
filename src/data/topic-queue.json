@@ -59,7 +59,7 @@
     "intent": "comparison",
     "category": "Comparisons",
     "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
+    "status": "published",
     "seededAt": "2027-01-02T00:00:00.000Z",
     "researchDate": "2027-01-02",
     "researchNotes": [
@@ -88,7 +88,8 @@
         "source": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case"
       }
     ],
-    "editorialAngle": "A fair buyer's guide for non-technical teams comparing a managed AI teammate with a more technical, customizable automation platform. No unsupported head-to-head benchmark and no claim that self-hosting has zero cost."
+    "editorialAngle": "A fair buyer's guide for non-technical teams comparing a managed AI teammate with a more technical, customizable automation platform. No unsupported head-to-head benchmark and no claim that self-hosting has zero cost.",
+    "publishedAt": "2027-01-02T10:13:42.102Z"
   },
   {
     "slug": "small-agency-client-onboarding-automation",
