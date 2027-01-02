@@ -53,6 +53,7 @@ jobs:
 
       - name: Refresh existing Dev.to articles with the new cover and inline posters
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
