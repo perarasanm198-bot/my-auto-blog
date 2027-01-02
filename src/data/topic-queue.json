@@ -48,8 +48,9 @@
     "intent": "comparison",
     "category": "Comparisons",
     "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
+    "status": "published",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "publishedAt": "2027-01-02T09:24:47.848Z"
   },
   {
     "slug": "lindy-ai-review-2027",

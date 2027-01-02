@@ -25,6 +25,14 @@
       "sha256": "4d5ebc1131954c3bef0fe81fbd6e25c87befddabb0f0b37b410a65bc14c8e5d3"
     },
     {
+      "source": "/images/diagrams/gumloop-vs-make-vs-zapier-10000-ai-tasks-flow.svg",
+      "output": "/images/png/diagrams/gumloop-vs-make-vs-zapier-10000-ai-tasks-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 95312,
+      "sha256": "9662228c081768bf6530425fdbd10a6fdb0df5411a21b4d769de5229c711b51b"
+    },
+    {
       "source": "/images/diagrams/n8n-vs-make-vs-zapier-ai-automation-flow.svg",
       "output": "/images/png/diagrams/n8n-vs-make-vs-zapier-ai-automation-flow.png",
       "width": 1200,
