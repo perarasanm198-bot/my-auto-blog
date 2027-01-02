@@ -5,7 +5,7 @@
         "status": "published",
         "id": 5437946,
         "url": "https://dev.to/perarasanm198bot/best-relayapp-alternatives-in-2027-gumloop-vs-n8n-vs-lindy-21o2",
-        "at": "2027-01-02T10:12:53.234Z",
+        "at": "2027-01-02T10:15:55.134Z",
         "synced": true
       }
     },
@@ -14,7 +14,7 @@
         "status": "published",
         "id": 5437990,
         "url": "https://dev.to/perarasanm198bot/n8n-vs-make-vs-zapier-which-automation-tool-fits-a-small-business-4b6n",
-        "at": "2027-01-02T10:12:55.554Z",
+        "at": "2027-01-02T10:15:57.628Z",
         "synced": true
       }
     },
@@ -23,7 +23,7 @@
         "status": "published",
         "id": 5438489,
         "url": "https://dev.to/perarasanm198bot/what-are-mcp-servers-plain-english-guide-5-best-free-setups-37mh",
-        "at": "2027-01-02T10:12:56.721Z",
+        "at": "2027-01-02T10:15:58.880Z",
         "synced": true
       }
     },
@@ -31,14 +31,14 @@
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T10:12:53.046Z"
+        "at": "2027-01-02T10:15:54.985Z"
       }
     },
     "best-free-ai-tools-for-freelancers": {
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T10:12:53.047Z"
+        "at": "2027-01-02T10:15:54.986Z"
       }
     },
     "gumloop-vs-make-vs-zapier-10000-ai-tasks": {
@@ -46,8 +46,15 @@
         "status": "published",
         "id": 5438585,
         "url": "https://dev.to/perarasanm198bot/gumloop-vs-makecom-vs-zapier-real-monthly-cost-for-10000-ai-tasks-5k9",
-        "at": "2027-01-02T10:12:54.394Z",
+        "at": "2027-01-02T10:15:56.418Z",
         "synced": true
+      }
+    },
+    "lindy-ai-review-2027": {
+      "devto": {
+        "status": "skipped",
+        "reason": "no_existing_published_article_found_no_duplicate_created",
+        "at": "2027-01-02T10:15:56.418Z"
       }
     }
   }
