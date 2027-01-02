@@ -84,7 +84,7 @@ if (apiKey) {
   for (const candidate of (Array.isArray(aiIdeas.newRules) ? aiIdeas.newRules : [])) {
     const rule = String(candidate).trim();
     const key = rule.toLowerCase();
-    if (rule && !existing.has(key) && addedRules.length < 2) {
+    if (rule && highCtr.length > 0 && !existing.has(key) && addedRules.length < 2) {
       addedRules.push(rule);
       existing.add(key);
     }
