@@ -1,18 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import config from '../data/site-config.json';
+const editorialEmail = config.email;
 ---
-<Base title="Privacy" description="How TechFind360 handles website visits and links to third-party services.">
-  <div class="wrap"><article class="article"><h1>Privacy</h1><div class="prose">
-    <p>This page describes the current TechFind360 website. It should be reviewed whenever new analytics, advertising, newsletter, comment or form services are enabled.</p>
-    <h2>Information and website hosting</h2>
-    <p>TechFind360 does not currently offer an account, comment system or first-party newsletter signup form. Like most websites, the hosting provider may process technical request information such as IP address, browser details and requested pages to deliver and protect the site. Refer to the hosting provider's privacy information for its handling of this data.</p>
-    <h2>Third-party links</h2>
-    <p>Our pages may link to external websites, including software providers and affiliate partners. When you visit those websites, they may use cookies or collect information under their own policies. We do not control their data practices.</p>
-    <h2>Cookies, analytics and advertising</h2>
-    <p>We will update this notice before enabling analytics, advertising pixels, embedded forms or other tracking services. Any consent requirements will be addressed before those services are activated.</p>
-    <h2>Contact</h2>
-    <p>For privacy-related questions, see our <a href="/contact/">contact page</a>. Public contact details will be added when the editorial contact channel is active.</p>
-    <p><small>Last updated: January 2, 2027.</small></p>
-  </div></article></div>
+<Base title="Privacy policy" description="How TechFind360 handles website visits, cookies, analytics and third-party services.">
+  <div class="wrap"><article class="article">
+    <div class="eyebrow">Legal</div><h1>Privacy policy</h1>
+    <div class="prose">
+      <p>This policy describes the current TechFind360 website and the information that may be processed when you visit it. We will update this page when we introduce new services or change our data practices.</p>
+      <h2>Website hosting and security</h2>
+      <p>TechFind360 is delivered through Cloudflare Pages. The hosting and security provider may process technical request data, including IP address, browser and device information, requested URLs, timestamps and security events, to deliver, protect and troubleshoot the website. Refer to Cloudflare's privacy materials for details about its processing.</p>
+      <h2>Forms, accounts and communications</h2>
+      <p>The site does not currently offer user accounts, comments or a first-party sign-up form. When you email us, your message and contact details are processed by your email provider and ours so we can respond and handle the enquiry.</p>
+      <h2>Cookies, analytics and advertising</h2>
+      <p>The current site does not intentionally set first-party advertising cookies. Hosting or security features may use essential technologies to operate the service. If analytics, newsletter embeds or Google AdSense advertising are enabled, those services and their partners may use cookies, local storage or similar technologies to measure usage, prevent fraud, personalise or deliver ads and manage frequency. We will update this notice and apply any consent controls required for the regions we serve before enabling those services.</p>
+      <p>You can manage cookies through your browser settings. Blocking essential technologies may affect some site functions. Third-party providers publish their own privacy and cookie policies and control their own services.</p>
+      <h2>External links and affiliate partners</h2>
+      <p>Our guides may link to software vendors, affiliate partners and other third-party websites. Those sites operate under their own policies. An affiliate link does not change the price you pay, and a commission does not determine our editorial conclusions.</p>
+      <h2>Data retention and your choices</h2>
+      <p>We do not maintain a visitor account database on this static site. Email enquiries are retained only as needed to respond, maintain business records and meet applicable obligations. You may contact us to ask about a message you have sent.</p>
+      <h2>Contact</h2>
+      <p>For privacy questions, email <a href={'mailto:' + editorialEmail}>{editorialEmail}</a>.</p>
+      <p><small>Last updated: January 2, 2027.</small></p>
+    </div>
+  </article></div>
 </Base>

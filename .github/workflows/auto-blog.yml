@@ -16,18 +16,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - name: Install dependencies
+        run: npm install
       - name: Generate next editorial draft
         run: npm run generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_URL: ${{ vars.SITE_URL }}
-      - name: Export guide SVGs as crisp PNGs for syndication
+      - name: Export guide SVGs as crisp PNGs
         run: npm run export:pngs
-      - name: Validate generated image paths
+      - name: Refresh all existing social exports
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run refresh:social-assets
+      - name: Validate guide and PNG image paths
         run: node scripts/check-images.mjs
-      - name: Build site
+      - name: Build static site
         run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -42,7 +47,7 @@ jobs:
           SLUG=$(git diff --cached --name-only -- 'src/content/guides/*.md' | head -n 1 | sed 's#src/content/guides/##;s#\.md$##')
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
-            echo "No new guide or cover was generated; skipping publish notification."
+            echo "No new guide or asset changes; skipping deployment notification."
             exit 0
           fi
           git commit -m "content: publish scheduled AI guide"
@@ -57,21 +62,22 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           SLUG: ${{ steps.publish.outputs.slug }}
         run: |
-          URL="${SITE_URL%/}/guides/${SLUG}/"
-          for attempt in $(seq 1 10); do
-            STATUS=$(curl -L -sS -o /dev/null -w '%{http_code}' "$URL" || true)
-            if [ "$STATUS" = "200" ]; then
-              echo "Live guide verified: $URL"
-              echo "url=$URL" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "Live check attempt $attempt returned HTTP $STATUS; waiting 15 seconds..."
-            sleep 15
-          done
-          echo "::error::Live guide did not return HTTP 200; syndication will not run."
-          exit 1
+          node --input-type=module <<'NODE'
+          const site = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
+          const url = site + '/guides/' + process.env.SLUG + '/';
+          for (let attempt = 1; attempt <= 15; attempt++) {
+            const response = await fetch(url, { cache: 'no-store' });
+            if (response.status === 200 && (response.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
+              console.log('Live guide verified: ' + url);
+              process.exit(0);
+            }
+            console.log('Live guide attempt ' + attempt + ' returned ' + response.status + ' / ' + (response.headers.get('content-type') || 'unknown'));
+            if (attempt < 15) await new Promise((resolve) => setTimeout(resolve, 15000));
+          }
+          throw new Error('Cloudflare Pages did not publish the new guide within the retry window.');
+          NODE
       - name: Syndicate through official APIs
-        if: steps.live.outputs.url != ''
+        if: steps.live.outputs.url != '' || (steps.live.outcome == 'success')
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -81,9 +87,9 @@ jobs:
           HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-        run: node scripts/distribute.mjs --slug "${{ steps.publish.outputs.slug }}" || echo "::warning::Syndication had partial/skipped steps"
-      - name: Commit distribution log without triggering another publish
-        if: steps.live.outputs.url != ''
+        run: node scripts/distribute.mjs --slug "${{ steps.publish.outputs.slug }}"
+      - name: Commit distribution log without another publish
+        if: steps.live.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

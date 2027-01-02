@@ -1,13 +1,15 @@
-name: Manual social distribution backfill
+name: Social distribution backfill and daily drip
 on:
+  schedule:
+    - cron: '0 11 * * *'
   workflow_dispatch:
     inputs:
       slug:
-        description: 'Optional published guide slug; leave blank to distribute pending published guides'
+        description: 'Optional published guide slug; leave blank to select the next pending guide'
         required: false
         type: string
       force_update:
-        description: 'Regenerate social exports and update existing Dev.to posts'
+        description: 'Regenerate social exports and update an existing Dev.to post'
         required: false
         default: false
         type: boolean
@@ -24,39 +26,99 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - name: Generate or refresh social packs
+      - name: Install dependencies
+        run: npm install
+      - name: Select one pending published guide
+        id: target
+        env:
+          REQUESTED_SLUG: ${{ inputs.slug }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          if [ -n "$REQUESTED_SLUG" ]; then
+            case "$REQUESTED_SLUG" in
+              *[!a-z0-9-]*) echo "::error::Invalid slug"; exit 1 ;;
+            esac
+            SLUG="$REQUESTED_SLUG"
+          else
+            SLUG="$(node scripts/select-pending-guide.mjs)"
+          fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          if [ -z "$SLUG" ]; then echo "No published guide is pending for a configured destination."; fi
+      - name: Generate or refresh selected social pack
+        if: steps.target.outputs.slug != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_URL: ${{ vars.SITE_URL }}
+          SLUG: ${{ steps.target.outputs.slug }}
+          FORCE_UPDATE: ${{ inputs.force_update }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           FORCE_ARG=""
-          if [ "${{ inputs.force_update }}" = "true" ]; then FORCE_ARG="--force"; fi
-          if [ -n "${{ inputs.slug }}" ]; then node scripts/generate-backfill-social.mjs --slug "${{ inputs.slug }}" $FORCE_ARG; else node scripts/generate-backfill-social.mjs $FORCE_ARG; fi
-      - name: Export guide SVGs to PNG
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$FORCE_UPDATE" = "true" ]; then FORCE_ARG="--force"; fi
+          node scripts/generate-backfill-social.mjs --slug "$SLUG" $FORCE_ARG
+      - name: Export SVG assets as verified PNGs
+        if: steps.target.outputs.slug != ''
         run: npm run export:pngs
-      - name: Push PNGs and social exports before syndication
+      - name: Refresh existing social exports to absolute PNG URLs
+        if: steps.target.outputs.slug != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run refresh:social-assets
+      - name: Push syndication assets and trigger Cloudflare Pages deployment
+        if: steps.target.outputs.slug != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/images/png social-export
-          if ! git diff --cached --quiet; then git commit -m "chore: publish syndication PNG assets and exports [skip ci]"; git push; fi
-      - name: Wait for Cloudflare and verify PNGs
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: publish verified PNG syndication assets"
+            git push
+            echo "Pushed assets; Cloudflare Pages deployment should start from this commit."
+          else
+            echo "No asset changes; verifying the already deployed image URLs."
+          fi
+      - name: Wait for Cloudflare Pages and verify canonical page plus PNG
+        if: steps.target.outputs.slug != ''
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-          INPUT_SLUG: ${{ inputs.slug }}
+          SLUG: ${{ steps.target.outputs.slug }}
         run: |
-          sleep 60
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises';
-          const files=process.env.INPUT_SLUG?[ 'social-export/'+process.env.INPUT_SLUG+'.json' ]:(await fs.readdir('social-export')).filter(x=>x.endsWith('.json')).map(x=>'social-export/'+x);
-          for(const file of files){let item;try{item=JSON.parse(await fs.readFile(file,'utf8'));}catch{continue;}if(!item.coverImageUrl)throw Error('Missing coverImageUrl in '+file);let valid=false;for(let n=1;n<=10;n++){const r=await fetch(item.coverImageUrl);const ct=r.headers.get('content-type')||'';if(r.status===200&&/^image\/png(?:;|$)/i.test(ct)){valid=true;break;}console.log('PNG attempt '+n+': HTTP '+r.status+' '+ct);await new Promise(ok=>setTimeout(ok,15000));}if(!valid)throw Error('Cloudflare PNG verification failed: '+item.coverImageUrl);console.log('Verified '+item.coverImageUrl);}
+          const site = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
+          const item = JSON.parse(await fs.readFile('social-export/' + process.env.SLUG + '.json', 'utf8'));
+          if (!item.coverImageUrl || !item.coverImageUrl.toLowerCase().endsWith('.png')) throw new Error('A .png coverImageUrl is required before syndication.');
+          const urls = [site + '/guides/' + process.env.SLUG + '/', item.coverImageUrl];
+          let assetReady = false;
+          let guideReady = false;
+          for (let attempt = 1; attempt <= 20; attempt++) {
+            const guide = await fetch(urls[0], { cache: 'no-store' });
+            guideReady = guide.status === 200 && (guide.headers.get('content-type') || '').toLowerCase().includes('text/html');
+            const image = await fetch(urls[1], { cache: 'no-store' });
+            const type = (image.headers.get('content-type') || '').toLowerCase();
+            const bytes = new Uint8Array(await image.arrayBuffer());
+            const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+            assetReady = image.status === 200 && type.includes('image/png') && bytes.length > 8192
+              && signature.every((value, index) => bytes[index] === value);
+            if (guideReady && assetReady) {
+              console.log('Live guide verified: ' + urls[0]);
+              console.log('Live PNG verified: ' + urls[1] + ' (' + bytes.length + ' bytes, ' + type + ')');
+              break;
+            }
+            console.log('Cloudflare verification attempt ' + attempt + '/20: guide=' + guide.status
+              + ' (' + (guide.headers.get('content-type') || '') + '), image=' + image.status + ' (' + type + ', ' + bytes.length + ' bytes)');
+            if (attempt === 20) throw new Error('Cloudflare Pages did not serve the canonical page and valid PNG within 5 minutes.');
+            await new Promise((resolve) => setTimeout(resolve, 15000));
+          }
           NODE
-      - name: Distribute requested or pending guide
+      - name: Syndicate through official platform APIs
+        if: steps.target.outputs.slug != ''
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_URL: ${{ vars.SITE_URL }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
@@ -65,11 +127,15 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: |
           FORCE_ARG=""
-          if [ "${{ inputs.force_update }}" = "true" ]; then FORCE_ARG="--force"; fi
-          if [ -n "${{ inputs.slug }}" ]; then node scripts/distribute.mjs --slug "${{ inputs.slug }}" $FORCE_ARG; else node scripts/distribute.mjs $FORCE_ARG; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_update }}" = "true" ]; then FORCE_ARG="--force"; fi
+          node scripts/distribute.mjs --slug "${{ steps.target.outputs.slug }}" $FORCE_ARG
       - name: Commit distribution log
+        if: always() && steps.target.outputs.slug != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/distribution-log.json
-          if ! git diff --cached --quiet; then git commit -m "chore: update distribution log [skip ci]"; git push; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update distribution log [skip ci]"
+            git push
+          fi

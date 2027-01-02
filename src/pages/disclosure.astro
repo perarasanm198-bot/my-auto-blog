@@ -1,6 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import config from '../data/site-config.json';
-const editorialEmail = 'techfind360.team@gmail.com';
+const editorialEmail = config.email;
 ---
-<Base title="Affiliate disclosure" description="How TechFind360 handles affiliate links, commissions and editorial independence."><div class="wrap"><article class="article"><h1>Affiliate disclosure</h1><div class="prose"><p>{config.affiliateDisclosure}</p><p>Affiliate relationships do not determine our editorial conclusions. Always check a provider's current features, pricing, terms and suitability before purchasing.</p><p>For questions about a commercial relationship or this disclosure, contact <a href={`mailto:${editorialEmail}`}>{editorialEmail}</a>.</p></div></article></div></Base>
+<Base title="Affiliate disclosure" description="How TechFind360 handles affiliate links, commissions and editorial independence.">
+  <div class="wrap"><article class="article">
+    <div class="eyebrow">Commercial transparency</div><h1>Affiliate disclosure</h1>
+    <div class="prose">
+      <p>{config.affiliateDisclosure}</p>
+      <p>Some links on TechFind360 may be affiliate links. When a link is part of an affiliate arrangement, we aim to identify that relationship near the relevant recommendation or comparison. A commission does not increase your price.</p>
+      <h2>Editorial independence</h2>
+      <p>Affiliate status, sponsorship or a partnership enquiry does not guarantee inclusion, ranking, review coverage or a positive recommendation. We assess tools according to their documented capabilities, use cases, limitations and fit for readers. We may also discuss products that do not have affiliate programmes.</p>
+      <h2>Accuracy and corrections</h2>
+      <p>Features, prices, usage limits and partner terms can change. Check the provider's current information before making a decision. Contact us with the guide URL and a reliable source if you notice an error.</p>
+      <p>Questions about a commercial relationship can be sent to <a href={'mailto:' + editorialEmail}>{editorialEmail}</a>.</p>
+    </div>
+  </article></div>
+</Base>
