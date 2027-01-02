@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/guides public/images/generated public/images/stock assets/generated-photos social-export src/data/distribution-log.json
+          git add src/content/guides public/images/generated assets/generated-photos social-export src/data/distribution-log.json
           if git diff --cached --quiet; then
             echo "All generated posters and social packs are already committed."
             exit 0
