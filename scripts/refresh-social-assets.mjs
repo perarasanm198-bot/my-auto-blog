@@ -57,7 +57,6 @@ for (const file of files) {
   item.photoCredit = yamlValue('photoCredit') || '';
   item.photoCreditUrl = yamlValue('photoCreditUrl') || '';
   item.photoLicenseUrl = yamlValue('photoLicenseUrl') || '';
-  item.photoLicenseUrl = yamlValue('photoLicenseUrl') || '';
   item.summary = description;
   item.devtoMarkdown = await toDevtoMarkdown(markdown, site.origin);
   if (typeof item.blueskyPost === 'string') {
