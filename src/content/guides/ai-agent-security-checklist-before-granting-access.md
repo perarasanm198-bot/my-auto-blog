@@ -14,7 +14,7 @@ pinterestImage: "/images/generated/ai-agent-security-checklist-before-granting-a
 visualCount: 4
 photoCredit: "Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy"
 photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=132339799"
-photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en/"
+photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 **TL;DR:** An AI agent should not receive the same access as the person who launches it. Before connecting an agent to email, files, source code, customer records or payment tools, give it a distinct identity, the smallest useful permissions, short-lived credentials, clear approval gates and an auditable stop mechanism. This checklist turns current guidance from NIST, OWASP and Microsoft into a practical rollout process for small teams.
@@ -101,7 +101,7 @@ Permissions that were reasonable for a summarization agent may be unsafe after s
 
 Use a lightweight review schedule and remove permissions that are no longer needed. Security is a lifecycle task, not a one-time checkbox.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png" alt="Three key takeaways from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png" alt="Three key takeaways from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## A practical four-step rollout for a small team
 
@@ -128,7 +128,7 @@ Ask these questions and do not launch until the important gaps have owners:
 
 If you cannot answer who owns the agent, what it can change or how to revoke its access, keep it in a sandbox.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/workflow-poster.png" alt="Four real steps from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/workflow-poster.png" alt="Four real steps from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently asked questions
 
