@@ -39,7 +39,7 @@ async function imageFor(slug: string, coverImage?: string) {
 export async function GET() {
   const guides = (await getCollection('guides', ({ data }) => !data.draft))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  const items = (await Promise.all(guides.map(async (guide) => {
+  const itemBlocks = await Promise.all(guides.map(async (guide) => {
     const image = await imageFor(guide.id, guide.data.coverImage);
     if (!image) return '';
     let description = guide.data.description;
@@ -50,27 +50,32 @@ export async function GET() {
     } catch {}
     const url = siteUrl + '/guides/' + guide.id + '/';
     const date = guide.data.pubDate.toDate ? guide.data.pubDate.toDate() : new Date(guide.data.pubDate);
-    return \`    <item>
-      <title>\${xml(guide.data.title)}</title>
-      <link>\${xml(url)}</link>
-      <guid isPermaLink="true">\${xml(url)}</guid>
-      <pubDate>\${date.toUTCString()}</pubDate>
-      <description>\${xml(description)}</description>
-      <enclosure url="\${xml(image.url)}" length="\${image.length}" type="image/png" />
-      <media:content url="\${xml(image.url)}" medium="image" type="image/png" />
-    </item>\`;
-  }))).filter(Boolean).join('\n');
-  const body = \`<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>TechFind360 Social Image Feed</title>
-    <link>\${xml(siteUrl + '/')}</link>
-    <description>New TechFind360 guides with verified PNG images and captions for social publishing workflows.</description>
-    <language>en</language>
-    <atom:link href="\${xml(siteUrl + '/rss-social.xml')}" rel="self" type="application/rss+xml" />
-    <lastBuildDate>\${new Date().toUTCString()}</lastBuildDate>
-\${items}
-  </channel>
-</rss>\`;
+    return [
+      '    <item>',
+      '      <title>' + xml(guide.data.title) + '</title>',
+      '      <link>' + xml(url) + '</link>',
+      '      <guid isPermaLink="true">' + xml(url) + '</guid>',
+      '      <pubDate>' + date.toUTCString() + '</pubDate>',
+      '      <description>' + xml(description) + '</description>',
+      '      <enclosure url="' + xml(image.url) + '" length="' + image.length + '" type="image/png" />',
+      '      <media:content url="' + xml(image.url) + '" medium="image" type="image/png" />',
+      '    </item>'
+    ].join('\n');
+  }));
+  const items = itemBlocks.filter(Boolean).join('\n');
+  const body = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    '    <title>TechFind360 Social Image Feed</title>',
+    '    <link>' + xml(siteUrl + '/') + '</link>',
+    '    <description>New TechFind360 guides with verified PNG images and captions for social publishing workflows.</description>',
+    '    <language>en</language>',
+    '    <atom:link href="' + xml(siteUrl + '/rss-social.xml') + '" rel="self" type="application/rss+xml" />',
+    '    <lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>',
+    items,
+    '  </channel>',
+    '</rss>'
+  ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
 }
