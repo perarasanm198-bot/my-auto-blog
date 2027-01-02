@@ -227,4 +227,4 @@ For a permitted static article page, Mozilla Readability plus Turndown can extra
 
 For a dependable local-first workflow, start with **official Firecrawl Local** and configure its cloud boundary intentionally. Use **Readability + Turndown** when your requirements are limited to extracting readable text from straightforward pages. Keep **Firecrawl Blood** in the experimental category until its language, security and support maturity are appropriate for your risk level.
 
-*Editorial note: Product capabilities and repository status can change. Recheck the official documentation and project README before deploying a scraper or granting it access to private resources. Sources checked January 2, 2027.*
+*Editorial note: Product capabilities and repository status can change. Recheck the official documentation and project README before deploying a scraper or granting it access to private resources. Sources checked January 2, 2027; this is a documentation review, not an independent security audit.*
