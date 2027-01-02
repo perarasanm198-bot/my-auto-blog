@@ -86,11 +86,14 @@ Topic: ${topic.titleIdea}
 Primary keyword: ${topic.keyword}
 Search intent: ${topic.intent}
 Category: ${topic.category}
+Verified research notes (use as factual anchors; preserve caveats and cite the supplied URLs using inline Markdown links): ${JSON.stringify(topic.researchNotes || [])}
+Editorial angle: ${topic.editorialAngle || 'Balanced, practical buyer guidance.'}
+Research checked on: ${topic.researchDate || 'not supplied'}
 Editorial rules: ${rules.rules.join('; ')}
 Avoid these phrases: ${rules.bannedFiller.join(', ')}
 Existing guides available for internal links (use 2–3 relevant links, and only these exact paths; use each guide's natural, readable title as the Markdown link text—never expose raw hyphenated slugs): ${JSON.stringify(existingGuides)}
 Approved affiliate catalog (only these real HTTPS URLs may be used; include 1–2 natural, clearly disclosed CTAs only when relevant): ${JSON.stringify(affiliateCatalog)}
-Requirements: 1,200–1,700 words; clear direct opening; concise TL;DR; practical sections; honest trade-offs; explain who should NOT use the recommended approach; no invented prices, benchmarks, personal testing claims, quotes or citations; say when facts need verification; include comparison table if relevant; actionable steps; four useful FAQs; end with a short conclusion. Use 2–3 relevant internal links to existing guides. Never invent affiliate URLs or use unapproved providers. If the approved affiliate catalog is empty, do not add affiliate links or pretend a link is affiliated. Do not include YAML frontmatter or a top-level H1 title (the page template supplies it). Return only Markdown.`;
+Requirements: 1,200–1,700 words; clear direct opening; concise TL;DR; practical sections; honest trade-offs; explain who should NOT use the recommended approach; no invented prices, benchmarks, personal testing claims or quotes. Use only supplied research notes for volatile product facts, cite the supplied official source URLs with inline Markdown links, preserve stated caveats, and advise readers to verify prices before buying; include comparison table if relevant; actionable steps; four useful FAQs; end with a short conclusion. Use 2–3 relevant internal links to existing guides. Never invent affiliate URLs or use unapproved providers. If the approved affiliate catalog is empty, do not add affiliate links or pretend a link is affiliated. Do not include YAML frontmatter or a top-level H1 title (the page template supplies it). Return only Markdown.`;
 let response, lastError;
 for (let attempt = 0; attempt < 3; attempt++) {
   try { response = await gemini([{ role: 'user', parts: [{ text: prompt }] }], { temperature: 0.65, maxOutputTokens: 6500 }); break; }
