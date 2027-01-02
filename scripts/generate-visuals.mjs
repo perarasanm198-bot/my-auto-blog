@@ -185,6 +185,16 @@ async function pexelsPhoto(query, destination) {
   const creator = photo.photographer || 'Pexels photographer';
   return { provider: 'Pexels', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', creator, sourceUrl: photo.url || 'https://www.pexels.com/', credit: 'Photo by ' + creator + ' via Pexels' };
 }
+async function pixabayPhoto(query, destination) {
+  const key = process.env.PIXABAY_API_KEY;
+  if (!key) throw new Error('PIXABAY_API_KEY not configured');
+  const data = await jsonRequest('https://pixabay.com/api/?key=' + encodeURIComponent(key) + '&q=' + encodeURIComponent(query) + '&image_type=photo&orientation=horizontal&safesearch=true&per_page=30&min_width=1200', {});
+  const photo = (data.hits || []).find((item) => item.largeImageURL && item.imageWidth >= 1200);
+  if (!photo) throw new Error('Pixabay returned no high-resolution landscape photographs.');
+  await downloadImage(photo.largeImageURL, destination);
+  const creator = photo.user || 'Pixabay contributor';
+  return { provider: 'Pixabay', license: 'Pixabay Content License', licenseUrl: 'https://pixabay.com/service/license-summary/', creator, sourceUrl: photo.pageURL || 'https://pixabay.com/', credit: 'Photo by ' + creator + ' via Pixabay', sourceId: String(photo.id) };
+}
 async function unsplashPhoto(query, destination) {
   const key = process.env.UNSPLASH_ACCESS_KEY;
   if (!key) throw new Error('UNSPLASH_ACCESS_KEY not configured');
@@ -306,21 +316,21 @@ async function choosePhoto(root, slug, title, description, destination) {
     'Landscape 16:9 composition, natural warm ivory and wood palette, believable photography, no people, no storefronts, no architecture or building facades.',
     'The laptop screen must be completely blank and unlit. Strictly NO text, letters, numbers, diagrams, annotations, labels, logos, watermarks, signage, posters, UI screenshots or readable marks anywhere in the image.'
   ].join(' ');
+  if (process.env.PIXABAY_API_KEY) {
+    try { return await pixabayPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
+    catch (error) { console.warn('Pixabay photo fallback for ' + slug + ': ' + error.message); }
+  }
+  if (process.env.UNSPLASH_ACCESS_KEY) {
+    try { return await unsplashPhoto(photoKeywords(title, description, slug) + ' natural editorial photography', destination); }
+    catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
+  }
   try { return await geminiPhoto(prompt, destination); }
   catch (error) { console.warn('Gemini photo fallback for ' + slug + ': ' + error.message); }
   if (process.env.PEXELS_API_KEY) {
     try { return await pexelsPhoto('warm minimalist home office desk laptop blank screen natural wood', destination); }
     catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
   }
-  if (process.env.UNSPLASH_ACCESS_KEY) {
-    try { return await unsplashPhoto('minimalist desk laptop workspace warm sunlight', destination); }
-    catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
-  }
-  if (!scenes[slug]) {
-    try { return await openversePhoto('sunlit minimalist desk laptop workspace', destination, slug); }
-    catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
-  }
-  return stockPhoto(root, slug, destination);
+  return null;
 }
 
 function node(type, style, children = []) {
@@ -589,12 +599,12 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   let front = fm.raw;
   front = setFrontmatterValue(front, 'coverImage', posterData.coverImage);
   front = setFrontmatterValue(front, 'coverAlt', posterData.coverAlt || 'Editorial graphic about ' + title + '.');
-  front = setFrontmatterValue(front, 'coverCaption', 'Original TechFind360 editorial graphic.');
+  front = setFrontmatterValue(front, 'coverCaption', posterData.creditUrl ? posterData.creditText : '');
   front = setFrontmatterValue(front, 'proofImage', posterData.insightImage);
   front = setFrontmatterValue(front, 'insightImage', posterData.insightImage);
   front = setFrontmatterValue(front, 'workflowImage', posterData.workflowImage);
   front = setFrontmatterValue(front, 'pinterestImage', posterData.pinterestImage);
-  front = setFrontmatterValue(front, 'photoCredit', posterData.creditText);
+  front = setFrontmatterValue(front, 'photoCredit', posterData.creditText || '');
   front = setFrontmatterValue(front, 'photoCreditUrl', posterData.creditUrl);
   front = setFrontmatterValue(front, 'photoLicenseUrl', posterData.licenseUrl);
   front = setFrontmatterValue(front, 'visualCount', 4);
@@ -625,14 +635,16 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   await fs.mkdir(folder,{recursive:true});
   const sourceDir=path.join(root,'assets/generated-photos',slug);
   await fs.mkdir(sourceDir,{recursive:true});
-  const sourceInfo={provider:'Original TechFind360 editorial graphic',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:'Original TechFind360 editorial graphic'};
+  const photoPath=path.join(root,'public/images/guides',slug+'.jpg');
+  const photoInfo=await choosePhoto(root,slug,guideTitle,description,photoPath).catch(error=>{console.warn('Photo tier skipped for '+slug+': '+error.message);return null;});
+  const sourceInfo=photoInfo || {provider:'Satori editorial poster',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:''};
   await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
   try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
   const takeaways=extractTakeaways(markdown,guideTitle);
   const steps=slug==='firecrawl-local-vs-firecrawl-blood-ai-agents' ? ['Allowlist URLs','Fetch public HTML','Extract clean text','Limit MCP access'] : extractWorkflowSteps(markdown);
   const posterTitle=headlineFor(slug,guideTitle);
-  const coverImage='/images/generated/'+slug+'/cover-poster.png';
+  const coverImage=photoInfo ? '/images/guides/'+slug+'.jpg' : '/images/generated/'+slug+'/cover-poster.png';
   const insightImage='/images/generated/'+slug+'/insight-poster.png';
   const workflowImage='/images/generated/'+slug+'/workflow-poster.png';
   const pinterestImage='/images/generated/'+slug+'/pinterest-poster.png';
@@ -646,7 +658,8 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
     styleFor(slug)==='B'?'Dark geometric node mosaic representing '+headlineFor(slug,guideTitle)+'.':
     styleFor(slug)==='D'?'Warm editorial process strip showing four steps for '+headlineFor(slug,guideTitle)+'.':
     'Bright ivory editorial feature card about '+headlineFor(slug,guideTitle)+'.';
-  return {coverImage,insightImage,workflowImage,pinterestImage,creditText:sourceInfo.credit,creditUrl:'',licenseUrl:'',takeaways,steps,verdict:extractVerdict(markdown,description,guideTitle),sourceInfo,coverAlt};
+  const finalCoverAlt=photoInfo ? 'Natural editorial photograph for '+guideTitle+'.' : 'High-contrast magazine cover about '+headlineFor(slug,guideTitle)+'.';
+  return {coverImage,insightImage,workflowImage,pinterestImage,creditText:sourceInfo.credit,creditUrl:sourceInfo.sourceUrl||'',licenseUrl:sourceInfo.licenseUrl||'',takeaways,steps,verdict:extractVerdict(markdown,description,guideTitle),sourceInfo,coverAlt:finalCoverAlt};
 }
 export async function backfillAllGuides({ root = process.cwd(), force = false, onlySlug = '' } = {}) {
   const directory = path.join(root, 'src/content/guides');
