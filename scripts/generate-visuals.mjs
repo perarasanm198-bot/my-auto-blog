@@ -369,7 +369,7 @@ const SHORT_HEADLINES = {
   'lindy-ai-review-2027': 'Inside Lindy AI',
   'what-are-mcp-servers-guide-free-setups': 'MCP Servers, Explained',
   'ai-automation-basics': 'AI Automation Basics',
-  'n8n-vs-make-vs-zapier-ai-agents': 'Automation Tools Compared',
+  'n8n-vs-make-vs-zapier-ai-automation': 'Automation Tools Compared',
   'firecrawl-local-vs-firecrawl-blood-ai-agents': 'Firecrawl Local vs Blood'
 };
 const headlineFor = (slug, title) => SHORT_HEADLINES[slug] || cleanText(title, 52).split(/\s+/).slice(0, 6).join(' ');
