@@ -6,6 +6,9 @@ on:
       - 'data/gsc-report.csv'
 permissions:
   contents: write
+concurrency:
+  group: techfind360-main-writers
+  cancel-in-progress: false
 jobs:
   analyze:
     runs-on: ubuntu-latest
