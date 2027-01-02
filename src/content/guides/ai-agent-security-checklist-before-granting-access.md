@@ -158,4 +158,4 @@ For the next step, explore [a practical first AI automation workflow](/guides/ai
 
 Treat an AI agent like a new digital worker with a specific job—not like a trusted administrator. Give it a named owner, a separate identity, limited tools, short-lived credentials and a clear approval boundary. Test how it handles hostile input, log what it does and know how to stop it. Start small, prove the controls work, and expand access only when the task genuinely needs it.
 
-*Editorial note: This checklist is general security guidance, not a substitute for a formal security assessment or your organization's compliance requirements. Source guidance was reviewed on January 2, 2027.*
+*This checklist is general security guidance, not a substitute for a formal security assessment or your organization's compliance requirements. Source guidance was reviewed on January 2, 2027.*

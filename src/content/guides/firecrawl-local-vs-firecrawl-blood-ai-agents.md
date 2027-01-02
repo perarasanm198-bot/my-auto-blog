@@ -20,7 +20,7 @@ photoLicenseUrl: ""
 
 ## Quick Verdict
 
-> **BLUF:** Choose **official Firecrawl Local** when you want a documented, supported local scraper that plugs into AI agents through MCP. Treat **Firecrawl Blood** as an interesting engineering experiment—not a production substitute. Its own README calls it a personal experiment, labels Blood pre-alpha and warns that its TLS stack is unaudited.
+> **Quick answer: ** Choose **official Firecrawl Local** when you want a documented, supported local scraper that plugs into AI agents through MCP. Treat **Firecrawl Blood** as an interesting engineering experiment—not a production substitute. Its own README calls it a personal experiment, labels Blood pre-alpha and warns that its TLS stack is unaudited.
 
 If your goal is a dependable AI-agent pipeline, start with the official Rust-based local tool, lock down its network access and test your fallback behavior. For a small static page, a lightweight Readability + Turndown pipeline may be enough.
 
@@ -141,10 +141,10 @@ We did not run a controlled throughput test, independently audit either codebase
 
 ### Official sources checked
 
-1. [Firecrawl Local documentation](https://docs.firecrawl.dev/quickstarts/firecrawl-local) — installation, local routes, MCP integration, cloud hand-offs, security and limitations.
-2. [Official Firecrawl repository](https://github.com/firecrawl/firecrawl) — project source and the `apps/local` implementation.
-3. [Firecrawl Blood repository and README](https://github.com/firecrawl/firecrawl-blood) — experimental status, Blood language, supported binaries, cloud behavior and security warning.
-4. [Firecrawl official website](https://www.firecrawl.dev/) — product overview and official documentation entry point.
+1. [Firecrawl Local documentation](https://docs.firecrawl.dev/quickstarts/firecrawl-local). installation, local routes, MCP integration, cloud hand-offs, security and limitations.
+2. [Official Firecrawl repository](https://github.com/firecrawl/firecrawl). project source and the `apps/local` implementation.
+3. [Firecrawl Blood repository and README](https://github.com/firecrawl/firecrawl-blood). experimental status, Blood language, supported binaries, cloud behavior and security warning.
+4. [Firecrawl official website](https://www.firecrawl.dev/). product overview and official documentation entry point.
 
 The status labels above are taken from the project's own README, not inferred from its star count or release activity.
 
@@ -228,4 +228,4 @@ For a permitted static article page, Mozilla Readability plus Turndown can extra
 
 For a dependable local-first workflow, start with **official Firecrawl Local** and configure its cloud boundary intentionally. Use **Readability + Turndown** when your requirements are limited to extracting readable text from straightforward pages. Keep **Firecrawl Blood** in the experimental category until its language, security and support maturity are appropriate for your risk level.
 
-*Editorial note: Product capabilities and repository status can change. Recheck the official documentation and project README before deploying a scraper or granting it access to private resources. Sources checked January 2, 2027; this is a documentation review, not an independent security audit or benchmark test.*
+*Product capabilities and repository status can change. Recheck the official documentation and project README before deploying a scraper or granting it access to private resources. Sources checked January 2, 2027; this is a documentation review, not an independent security audit or benchmark test.*
