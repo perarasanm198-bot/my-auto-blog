@@ -12,11 +12,6 @@ visualCount: 3
 ---
 AI automation is most useful when it removes repetitive work without hiding important decisions. The best first project is usually not a fully autonomous agent. It is a small workflow with clear inputs, a predictable output and a human review step.
 
-
-![A clean editorial workspace for planning a small business AI automation workflow](/images/editorial/hero-workspace.svg)
-
-*Start with one repeatable task and make the outcome measurable.*
-
 ## Start with a task, not a tool
 
 Write down one process that happens repeatedly: sorting enquiries, preparing a first-draft response, extracting fields from a document or sending an internal reminder. Record how often it happens and how long it takes.
