@@ -18,7 +18,6 @@ Write down one process that happens repeatedly: sorting enquiries, preparing a f
 
 Avoid automating a process that changes every time, has unclear ownership or makes high-impact decisions without review.
 
-
 <figure class="editorial-figure"><img src="/images/editorial/workflow-review.svg" alt="A workflow review desk showing an automation process with a human verification step" width="1200" height="900" loading="lazy" /><figcaption>Keep the workflow observable, with a clear review and recovery path.</figcaption></figure>
 
 ## Map the workflow
@@ -47,9 +46,8 @@ Use AI for classification, summarisation or drafting when the input is messy. Ke
 
 Pick one low-risk task, run the manual and automated process side by side for a week, and compare the results. Keep the workflow only if the measured benefit exceeds setup, review and maintenance costs.
 
-
-
 <figure class="editorial-figure"><img src="/images/diagrams/ai-automation-basics-flow.svg" alt="Four-step workflow diagram for Choose one task, Map inputs and review, Connect the tools, Measure the result" width="1200" height="900" loading="lazy" /><figcaption>Choose one task · Map inputs and review · Connect the tools · Measure the result.</figcaption></figure>
+
 ## Frequently asked questions
 
 ### Does AI automation require coding?
