@@ -5,7 +5,8 @@
         "status": "published",
         "id": 5437946,
         "url": "https://dev.to/perarasanm198bot/best-relayapp-alternatives-in-2027-gumloop-vs-n8n-vs-lindy-21o2",
-        "at": "2027-01-02T08:58:49.449Z"
+        "at": "2027-01-02T10:09:58.737Z",
+        "synced": true
       }
     },
     "n8n-vs-make-vs-zapier-ai-automation": {
@@ -13,7 +14,8 @@
         "status": "published",
         "id": 5437990,
         "url": "https://dev.to/perarasanm198bot/n8n-vs-make-vs-zapier-which-automation-tool-fits-a-small-business-4b6n",
-        "at": "2027-01-02T08:59:56.442Z"
+        "at": "2027-01-02T10:10:00.223Z",
+        "synced": true
       }
     },
     "what-are-mcp-servers-guide-free-setups": {
@@ -21,7 +23,31 @@
         "status": "published",
         "id": 5438489,
         "url": "https://dev.to/perarasanm198bot/what-are-mcp-servers-plain-english-guide-5-best-free-setups-37mh",
-        "at": "2027-01-02T09:11:32.773Z"
+        "at": "2027-01-02T10:10:01.651Z",
+        "synced": true
+      }
+    },
+    "ai-automation-basics": {
+      "devto": {
+        "status": "skipped",
+        "reason": "no_existing_published_article_found_no_duplicate_created",
+        "at": "2027-01-02T10:09:58.573Z"
+      }
+    },
+    "best-free-ai-tools-for-freelancers": {
+      "devto": {
+        "status": "skipped",
+        "reason": "no_existing_published_article_found_no_duplicate_created",
+        "at": "2027-01-02T10:09:58.573Z"
+      }
+    },
+    "gumloop-vs-make-vs-zapier-10000-ai-tasks": {
+      "devto": {
+        "status": "published",
+        "id": 5438585,
+        "url": "https://dev.to/perarasanm198bot/gumloop-vs-makecom-vs-zapier-real-monthly-cost-for-10000-ai-tasks-5k9",
+        "at": "2027-01-02T10:10:00.028Z",
+        "synced": true
       }
     }
   }

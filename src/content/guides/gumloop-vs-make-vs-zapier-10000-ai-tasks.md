@@ -6,15 +6,15 @@ category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/cover-poster.png"
 coverAlt: "Sunlit editorial poster for Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Clemenspool · CC0 1.0 · Openverse."
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by H%E9ctor%20Mart%EDnez · CC0 1.0 · Openverse."
 proofImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png"
 workflowImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png"
 pinterestImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/pinterest-poster.png"
-photoCredit: "Photo by Clemenspool · CC0 1.0 · Openverse"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=132339799"
-photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en/"
+photoCredit: "Photo by H%E9ctor%20Mart%EDnez · CC0 1.0 · Openverse"
+photoCreditUrl: "https://stocksnap.io/photo/office-work-KJKDM1OT2J"
+photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Choosing an automation platform to handle 10,000 monthly AI-heavy tasks comes down to a simple mathematical and architectural problem: Do you pay per individual execution step, per flat operational consumption block, or for modular data orchestration where you BYO (Bring Your Own) AI model API keys? 
@@ -35,7 +35,7 @@ When scaling to 10,000 tasks that involve heavy prompt engineering, document par
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://stocksnap.io/photo/office-work-KJKDM1OT2J" rel="nofollow noopener noreferrer">Photo by H%E9ctor%20Mart%EDnez · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Verified Facts vs. Editorial Judgement
 
@@ -109,7 +109,7 @@ If none of these three platforms fit your exact operational parameters, consider
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://stocksnap.io/photo/office-work-KJKDM1OT2J" rel="nofollow noopener noreferrer">Photo by H%E9ctor%20Mart%EDnez · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently Asked Questions
 

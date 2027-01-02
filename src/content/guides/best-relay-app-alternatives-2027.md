@@ -6,15 +6,15 @@ category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/best-relay-app-alternatives-2027/cover-poster.png"
 coverAlt: "Sunlit editorial poster for Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Clemenspool · CC0 1.0 · Openverse."
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Jorge Láscar from Australia · BY 2.0 · Openverse."
 proofImage: "/images/generated/best-relay-app-alternatives-2027/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/best-relay-app-alternatives-2027/insight-poster.png"
 workflowImage: "/images/generated/best-relay-app-alternatives-2027/workflow-poster.png"
 pinterestImage: "/images/generated/best-relay-app-alternatives-2027/pinterest-poster.png"
-photoCredit: "Photo by Clemenspool · CC0 1.0 · Openverse"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=132339799"
-photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en/"
+photoCredit: "Photo by Jorge Láscar from Australia · BY 2.0 · Openverse"
+photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=31949344"
+photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 If you are searching for the **best Relay.app alternatives 2027**, you likely need an automation platform that balances human-in-the-loop collaboration with modern AI capabilities. While Relay.app gained popularity for its team-oriented workflows and built-in human steps, the automation landscape has shifted significantly. Selecting the right replacement depends on whether your priority is visual AI agent building, heavy data orchestration, or low-cost freelance operations.
@@ -27,7 +27,7 @@ If you are searching for the **best Relay.app alternatives 2027**, you likely ne
 
 ***
 
-<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/insight-poster.png" alt="Three key takeaways from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/insight-poster.png" alt="Three key takeaways from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Why Look for Relay.app Alternatives?
 
@@ -134,7 +134,7 @@ When moving away from Relay.app, you must weigh convenience against capability:
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/workflow-poster.png" alt="Four real steps from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/workflow-poster.png" alt="Four real steps from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently Asked Questions
 
