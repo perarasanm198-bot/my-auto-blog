@@ -147,6 +147,10 @@ For broader workflow expansions beyond local servers, review our insights on [Th
 ---
 
 ## Practical Implementation: Step-by-Step Configuration
+## Generate a starter MCP configuration
+
+If you want a scoped starting point, try the [TechFind360 MCP Server Config JSON Builder](/tools/#mcp-builder). It creates a local JSON snippet for selected starter servers. Review each server's permissions and code before running it; folder scoping does not automatically make a server read-only.
+
 
 Setting up your first local MCP server requires editing a single JSON configuration file. Here is how to verify everything is working properly:
 
