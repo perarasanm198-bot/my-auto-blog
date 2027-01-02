@@ -294,26 +294,32 @@ async function stockPhoto(root, slug, destination) {
   return { provider: 'Bundled sunlit fallback scene', license: 'Original TechFind360 artwork', creator: 'TechFind360', sourceUrl: '', licenseUrl: '', credit: 'Original TechFind360 sunlit fallback artwork' };
 }
 async function choosePhoto(root, slug, title, description, destination) {
-  const query = 'sunlit minimalist desk laptop workspace';
+  const scenes = {
+    'best-relay-app-alternatives-2027': 'A warm, quiet home-office scene: slim silver laptop on a pale oak desk, small ceramic coffee cup and soft leafy plant, gentle morning sunlight, uncluttered ivory wall, editorial lifestyle photography.',
+    'gumloop-vs-make-vs-zapier-10000-ai-tasks': 'A distinct overhead three-quarter view of a minimalist creative workspace: open dark laptop with a completely blank softly lit screen, neutral notebook and pencil on a walnut desk, warm directional window light, no other devices.',
+    'best-free-ai-tools-for-freelancers': 'A calm freelancer desk by a bright home window: open laptop viewed from the side with a blank dark screen, warm linen notebook, ceramic mug and small green plant, natural oak surface, soft golden morning light.'
+  };
+  const scene = scenes[slug] || 'A sunlit minimalist desk workspace with a laptop, natural wood and warm morning window light.';
   const prompt = [
-    'Create a premium realistic editorial photograph for a technology publication about: ' + title + '.',
-    'Show a warm sunlit minimalist desk workspace with a laptop, clean modern desk, morning window light and natural wood.',
-    'Keep topic-specific objects subtle and believable: ' + query + '. Warm ivory, natural wood and restrained neutral charcoal accents.',
-    'Landscape 16:9 composition, subject on the right and calm negative space on the left.',
-    'Strictly NO text, letters, numbers, logos, labels, watermarks or UI screenshots.'
+    'Create a premium photorealistic editorial photograph for a technology publication about: ' + title + '.',
+    scene,
+    'Landscape 16:9 composition, natural warm ivory and wood palette, believable photography, no people, no storefronts, no architecture or building facades.',
+    'The laptop screen must be completely blank and unlit. Strictly NO text, letters, numbers, diagrams, annotations, labels, logos, watermarks, signage, posters, UI screenshots or readable marks anywhere in the image.'
   ].join(' ');
   try { return await geminiPhoto(prompt, destination); }
   catch (error) { console.warn('Gemini photo fallback for ' + slug + ': ' + error.message); }
   if (process.env.PEXELS_API_KEY) {
-    try { return await pexelsPhoto('sunlit minimalist desk laptop workspace', destination); }
+    try { return await pexelsPhoto('warm minimalist home office desk laptop blank screen natural wood', destination); }
     catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
   }
   if (process.env.UNSPLASH_ACCESS_KEY) {
-    try { return await unsplashPhoto('sunlit minimalist desk laptop workspace', destination); }
+    try { return await unsplashPhoto('minimalist desk laptop workspace warm sunlight', destination); }
     catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
   }
-  try { return await openversePhoto('sunlit minimalist desk laptop workspace', destination, slug); }
-  catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
+  if (!scenes[slug]) {
+    try { return await openversePhoto('sunlit minimalist desk laptop workspace', destination, slug); }
+    catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
+  }
   return stockPhoto(root, slug, destination);
 }
 
@@ -586,10 +592,16 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
 
     let cachedSource = null;
     try { cachedSource = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); } catch {}
+    const cleanBackgroundSlugs = new Set([
+      'best-relay-app-alternatives-2027',
+      'gumloop-vs-make-vs-zapier-10000-ai-tasks',
+      'best-free-ai-tools-for-freelancers'
+    ]);
     const duplicateOpenversePhoto = cachedSource?.provider === 'Openverse' &&
       cachedSource.sourceUrl && seenPhotoSources.has(cachedSource.sourceUrl);
     const recheckOpenversePhoto = cachedSource?.provider === 'Openverse';
-    if (duplicateOpenversePhoto || recheckOpenversePhoto) {
+    const replaceRequestedBackground = cleanBackgroundSlugs.has(slug);
+    if (duplicateOpenversePhoto || recheckOpenversePhoto || replaceRequestedBackground) {
       await Promise.all([
         fs.rm(sourcePhoto, { force: true }),
         fs.rm(sourceMeta, { force: true }),
