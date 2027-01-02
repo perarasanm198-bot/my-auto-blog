@@ -473,16 +473,16 @@ function coverSvg(slug,title,category,frontmatter = {}) {
   if(style==='A') return posterRoot(1200,675,'#0F172A',[
     node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:20,border:'1px solid #E5E2DC',borderRadius:22,flex:1},[
       node('div',{display:'flex',flexDirection:'column',width:540,gap:22},[
-        brandMark(false),
+        brandMark(true),
         node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#71717A'},'INDEPENDENT TOOL COMPARISON'),
-        node('div',{fontFamily:'Plus Jakarta Sans',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#18181B'},headline),
+        node('div',{fontFamily:'Plus Jakarta Sans',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline),
         node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
       ]),
       comparisonVisual(slug,title,frontmatter.tools)
     ])
   ],28);
   if(style==='D') return posterRoot(1200,675,'#0F172A',[
-    brandMark(false),
+    brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:36},[
       node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#CBD5E1'},'THE PROCESS, MADE CLEAR'),
       node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline)
@@ -492,7 +492,7 @@ function coverSvg(slug,title,category,frontmatter = {}) {
   ],58);
   return posterRoot(1200,675,'#F6F3EC',[
     node('div',{display:'flex',flexDirection:'row',justifyContent:'space-between',alignItems:'center'},[
-      brandMark(false),
+      brandMark(true),
       node('div',{fontSize:12,fontWeight:800,letterSpacing:2,color:'#78716C'},'AI TOOLS · EDITORIAL GUIDE')
     ]),
     node('div',{display:'flex',flexDirection:'column',justifyContent:'flex-end',flex:1,gap:18,maxWidth:900},[
@@ -511,7 +511,7 @@ function insightSvg(title, insights, category) {
     node('div',{fontSize:22,lineHeight:1.3,fontWeight:700,color:'#27272A',flex:1},item)
   ]));
   return posterRoot(1200,900,'#FAF9F6',[
-    brandMark(false),
+    brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:28},[
       node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#71717A'},cleanText(category,30).toUpperCase()+' · KEY TAKEAWAYS'),
       node('div',{fontFamily:'Fraunces',fontSize:42,fontWeight:700,lineHeight:1.1,color:'#18181B'},cleanText(title,78))
@@ -527,7 +527,7 @@ function workflowSvg(title,steps,category) {
     node('div',{fontSize:18,fontWeight:700,lineHeight:1.25,color:'#27272A'},wrapWords(step,18,4).join('\n'))
   ]));
   return posterRoot(1200,900,'#F6F3EC',[
-    brandMark(false),
+    brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:34},[
       node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#78716C'},'A FOUR-STEP WORKFLOW'),
       node('div',{fontFamily:'Fraunces',fontSize:40,fontWeight:700,lineHeight:1.1,color:'#1C1917'},cleanText(title,72))
