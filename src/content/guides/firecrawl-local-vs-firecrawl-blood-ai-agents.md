@@ -4,8 +4,9 @@ description: "Compare official Firecrawl Local with the experimental Firecrawl B
 pubDate: 2027-01-02
 category: "AI Guides"
 author: "TechFind360 Editorial"
+tools: "Firecrawl Local, Firecrawl Blood"
 coverImage: "/images/generated/firecrawl-local-vs-firecrawl-blood-ai-agents/cover-poster.png"
-coverAlt: "Minimal white comparison card showing Firecrawl Local vs Firecrawl Blood: Free."
+coverAlt: "Minimal white comparison card comparing Firecrawl Local and Firecrawl Blood."
 coverCaption: "Original TechFind360 editorial graphic."
 proofImage: "/images/generated/firecrawl-local-vs-firecrawl-blood-ai-agents/insight-poster.png"
 visualCount: 4
