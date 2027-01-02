@@ -36,8 +36,5 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "content: publish scheduled AI guide"
             git push
-            NEW_GUIDE=$(git diff-tree --no-commit-id --name-only -r HEAD -- 'src/content/guides/*.md' | head -n 1)
-            if [ -n "$NEW_GUIDE" ]; then
-              node scripts/indexnow.mjs "$NEW_GUIDE" || echo "::warning::IndexNow notification failed; the site deployment can still succeed."
-            fi
           fi
+          node scripts/indexnow.mjs || echo "::warning::IndexNow notification failed; the site deployment can still succeed."
