@@ -26,15 +26,19 @@ jobs:
         run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-      - name: Commit generated content and notify IndexNow
+      - name: Commit, deploy and notify IndexNow
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/guides src/data/topic-queue.json social-export
-          if ! git diff --cached --quiet; then
-            git commit -m "content: publish scheduled AI guide"
-            git push
+          git add src/content/guides src/data/topic-queue.json public/covers social-export
+          if git diff --cached --quiet; then
+            echo "No new guide or cover was generated; skipping publish notification."
+            exit 0
           fi
-          node scripts/indexnow.mjs || echo "::warning::IndexNow notification failed; the site deployment can still succeed."
+          git commit -m "content: publish scheduled AI guide"
+          git push
+          echo "Waiting 60 seconds for Cloudflare Pages deployment to start and publish..."
+          sleep 60
+          node scripts/indexnow.mjs || echo "::warning::IndexNow notification failed or was rate-limited; content deployment remains successful and can be retried later."
