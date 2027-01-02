@@ -20,6 +20,95 @@
     "publishedAt": "2027-01-02T05:35:00.000Z"
   },
   {
+    "slug": "best-relay-app-alternatives-2027",
+    "titleIdea": "Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy",
+    "keyword": "best Relay.app alternatives 2027",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Recurring affiliate + high CPC",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "what-are-mcp-servers-guide-free-setups",
+    "titleIdea": "What Are MCP Servers? Plain-English Guide + 5 Best Free Setups",
+    "keyword": "what are MCP servers free setups",
+    "intent": "explainer",
+    "category": "AI Guides",
+    "monetizationAngle": "AdSense traffic and AI infrastructure",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "gumloop-vs-make-vs-zapier-10000-ai-tasks",
+    "titleIdea": "Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks",
+    "keyword": "Gumloop vs Make vs Zapier 10000 tasks cost",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Recurring affiliate + high CPC",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "lindy-ai-review-2027",
+    "titleIdea": "Lindy AI Review (2027): Worth $49/Month vs Building Your Own n8n Agent?",
+    "keyword": "Lindy AI review vs n8n agent",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Recurring affiliate + high CPC",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "small-agency-client-onboarding-automation",
+    "titleIdea": "How Small Agencies Automate Client Onboarding Without Expensive Zapier Plans",
+    "keyword": "small agency client onboarding automation checklist",
+    "intent": "tutorial",
+    "category": "Workflow Checklists",
+    "monetizationAngle": "Workflow checklist and email capture",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "aide-ai-review-customer-support-agents-pricing-and-partner-programme",
+    "keyword": "Aide AI customer support agents review partner programme",
+    "titleIdea": "Aide AI Review: Customer Support Agents, Pricing and Partner Programme",
+    "intent": "explainer",
+    "category": "AI Guides",
+    "monetizationAngle": "low-competition search traffic and AdSense",
+    "scoutGenerated": true,
+    "scoutMix": "explainer",
+    "startupSlug": "aide-ai",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.318Z"
+  },
+  {
+    "slug": "preloop-review-human-approval-and-governance-for-mcp-agents",
+    "keyword": "Preloop AI agent governance MCP review",
+    "titleIdea": "Preloop Review: Human Approval and Governance for MCP Agents",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
+    "scoutGenerated": true,
+    "scoutMix": "comparison",
+    "startupSlug": "preloop",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.317Z"
+  },
+  {
+    "slug": "scispot-mcp-server-what-it-means-for-governed-lab-data",
+    "keyword": "Scispot MCP server governed life science lab data",
+    "titleIdea": "Scispot MCP Server: What It Means for Governed Lab Data",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
+    "scoutGenerated": true,
+    "scoutMix": "comparison",
+    "startupSlug": "scispot-mcp",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.317Z"
+  },
+  {
     "slug": "how-to-build-an-ai-lead-capture-workflow",
     "keyword": "AI lead capture workflow tutorial",
     "titleIdea": "Build an AI Lead-Capture Workflow: A Practical No-Code Guide",
@@ -135,94 +224,5 @@
     "category": "Comparisons",
     "monetizationAngle": "AI hosting and SaaS",
     "status": "queued"
-  },
-  {
-    "slug": "best-relay-app-alternatives-2027",
-    "titleIdea": "Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy",
-    "keyword": "best Relay.app alternatives 2027",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "what-are-mcp-servers-guide-free-setups",
-    "titleIdea": "What Are MCP Servers? Plain-English Guide + 5 Best Free Setups",
-    "keyword": "what are MCP servers free setups",
-    "intent": "explainer",
-    "category": "AI Guides",
-    "monetizationAngle": "AdSense traffic and AI infrastructure",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "gumloop-vs-make-vs-zapier-10000-ai-tasks",
-    "titleIdea": "Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks",
-    "keyword": "Gumloop vs Make vs Zapier 10000 tasks cost",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "lindy-ai-review-2027",
-    "titleIdea": "Lindy AI Review (2027): Worth $49/Month vs Building Your Own n8n Agent?",
-    "keyword": "Lindy AI review vs n8n agent",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "small-agency-client-onboarding-automation",
-    "titleIdea": "How Small Agencies Automate Client Onboarding Without Expensive Zapier Plans",
-    "keyword": "small agency client onboarding automation checklist",
-    "intent": "tutorial",
-    "category": "Workflow Checklists",
-    "monetizationAngle": "Workflow checklist and email capture",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "preloop-review-human-approval-and-governance-for-mcp-agents",
-    "keyword": "Preloop AI agent governance MCP review",
-    "titleIdea": "Preloop Review: Human Approval and Governance for MCP Agents",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
-    "scoutGenerated": true,
-    "scoutMix": "comparison",
-    "startupSlug": "preloop",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.317Z"
-  },
-  {
-    "slug": "scispot-mcp-server-what-it-means-for-governed-lab-data",
-    "keyword": "Scispot MCP server governed life science lab data",
-    "titleIdea": "Scispot MCP Server: What It Means for Governed Lab Data",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
-    "scoutGenerated": true,
-    "scoutMix": "comparison",
-    "startupSlug": "scispot-mcp",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.317Z"
-  },
-  {
-    "slug": "aide-ai-review-customer-support-agents-pricing-and-partner-programme",
-    "keyword": "Aide AI customer support agents review partner programme",
-    "titleIdea": "Aide AI Review: Customer Support Agents, Pricing and Partner Programme",
-    "intent": "explainer",
-    "category": "AI Guides",
-    "monetizationAngle": "low-competition search traffic and AdSense",
-    "scoutGenerated": true,
-    "scoutMix": "explainer",
-    "startupSlug": "aide-ai",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.318Z"
   }
 ]
