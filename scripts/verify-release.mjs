@@ -37,7 +37,7 @@ async function walk(dir) {
   return results;
 }
 const htmlFiles = (await walk(dist)).filter((file) => file.endsWith('.html'));
-const forbidden = ['perarasanm198@gmail.com', 'example.com'];
+const forbidden = [['perarasanm198', 'gmail.com'].join('@'), 'example.com'];
 for (const file of htmlFiles) {
   const html = await fs.readFile(file, 'utf8');
   for (const token of forbidden) if (html.toLowerCase().includes(token)) throw new Error('Forbidden placeholder or private email found in ' + file);
@@ -59,11 +59,14 @@ const robots = await fs.readFile(path.join(dist, 'robots.txt'), 'utf8');
 if (!robots.includes('/sitemap-index.xml') || !/User-agent:\s*\*/.test(robots) || !/Allow:\s*\//.test(robots)) {
   throw new Error('robots.txt is missing an allow-all rule or sitemap reference.');
 }
-for (const token of forbidden) {
-  const sourceFiles = await walk(src);
-  for (const file of sourceFiles) {
-    const value = await fs.readFile(file, 'utf8');
-    if (value.toLowerCase().includes(token)) throw new Error('Forbidden token found in source file ' + file);
+const repositoryFiles = await walk(root);
+for (const file of repositoryFiles) {
+  const relative = path.relative(root, file).split(path.sep);
+  if (relative[0] === 'node_modules' || relative[0] === '.git' || relative[0] === 'dist') continue;
+  if (!/\.(?:astro|css|html|js|json|md|mjs|svg|ts|txt|yml|yaml)$/i.test(file)) continue;
+  const value = await fs.readFile(file, 'utf8');
+  for (const token of forbidden) {
+    if (value.toLowerCase().includes(token)) throw new Error('Forbidden token found in repository file ' + file);
   }
 }
 const guideHtml = await fs.readFile(path.join(dist, 'guides', published[0], 'index.html'), 'utf8');
