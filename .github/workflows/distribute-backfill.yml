@@ -1,0 +1,64 @@
+name: Manual social distribution backfill
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Optional published guide slug; leave blank to distribute pending published guides'
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: social-distribution
+  cancel-in-progress: false
+jobs:
+  distribute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Generate missing social packs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -n "${{ inputs.slug }}" ]; then
+            node scripts/generate-backfill-social.mjs --slug "${{ inputs.slug }}"
+          else
+            node scripts/generate-backfill-social.mjs
+          fi
+      - name: Verify canonical article URLs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          for file in social-export/*.json; do
+            [ -e "$file" ] || continue
+            URL=$(node -e "const x=require('./'+process.argv[1]);process.stdout.write(x.canonicalUrl)" "$file")
+            CODE=$(curl -L -sS -o /dev/null -w '%{http_code}' "$URL" || true)
+            if [ "$CODE" != "200" ]; then echo "::warning::Skipping distribution because $URL returned HTTP $CODE"; fi
+          done
+      - name: Distribute requested or pending guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          if [ -n "${{ inputs.slug }}" ]; then node scripts/distribute.mjs --slug "${{ inputs.slug }}"; else node scripts/distribute.mjs; fi
+      - name: Commit backfill exports and distribution log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social-export src/data/distribution-log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: backfill social packs and distribution log [skip ci]"
+            git push
+          fi
