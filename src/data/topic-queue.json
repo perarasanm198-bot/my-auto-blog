@@ -185,5 +185,44 @@
     "monetizationAngle": "Workflow checklist and email capture",
     "status": "queued",
     "seededAt": "2027-01-02T00:00:00.000Z"
+  },
+  {
+    "slug": "preloop-review-human-approval-and-governance-for-mcp-agents",
+    "keyword": "Preloop AI agent governance MCP review",
+    "titleIdea": "Preloop Review: Human Approval and Governance for MCP Agents",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
+    "scoutGenerated": true,
+    "scoutMix": "comparison",
+    "startupSlug": "preloop",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.317Z"
+  },
+  {
+    "slug": "scispot-mcp-server-what-it-means-for-governed-lab-data",
+    "keyword": "Scispot MCP server governed life science lab data",
+    "titleIdea": "Scispot MCP Server: What It Means for Governed Lab Data",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
+    "scoutGenerated": true,
+    "scoutMix": "comparison",
+    "startupSlug": "scispot-mcp",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.317Z"
+  },
+  {
+    "slug": "aide-ai-review-customer-support-agents-pricing-and-partner-programme",
+    "keyword": "Aide AI customer support agents review partner programme",
+    "titleIdea": "Aide AI Review: Customer Support Agents, Pricing and Partner Programme",
+    "intent": "explainer",
+    "category": "AI Guides",
+    "monetizationAngle": "low-competition search traffic and AdSense",
+    "scoutGenerated": true,
+    "scoutMix": "explainer",
+    "startupSlug": "aide-ai",
+    "status": "queued",
+    "discoveredAt": "2027-01-02T06:55:19.318Z"
   }
 ]
