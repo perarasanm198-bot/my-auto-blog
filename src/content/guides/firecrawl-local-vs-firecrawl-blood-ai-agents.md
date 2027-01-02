@@ -206,7 +206,7 @@ If you are comparing the operating cost of a larger automation, use the [TechFin
 
 ### Is Firecrawl Blood an official Firecrawl product?
 
-No. The repository describes Firecrawl Blood as a personal experiment and explicitly says it is not an official release. It is a rewrite of Firecrawl Local in the Blood programming language. Its README also labels Blood pre-alpha and warns that its TLS stack is unaudited. Treat it as experimental software, not a supported production dependency.
+No. The repository calls it a personal experiment and explicitly says it is not an official release. It rewrites Firecrawl Local in Blood. The README labels Blood pre-alpha and warns that its TLS stack is unaudited. Treat it as experimental software, not a supported production dependency.
 
 ### Does Firecrawl Local need an API key for local scraping?
 
@@ -214,7 +214,7 @@ No API key is required for the documented local scrape, crawl, map and local API
 
 ### Is Firecrawl Blood completely offline?
 
-No. Its README describes local scrape, crawl and map operations, but search and Alexandria capabilities use Firecrawl Cloud. It also documents cloud fallback for certain blocked pages and retries. The README warns that scrape and serve retries may send the full URL to the cloud, so do not assume every request stays on-device.
+No. Its README says local scrape, crawl and map run on-device, but web search and Alexandria use Firecrawl Cloud. It also documents cloud fallback for blocked pages and retries; `scrape` and `serve` may send full URLs on retry. So local use is not an offline guarantee.
 
 ### Can I use Firecrawl Blood for production AI agents?
 
