@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "description": "Only enable a program after approval and after replacing its blank URL with the exact tracked destination. Blank URLs are intentionally ignored by generation and rendering.",
+  "programs": [
+    {
+      "id": "make",
+      "name": "Make",
+      "category": "workflow-automation",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "https://www.make.com/affiliate",
+      "description": "Workflow automation; prioritise comparison and implementation guides."
+    },
+    {
+      "id": "n8n-cloud",
+      "name": "n8n Cloud",
+      "category": "workflow-automation",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "https://n8n.io/affiliates/",
+      "description": "Cloud-hosted workflow automation; distinguish Cloud referrals from self-hosted Community Edition."
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "workflow-automation",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "https://zapier.com/partner-program",
+      "description": "Automation platform; confirm current eligibility and commission terms."
+    },
+    {
+      "id": "hostinger",
+      "name": "Hostinger",
+      "category": "hosting",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "https://www.hostinger.com/in/affiliates",
+      "description": "Hosting and VPS; disclose initial-purchase commission terms."
+    },
+    {
+      "id": "digitalocean",
+      "name": "DigitalOcean",
+      "category": "hosting",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "https://www.digitalocean.com/affiliates",
+      "description": "Cloud infrastructure and VPS; useful for self-hosting tutorials."
+    },
+    {
+      "id": "ai-saas",
+      "name": "Approved AI SaaS partner",
+      "category": "ai-software",
+      "enabled": false,
+      "url": "",
+      "applicationUrl": "",
+      "description": "Add only after verifying the vendor's official partner terms and approval."
+    }
+  ]
+}
