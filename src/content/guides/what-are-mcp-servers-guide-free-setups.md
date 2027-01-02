@@ -35,7 +35,7 @@ Instead of hardcoding integrations, an MCP server translates your local files, d
 * **Verified Fact:** MCP is an open standard designed to decouple AI models from data sources, using JSON-RPC messages over standard input/output (stdio) or HTTP/Server-Sent Events (SSE).
 * **Editorial Judgement:** While MCP is currently championed heavily by Anthropic and ecosystems building around Claude, its long-term viability as a universal cross-vendor standard depends entirely on broader adoption by OpenAI, Google, and open-source orchestrators. As of now, support outside of specific desktop applications remains uneven.
 
-Before diving into advanced infrastructure, ensure you understand the foundational concepts covered in our guide on [ai-automation-basics](/guides/ai-automation-basics/).
+Before diving into advanced infrastructure, ensure you understand the foundational concepts covered in our guide on [AI Automation for Small Businesses: Start With One Reliable Workflow](/guides/ai-automation-basics/).
 
 ---
 
@@ -134,7 +134,7 @@ All of the following setups rely on open-source, community-maintained or officia
   3. Query past decisions in future chats.
 * **Trade-Offs:** The graph relies on the AI model accurately deciding when and what to store; over time, incorrect or contradictory memories can pollute the local data store.
 
-For broader workflow expansions beyond local servers, review our insights on [best-free-ai-tools-for-freelancers](/guides/best-free-ai-tools-for-freelancers/).
+For broader workflow expansions beyond local servers, review our insights on [The Best Free AI Tools for Freelancers: What Is Actually Useful?](/guides/best-free-ai-tools-for-freelancers/).
 
 ---
 
