@@ -91,6 +91,10 @@ Instead of routing data through rigid app-to-app steps, Gumloop treats data like
 ---
 
 ## Practical Setup Steps for 10,000 Monthly AI Tasks
+## Estimate your workflow usage
+
+Use the [TechFind360 automation monthly cost estimator](/tools/#automation-estimator) to model your monthly runs and average step count before comparing plans. The tool shows simplified usage estimates, not a live price quote; check each vendor's current billing definitions and allowances.
+
 
 Before committing to a yearly subscription on any platform, execute these steps to validate your architecture:
 
