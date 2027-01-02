@@ -51,7 +51,20 @@ jobs:
             exit 0
           fi
           git commit -m "content: publish scheduled AI guide"
-          git push
+          push_with_rebase() {
+            for attempt in 1 2 3; do
+              echo "Syncing with origin/main (attempt $attempt/3)..."
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                return 0
+              fi
+              echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
+            done
+            echo "::error::Push failed after 3 fetch/rebase attempts."
+            return 1
+          }
+          push_with_rebase
           echo "Waiting 60 seconds for Cloudflare Pages deployment..."
           sleep 60
           node scripts/indexnow.mjs "$SLUG" || echo "::warning::IndexNow notification failed or was rate-limited; content deployment remains successful."
