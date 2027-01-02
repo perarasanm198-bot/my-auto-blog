@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search the TechFind360 library" description="Search practical AI, automation and software guides from TechFind360.">
+<section class="search-page wrap">
+  <div class="eyebrow">The library</div>
+  <h1>Find the useful bit.</h1>
+  <p>Search across TechFind360 guides, comparisons and practical walkthroughs.</p>
+  <div id="search" class="pagefind-search" aria-label="Search all guides"></div>
+</section>
+</Base>
+<style>
+.search-page{padding:64px 0 90px;max-width:900px}.search-page h1{font:800 clamp(2rem,4vw,3rem)/1.12 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em;margin:12px 0}.search-page>p{color:var(--muted);margin-bottom:30px}.pagefind-search{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--paper);--pagefind-ui-border:var(--border);--pagefind-ui-tag:var(--surface)}
+</style>
+<script>
+import PagefindUI from "/pagefind/pagefind-ui.js";
+new PagefindUI({ element: "#search", showSubResults: true, showImages: true, resetStyles: false });
+</script>
