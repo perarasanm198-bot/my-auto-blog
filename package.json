@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/write-robots.mjs && astro build && npx --yes pagefind --site dist",
+    "build": "node scripts/write-robots.mjs && node scripts/generate-weekly-digest.mjs && astro build && npx --yes pagefind --site dist",
     "preview": "astro preview",
     "generate": "node scripts/auto-generate.mjs",
     "generate:visuals": "node scripts/generate-visuals.mjs",
@@ -22,7 +22,8 @@
     "fetch:source": "node scripts/fetch-source.mjs",
     "check:links:local": "node scripts/check-local-links.mjs",
     "build:astro": "node scripts/write-robots.mjs && astro build",
-    "audit:links": "npm run check:links:local"
+    "audit:links": "npm run check:links:local",
+    "digest:generate": "node scripts/generate-weekly-digest.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
