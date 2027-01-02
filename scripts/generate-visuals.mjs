@@ -316,7 +316,11 @@ async function choosePhoto(root, slug, title, description, destination) {
     'Landscape 16:9 composition, natural warm ivory and wood palette, believable photography, no people, no storefronts, no architecture or building facades.',
     'The laptop screen must be completely blank and unlit. Strictly NO text, letters, numbers, diagrams, annotations, labels, logos, watermarks, signage, posters, UI screenshots or readable marks anywhere in the image.'
   ].join(' ');
-  if (process.env.PEXELS_API_KEY) {\n    try { return await pexelsPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }\n    catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }\n  }\n  if (process.env.PIXABAY_API_KEY) {
+  if (process.env.PEXELS_API_KEY) {
+    try { return await pexelsPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
+    catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
+  }
+  if (process.env.PIXABAY_API_KEY) {
     try { return await pixabayPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
     catch (error) { console.warn('Pixabay photo fallback for ' + slug + ': ' + error.message); }
   }
