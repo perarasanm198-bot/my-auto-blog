@@ -24,6 +24,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_URL: ${{ vars.SITE_URL }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
       - name: Export guide SVGs as crisp PNGs
         run: npm run export:pngs
       - name: Refresh all existing social exports
@@ -37,6 +40,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
       - name: Commit, deploy and notify IndexNow
         id: publish
         env:

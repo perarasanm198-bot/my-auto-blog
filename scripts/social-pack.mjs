@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ensurePngCopy } from './export-pngs.mjs';
+import sharp from 'sharp';
 
 const banned = [
   'game-changer',
@@ -16,7 +17,7 @@ function frontmatter(md) {
   const m = md.match(/^---\s*\n([\s\S]*?)\n---/);
   const get = (key) => (m?.[1]?.match(new RegExp('^' + key + ':\\s*(.+)$', 'm'))?.[1] || '')
     .trim().replace(/^['"]|['"]$/g, '');
-  return { title: get('title'), description: get('description'), category: get('category'), coverImage: get('coverImage') };
+  return { title: get('title'), description: get('description'), category: get('category'), coverImage: get('coverImage'), insightImage: get('insightImage') || get('proofImage'), workflowImage: get('workflowImage'), pinterestImage: get('pinterestImage'), photoCredit: get('photoCredit'), photoCreditUrl: get('photoCreditUrl') };
 }
 
 function jsonOnly(value) {
@@ -133,7 +134,7 @@ function buildFallbackPack({ title, summary, headings, canonicalUrl }) {
     redditComment,
     blueskyPost,
     pinterestTitle: title,
-    pinterestDescription: `This guide covers ${context.toLowerCase()} with practical considerations. The four-step workflow diagram gives a quick visual overview of the process.`,
+    pinterestDescription: `This guide covers ${context.toLowerCase()} with practical considerations. The four-step workflow poster gives a quick visual overview of the process.`,
   };
 }
 
@@ -161,8 +162,23 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
   const devtoMarkdown = await toDevtoMarkdown(markdown, normalizedSiteUrl);
   const summary = fm.description || devtoMarkdown.replace(/[#*_\`]/g, '').replace(/\s+/g, ' ').slice(0, 220);
   const headings = extractHeadings(markdown);
-  const coverImagePath = fm.coverImage || '';
-  const coverImageUrl = coverImagePath ? new URL(await ensurePngCopy(coverImagePath), normalizedSiteUrl).href : '';
+  const verifyPoster = async (imagePath, name, width, height) => {
+    if (!imagePath || !imagePath.startsWith('/images/generated/' + slug + '/')) {
+      throw new Error('Missing ' + name + ' poster path for ' + slug);
+    }
+    const localPath = path.join(root, 'public', imagePath.replace(/^\/+/, ''));
+    const [stat, metadata] = await Promise.all([fs.stat(localPath), sharp(localPath).metadata()]);
+    if (stat.size <= 10 * 1024 || metadata.format !== 'png' || metadata.width !== width || metadata.height !== height) {
+      throw new Error('Invalid ' + name + ' poster for ' + slug + ': ' + stat.size + ' bytes, ' + metadata.width + 'x' + metadata.height);
+    }
+    return new URL(imagePath, normalizedSiteUrl).href;
+  };
+  const [coverImageUrl, insightImageUrl, workflowImageUrl, pinterestImageUrl] = await Promise.all([
+    verifyPoster(fm.coverImage, 'cover', 1200, 675),
+    verifyPoster(fm.insightImage, 'insight', 1200, 900),
+    verifyPoster(fm.workflowImage, 'workflow', 1200, 900),
+    verifyPoster(fm.pinterestImage, 'Pinterest', 1000, 1500)
+  ]);
   const prompt = [
     'Write a natural social pack for a solo automation builder sharing practical notes.',
     'Use short plain-English sentences, honest trade-offs, no fake personal experience, benchmark numbers or unsupported claims.',
@@ -174,7 +190,7 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
     'Article headings: ' + headings.join(' | '),
     'Article: ' + devtoMarkdown.slice(0, 12000),
     'Return JSON only with string fields xPost, linkedinPost, redditComment, blueskyPost, pinterestTitle, pinterestDescription.',
-    'X and Bluesky should be concise; LinkedIn should be roughly 120–180 words. Pinterest description must be exactly two sentences and mention the four-step workflow diagram.',
+    'X and Bluesky should be concise; LinkedIn should be roughly 120–180 words. Pinterest description must be exactly two useful sentences, include a specific reader hook and mention the four-step workflow poster.',
   ].join('\n\n');
 
   let generated;
@@ -242,6 +258,13 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
     slug,
     canonicalUrl,
     coverImageUrl,
+    insightImageUrl,
+    workflowImageUrl,
+    pinterestImageUrl,
+    pinterestTitle: pack.pinterestTitle,
+    pinterestDescription: pack.pinterestDescription,
+    photoCredit: fm.photoCredit || '',
+    photoCreditUrl: fm.photoCreditUrl || '',
     summary,
     tags: [...new Set((fm.category + ' ' + articleTitle).toLowerCase().match(/[a-z0-9]+/g) || [])].filter((tag) => tag.length > 2).slice(0, 8),
     devtoMarkdown,

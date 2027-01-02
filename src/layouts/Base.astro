@@ -3,7 +3,7 @@ import config from '../data/site-config.json';
 const { title = config.brand, description = config.description, canonical, socialImage, ogType = 'website' } = Astro.props;
 const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
-const googleSiteVerification = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim();
+const googleSiteVerification = (import.meta.env.GSC_VERIFICATION || process.env.GSC_VERIFICATION || import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim();
 const newsletterUrl = config.newsletter?.url || '';
 const newsletterReady = /^https:\/\//.test(newsletterUrl) && !newsletterUrl.includes('_URL');
 const selectedImage = socialImage || '/images/png/editorial/hero-overview.png';

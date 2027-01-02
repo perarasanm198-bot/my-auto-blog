@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { writeArticleVisuals } from './generate-visuals.mjs';
+import { generateArticleVisuals } from './generate-visuals.mjs';
 import { generateSocialPack } from './social-pack.mjs';
 
 const root = process.cwd();
@@ -70,9 +70,9 @@ const affiliateCatalog = (Array.isArray(config.affiliateCatalog) ? config.affili
   .filter(item => typeof item.url === 'string' && /^https:\/\//i.test(item.url) && !/AFFILIATE_URL|example\.com|placeholder/i.test(item.url))
   .map(item => ({ name: item.name || item.title || 'Approved tool', url: item.url, description: item.description || '' }));
 const existingGuides = await Promise.all(files.map(async file => {
-  const slug = file.replace(/\\.md$/i, '');
+  const slug = file.replace(/\.md$/i, '');
   const source = await fs.readFile(path.join(guidesDir, file), 'utf8');
-  const titleLine = source.match(/^title:\\s*(.+)\\s*$/m)?.[1];
+  const titleLine = source.match(/^title:\s*(.+)\s*$/m)?.[1];
   let title = titleLine || slug.replace(/-/g, ' ');
   if (title.startsWith('"') && title.endsWith('"')) {
     try { title = JSON.parse(title); } catch { title = title.slice(1, -1); }
@@ -112,16 +112,41 @@ if (affiliateCatalog.length && usedAffiliates.length === 0) {
   const relevant = affiliateCatalog.slice(0, 2);
   response += `\n\n## Tools to explore\n\n${relevant.map(item => `- [${item.name}](${item.url}) — ${item.description || 'Review the provider’s current features and terms.'}`).join('\n')}\n\n*Affiliate disclosure: qualifying purchases may earn TechFind360 a commission at no extra cost to you.*\n`;
 }
-const visualSet = /compar|versus|vs\./i.test(topic.titleIdea) ? { hero: '/images/editorial/hero-comparison.svg', proof: '/images/editorial/pricing-proof.svg', heroAlt: 'A clean editorial comparison workspace with two side-by-side tool evaluation panels', heroCaption: 'A clear comparison starts with the work each tool needs to do.', proofAlt: 'A side-by-side plan verification workspace for checking published pricing and feature limits', proofCaption: 'Verify current pricing and plan limits on the provider’s own site.' } : { hero: '/images/editorial/hero-workspace.svg', proof: '/images/editorial/workflow-review.svg', heroAlt: 'A calm editorial workspace for researching and planning an AI workflow', heroCaption: 'Start with the task, then choose the simplest reliable workflow.', proofAlt: 'A workflow review desk showing a practical process and a human verification step', proofCaption: 'A useful workflow makes each hand-off and review step visible.' };
-const diagramPath = await writeArticleVisuals({ root, slug: topic.slug, title: topic.titleIdea, markdown: response });
-const proofFigure = `\n\n<figure class="editorial-figure"><img src="${visualSet.proof}" alt="${visualSet.proofAlt}" width="1200" height="900" loading="lazy" /><figcaption>${visualSet.proofCaption}</figcaption></figure>\n`;
+const visuals = await generateArticleVisuals({
+  root,
+  slug: topic.slug,
+  title: topic.titleIdea,
+  markdown: response,
+  category: topic.category,
+  description: 'A practical guide to ' + topic.keyword + ' with clear steps and honest trade-offs.'
+});
+const htmlEscape = value => String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const photoCredit = visuals.creditUrl
+  ? 'Photo credit: <a href="' + htmlEscape(visuals.creditUrl) + '" rel="nofollow noopener noreferrer">' + htmlEscape(visuals.creditText) + '</a>.'
+  : 'Photo credit: ' + htmlEscape(visuals.creditText) + '.';
+const insightFigure = '<figure class="editorial-figure"><img src="' + visuals.insightImage + '" alt="Three key takeaways from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. ' + photoCredit + '</figcaption></figure>';
+const workflowFigure = '<figure class="editorial-figure"><img src="' + visuals.workflowImage + '" alt="Four real steps from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. ' + photoCredit + '</figcaption></figure>';
+response = response.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
 const firstSection = response.search(/^## .+$/m);
-if (firstSection >= 0) { const sectionEnd = response.indexOf('\n## ', firstSection + 4); const insertAt = sectionEnd >= 0 ? sectionEnd : response.length; response = response.slice(0, insertAt) + proofFigure + response.slice(insertAt); } else response += proofFigure;
-const flowFigure = `\n\n<figure class="editorial-figure"><img src="${diagramPath}" alt="Four-step workflow diagram for ${topic.titleIdea}: trigger, process, integrate and complete" width="1200" height="900" loading="lazy" /><figcaption>The four-step workflow: trigger, process, integrate and verify completion.</figcaption></figure>\n`;
+if (firstSection >= 0) {
+  const sectionEnd = response.indexOf('\n## ', firstSection + 4);
+  const insertAt = sectionEnd >= 0 ? sectionEnd : response.length;
+  response = response.slice(0, insertAt) + '\n\n' + insightFigure + '\n\n' + response.slice(insertAt);
+} else response += '\n\n' + insightFigure;
 const verdictIndex = response.search(/^## (?:Conclusion|Verdict|Final thoughts|Frequently asked questions|FAQ)/im);
-if (verdictIndex >= 0) response = response.slice(0, verdictIndex) + flowFigure + response.slice(verdictIndex); else response += flowFigure;
-response = response.replace(/\n?[ \t]*<figure\b[\s\S]*?<\/figure>[ \t]*\n?/g, block => `\n\n${block.trim()}\n\n`).replace(/\n{3,}/g, '\n\n');
-const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visualSet.hero)}\ncoverAlt: ${JSON.stringify(visualSet.heroAlt)}\ncoverCaption: ${JSON.stringify(visualSet.heroCaption)}\nproofImage: ${JSON.stringify(visualSet.proof)}\nvisualCount: 3\n---\n\n`;
+if (verdictIndex >= 0) response = response.slice(0, verdictIndex) + workflowFigure + '\n\n' + response.slice(verdictIndex);
+else response += '\n\n' + workflowFigure;
+response = response.replace(/\n{3,}/g, '\n\n').trim();
+const titleBySlug = new Map(existingGuides.map(item => [item.slug, item.title]));
+response = response.replace(/\[([^\]]+)\]\((\/guides\/([a-z0-9-]+)\/?)(?:#[^)]+)?\)/g, (whole, label, href, slug) => {
+  const natural = titleBySlug.get(slug) || slug.replace(/-/g, ' ');
+  return label.trim() === href || label.trim() === slug || label.trim().startsWith('/guides/') ? '[' + natural + '](' + href + ')' : whole;
+});
+response = response.replace(/(^|\s)\/guides\/([a-z0-9-]+)\/?(?=$|[\s,.;!?])/gm, (whole, prefix, slug) => {
+  const natural = titleBySlug.get(slug) || slug.replace(/-/g, ' ');
+  return prefix + '[' + natural + '](/guides/' + slug + '/)';
+});
+const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visuals.coverImage)}\ncoverAlt: ${JSON.stringify('Sunlit editorial poster for ' + topic.titleIdea)}\ncoverCaption: ${JSON.stringify('A topic-matched editorial photo and practical takeaway. ' + visuals.creditText)}\nproofImage: ${JSON.stringify(visuals.insightImage)}\ninsightImage: ${JSON.stringify(visuals.insightImage)}\nworkflowImage: ${JSON.stringify(visuals.workflowImage)}\npinterestImage: ${JSON.stringify(visuals.pinterestImage)}\nphotoCredit: ${JSON.stringify(visuals.creditText)}\nphotoCreditUrl: ${JSON.stringify(visuals.creditUrl)}\nvisualCount: 4\n---\n\n`;
 await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + response + '\n', 'utf8');
 topic.status = 'published';
 topic.publishedAt = new Date().toISOString();

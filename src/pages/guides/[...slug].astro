@@ -22,9 +22,9 @@ const relatedGuides = [
 
 const cover = post.data.coverImage || post.data.heroImage;
 const coverAlt = post.data.coverAlt || 'Editorial visual for ' + post.data.title;
-const socialCover = cover
+const socialCover = cover && /\.svg$/i.test(cover)
   ? cover.replace('/images/', '/images/png/').replace(/\.svg$/i, '.png')
-  : '/images/png/editorial/hero-overview.png';
+  : (cover || '/images/png/editorial/hero-overview.png');
 const siteUrl = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 const canonicalUrl = new URL('/guides/' + post.id + '/', siteUrl).href;
 
@@ -81,7 +81,7 @@ const jsonLd = {
     <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} · {post.data.author} · {post.data.visualCount || 3} visuals</div>
     <h1>{post.data.title}</h1>
     <p>{post.data.description}</p>
-    {cover && <figure class="editorial-figure hero-figure"><img class="guide-cover" src={cover} alt={coverAlt} width="1200" height="900" fetchpriority="high" /><figcaption>{post.data.coverCaption || 'A practical editorial view of the topic.'}</figcaption></figure>}
+    {cover && <figure class="editorial-figure hero-figure"><img class="guide-cover" src={cover} alt={coverAlt} width="1200" height="675" fetchpriority="high" /><figcaption>{post.data.coverCaption || 'A practical editorial view of the topic.'}</figcaption></figure>}
     <p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p>
     <div class="prose">
       <h2>At a glance</h2>

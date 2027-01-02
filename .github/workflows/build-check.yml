@@ -24,6 +24,14 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Generate or verify topic-matched editorial posters for every guide
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: npm run generate:visuals -- --all
       - name: Export every public SVG as a crisp PNG
         run: npm run export:pngs
       - name: Refresh existing social exports without AI calls
@@ -37,20 +45,42 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
       - name: Validate rich-image RSS XML
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('dist/rss-social.xml'); print('dist/rss-social.xml is valid XML')"
       - name: Verify built routes, metadata and internal links
         run: npm run verify:release
 
-      - name: Commit generated PNG assets after main-branch verification
+      - name: Refresh existing Dev.to articles with the new cover and inline posters
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: node scripts/syndicate-devto.mjs --force
+
+      - name: Commit generated posters, guide references and refreshed social packs
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/png
-          if ! git diff --cached --quiet; then
-            git commit -m "assets: publish verified PNG syndication images"
-            git push
-          else
-            echo "All generated PNG assets are already committed."
+          git add src/content/guides public/images/generated public/images/stock social-export src/data/distribution-log.json
+          if git diff --cached --quiet; then
+            echo "All generated posters and social packs are already committed."
+            exit 0
           fi
+          git commit -m "assets: backfill topic-matched editorial posters [skip ci]"
+          for attempt in 1 2 3; do
+            echo "Syncing with origin/main (attempt $attempt/3)..."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::Rebase failed; refusing a force push."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
+          done
+          echo "::error::Push failed after 3 fetch/rebase attempts."
+          exit 1
