@@ -5,7 +5,7 @@
         "status": "published",
         "id": 5437946,
         "url": "https://dev.to/perarasanm198bot/best-relayapp-alternatives-in-2027-gumloop-vs-n8n-vs-lindy-21o2",
-        "at": "2027-01-02T13:57:58.230Z",
+        "at": "2027-01-02T14:46:42.389Z",
         "synced": true
       }
     },
@@ -14,7 +14,7 @@
         "status": "published",
         "id": 5437990,
         "url": "https://dev.to/perarasanm198bot/n8n-vs-make-vs-zapier-which-automation-tool-fits-a-small-business-4b6n",
-        "at": "2027-01-02T13:58:01.279Z",
+        "at": "2027-01-02T14:46:44.750Z",
         "synced": true
       }
     },
@@ -23,7 +23,7 @@
         "status": "published",
         "id": 5438489,
         "url": "https://dev.to/perarasanm198bot/what-are-mcp-servers-plain-english-guide-5-best-free-setups-37mh",
-        "at": "2027-01-02T13:58:02.652Z",
+        "at": "2027-01-02T14:46:45.963Z",
         "synced": true
       }
     },
@@ -31,14 +31,14 @@
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T13:57:57.962Z"
+        "at": "2027-01-02T14:46:42.206Z"
       }
     },
     "best-free-ai-tools-for-freelancers": {
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T13:57:57.962Z"
+        "at": "2027-01-02T14:46:42.207Z"
       }
     },
     "gumloop-vs-make-vs-zapier-10000-ai-tasks": {
@@ -46,7 +46,7 @@
         "status": "published",
         "id": 5438585,
         "url": "https://dev.to/perarasanm198bot/gumloop-vs-makecom-vs-zapier-real-monthly-cost-for-10000-ai-tasks-5k9",
-        "at": "2027-01-02T13:57:59.831Z",
+        "at": "2027-01-02T14:46:43.557Z",
         "synced": true
       }
     },
@@ -54,14 +54,14 @@
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T13:57:59.831Z"
+        "at": "2027-01-02T14:46:43.557Z"
       }
     },
     "ai-agent-security-checklist-before-granting-access": {
       "devto": {
         "status": "skipped",
         "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T13:57:57.961Z"
+        "at": "2027-01-02T14:46:42.203Z"
       }
     }
   }
