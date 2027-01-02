@@ -24,7 +24,7 @@ function readFrontmatter(source) {
     if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replace(/''/g, "'");
     return value;
   };
-  return { raw, title: get('title'), description: get('description'), category: get('category') || 'AI Guides', coverImage: get('coverImage') };
+  return { raw, title: get('title'), description: get('description'), category: get('category') || 'AI Guides', coverImage: get('coverImage'), tools: get('tools') };
 }
 function setFrontmatterValue(raw, key, value) {
   const line = key + ': ' + (typeof value === 'number' ? value : quoted(value));
@@ -391,13 +391,33 @@ function mosaic(slug) {
   }
   return node('div',{display:'flex',flexDirection:'row',flexWrap:'wrap',width:224,height:224,gap:8,padding:12,borderRadius:30,backgroundColor:'#18181B',border:'1px solid #3F3F46'},cells);
 }
-function comparisonVisual(slug) {
+function extractComparisonTools(slug, title, explicitTools = '') {
+  const catalogue = [
+    ['n8n', /(?:^|[^a-z0-9])n8n(?:$|[^a-z0-9])/i],
+    ['Make', /(?:^|[^a-z0-9])make(?:\\.com)?(?:$|[^a-z0-9])/i],
+    ['Zapier', /(?:^|[^a-z0-9])zapier(?:$|[^a-z0-9])/i],
+    ['Gumloop', /(?:^|[^a-z0-9])gumloop(?:$|[^a-z0-9])/i],
+    ['Lindy', /(?:^|[^a-z0-9])lindy(?:$|[^a-z0-9])/i],
+    ['Firecrawl', /(?:^|[^a-z0-9])firecrawl(?:$|[^a-z0-9])/i],
+    ['Relay.app', /(?:^|[^a-z0-9])relay(?:\\.app)?(?:$|[^a-z0-9])/i],
+    ['Claude', /(?:^|[^a-z0-9])claude(?:$|[^a-z0-9])/i],
+    ['ChatGPT', /(?:^|[^a-z0-9])chatgpt(?:$|[^a-z0-9])/i],
+    ['Notion', /(?:^|[^a-z0-9])notion(?:$|[^a-z0-9])/i],
+    ['ClickUp', /(?:^|[^a-z0-9])clickup(?:$|[^a-z0-9])/i]
+  ];
+  const source = String(title || '') + ' ' + String(slug || '').replace(/-/g, ' ');
+  const explicit = String(explicitTools || '').split(/[,|]/).map(value => value.trim()).filter(Boolean);
+  const matches = catalogue.map(([name, pattern]) => ({ name, index: source.search(pattern) }))
+    .filter(item => item.index >= 0).sort((a, b) => a.index - b.index).map(item => item.name);
+  return [...explicit, ...matches].filter((name, index, all) =>
+    all.findIndex(item => item.toLowerCase() === name.toLowerCase()) === index).slice(0, 3);
+}
+function comparisonVisual(slug, title, explicitTools = '') {
   const isCost=slug==='gumloop-vs-make-vs-zapier-10000-ai-tasks';
-  const rows=isCost?[
-    ['Gumloop','10k runs','credits'],
-    ['Make','10k ops','operations'],
-    ['Zapier','10k tasks','tasks']
-  ]:[['Gumloop','Visual AI flows','AI workflows'],['n8n','Flexible automation','Self-host / cloud'],['Lindy','AI agents','Agent workflows']];
+  const tools=extractComparisonTools(slug,title,explicitTools);
+  const labels=tools.length >= 2 ? tools : ['Tool A','Tool B','Tool C'];
+  const rows=isCost ? labels.map((name,i)=>[name,['10k runs','10k ops','10k tasks'][i] || 'Usage varies',['credits','operations','tasks'][i] || 'check plan']) :
+    labels.map((name,i)=>[name,['Primary workflow','Alternative workflow','Third option'][i] || 'Compare fit']);
   return node('div',{display:'flex',flexDirection:'column',width:440,padding:24,gap:18,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E5E2DC',boxShadow:'0 12px 28px rgba(24,24,27,.08)'},[
     node('div',{display:'flex',justifyContent:'space-between',alignItems:'center'},[
       node('div',{fontSize:13,fontWeight:800,color:'#71717A',letterSpacing:1},isCost?'10,000-RUN COST CHECK':'TOOL SHORTLIST'),
@@ -423,7 +443,7 @@ function processVisual(slug) {
     ...(i<3?[node('div',{fontSize:20,color:'#A1A1AA',fontWeight:800},'→')]:[])
   ]));
 }
-function coverSvg(slug,title,category) {
+function coverSvg(slug,title,category,frontmatter = {}) {
   const style=styleFor(slug), headline=headlineFor(slug,title);
   if(style==='B') return posterRoot(1200,675,'#09090B',[
     brandMark(true),
@@ -445,7 +465,7 @@ function coverSvg(slug,title,category) {
         node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#18181B'},headline),
         node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
       ]),
-      comparisonVisual(slug)
+      comparisonVisual(slug,title,frontmatter.tools)
     ])
   ],28);
   if(style==='D') return posterRoot(1200,675,'#F6F3EC',[
@@ -595,7 +615,7 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   body = body.replace(/\n{3,}/g, '\n\n').trim();
   await fs.writeFile(fullPath, '---\n' + front.trim() + '\n---\n\n' + body + '\n', 'utf8');
 }
-export async function generateArticleVisuals({ root = process.cwd(), slug, title, markdown = '', category = 'AI Guides', description = '' }) {
+export async function generateArticleVisuals({ root = process.cwd(), slug, title, markdown = '', category = 'AI Guides', description = '', tools = '' }) {
   if (!/^[a-z0-9-]{2,72}$/.test(slug)) throw new Error('Invalid guide slug: ' + slug);
   const guideTitle=cleanText(title||slug.replace(/-/g,' '),160);
   const folder=path.join(root,'public/images/generated',slug);
@@ -612,7 +632,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   const workflowImage='/images/generated/'+slug+'/workflow-poster.png';
   const pinterestImage='/images/generated/'+slug+'/pinterest-poster.png';
   await Promise.all([
-    renderPoster(coverSvg(slug,guideTitle,category),path.join(folder,'cover-poster.png'),1200,675),
+    renderPoster(coverSvg(slug,guideTitle,category,{ tools }),path.join(folder,'cover-poster.png'),1200,675),
     renderPoster(insightSvg(guideTitle,takeaways,category),path.join(folder,'insight-poster.png'),1200,900),
     renderPoster(workflowSvg(guideTitle,steps,category),path.join(folder,'workflow-poster.png'),1200,900),
     renderPoster(pinterestSvg(slug,guideTitle,category,takeaways),path.join(folder,'pinterest-poster.png'),1000,1500)
@@ -663,7 +683,7 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
       continue;
     }
 
-    const generated = await generateArticleVisuals({ root, slug, title, markdown: source, category: fm.category, description: fm.description });
+    const generated = await generateArticleVisuals({ root, slug, title, markdown: source, category: fm.category, description: fm.description, tools: fm.tools });
     
     await updateGuideMarkdown(root, file, generated, titleBySlug);
     console.log('Generated four editorial posters for ' + slug + ' (' + styleFor(slug) + ' graphic style).');
