@@ -485,23 +485,23 @@ function coverSvg(slug,title,category,frontmatter = {}) {
     brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:36},[
       node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#CBD5E1'},'THE PROCESS, MADE CLEAR'),
-      node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline)
+      node('div',{fontFamily:'Plus Jakarta Sans',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline)
     ]),
     node('div',{display:'flex',alignItems:'center',justifyContent:'center',marginTop:'auto',marginBottom:24},[processVisual(slug)]),
-    node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
+    node('div',{fontSize:13,color:'#94A3B8'},'techfind360.pages.dev')
   ],58);
   return posterRoot(1200,675,'#0F172A',[
     node('div',{display:'flex',flexDirection:'row',justifyContent:'space-between',alignItems:'center'},[
       brandMark(true),
-      node('div',{fontSize:12,fontWeight:800,letterSpacing:2,color:'#78716C'},'AI TOOLS · EDITORIAL GUIDE')
+      node('div',{fontSize:12,fontWeight:800,letterSpacing:2,color:'#94A3B8'},'AI TOOLS · EDITORIAL GUIDE')
     ]),
     node('div',{display:'flex',flexDirection:'column',justifyContent:'flex-end',flex:1,gap:18,maxWidth:900},[
-      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#78716C'},'A BRIGHTER WAY TO WORK'),
-      node('div',{fontFamily:'Fraunces',fontSize:64,fontWeight:700,lineHeight:1.04,color:'#1C1917'},headline)
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#94A3B8'},'A BRIGHTER WAY TO WORK'),
+      node('div',{fontFamily:'Plus Jakarta Sans',fontSize:64,fontWeight:700,lineHeight:1.04,color:'#F8FAFC'},headline)
     ]),
     node('div',{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:36},[
-      node('div',{fontSize:14,color:'#57534E'},'Practical tools. Clear decisions.'),
-      node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
+      node('div',{fontSize:14,color:'#CBD5E1'},'Practical tools. Clear decisions.'),
+      node('div',{fontSize:13,color:'#94A3B8'},'techfind360.pages.dev')
     ])
   ],64);
 }
@@ -543,7 +543,7 @@ function pinterestSvg(slug,title,category,insights) {
     brandMark(style==='B'),
     node('div',{display:'flex',flexDirection:'column',gap:24,marginTop:170},[
       node('div',{fontSize:15,fontWeight:800,letterSpacing:2,color:palette.accent},cleanText(category,28).toUpperCase()+' · TECHFIND360'),
-      node('div',{fontFamily:'Fraunces',fontSize:58,fontWeight:700,lineHeight:1.08,color:palette.fg},headlineFor(slug,title))
+      node('div',{fontFamily:'Plus Jakarta Sans',fontSize:58,fontWeight:700,lineHeight:1.08,color:palette.fg},headlineFor(slug,title))
     ]),
     node('div',{display:'flex',flexDirection:'column',gap:26,marginTop:70},insights.map((item,i)=>node('div',{display:'flex',gap:18,alignItems:'flex-start'},[
       node('div',{width:14,height:14,borderRadius:7,backgroundColor:palette.accent,marginTop:8}),
