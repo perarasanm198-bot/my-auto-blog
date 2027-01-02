@@ -125,6 +125,7 @@ Thanks for your time,
       scoutGenerated: true,
       scoutMix: type,
       startupSlug: slug,
+      scoutGenerated: true,
       status: 'queued',
       discoveredAt: new Date().toISOString()
     });
