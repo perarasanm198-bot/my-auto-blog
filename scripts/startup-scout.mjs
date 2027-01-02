@@ -39,17 +39,71 @@ For EACH candidate, verify its official product website and search for a public 
 {"startups":[{"name":"...","slug":"...","website":"https://...","summary":"...","whyNow":"...","partnerProgramStatus":"...","partnerProgramUrl":"https://... or empty","evidenceUrls":["https://..."],"outreachAngle":"...","topicTitle":"...","topicKeyword":"..."}]}
 Return exactly 3 candidates. Each website and evidence URL must be a real HTTPS URL supported by search results.`;
 
-const result = await ai.models.generateContent({
-  model,
-  contents: prompt,
-  config: {
-    temperature: 0.35,
-    responseMimeType: 'application/json',
-    tools: [{ googleSearch: {} }]
+const verifiedFallbackCandidates = [
+  {
+    name: 'Preloop',
+    slug: 'preloop',
+    website: 'https://preloop.ai/',
+    summary: 'An open-source, self-hostable control plane for AI agents with MCP tool policies, human approvals, spend limits and audit trails.',
+    whyNow: 'Human-in-the-loop controls are becoming important as teams connect more autonomous agents to business tools.',
+    partnerProgramStatus: 'No public affiliate or partner programme was verified during this check; founder outreach suggested.',
+    partnerProgramUrl: '',
+    evidenceUrls: ['https://preloop.ai/', 'https://www.producthunt.com/products/preloop'],
+    outreachAngle: 'A hands-on review of MCP governance, approval workflows, self-hosting effort and the boundary between the free open-source core and hosted plans.',
+    topicTitle: 'Preloop Review: Human Approval and Governance for MCP Agents',
+    topicKeyword: 'Preloop AI agent governance MCP review'
+  },
+  {
+    name: 'Scispot MCP',
+    slug: 'scispot-mcp',
+    website: 'https://scispot.com/',
+    summary: 'A governed life-sciences data platform introducing an MCP server so AI assistants can work with lab data under controlled workflows.',
+    whyNow: 'A vertical MCP use case offers a concrete way to explain how agent tooling reaches regulated specialist workflows.',
+    partnerProgramStatus: 'No public affiliate or partner programme was verified during this check; founder outreach suggested.',
+    partnerProgramUrl: '',
+    evidenceUrls: ['https://scispot.com/', 'https://www.ycombinator.com/launches/QX5-scispot-mcp-run-claude-inside-your-governed-lifescience-lab-data'],
+    outreachAngle: 'An explainer and product review on what an MCP server changes for lab teams, including permissions, governance and practical limits.',
+    topicTitle: 'Scispot MCP Server: What It Means for Governed Lab Data',
+    topicKeyword: 'Scispot MCP server governed life science lab data'
+  },
+  {
+    name: 'Aide',
+    slug: 'aide-ai',
+    website: 'https://aide.app/',
+    summary: 'An AI customer-service platform with agents that work across support channels and customer-service systems, with controls and testing before deployment.',
+    whyNow: 'Small ecommerce and SaaS support teams need to compare AI resolution, approval controls, integrations and recurring costs.',
+    partnerProgramStatus: 'Official agency and affiliate programme listed on the vendor website.',
+    partnerProgramUrl: 'https://aide.app/partners/agencies',
+    evidenceUrls: ['https://aide.app/', 'https://aide.app/partners/agencies'],
+    outreachAngle: 'A balanced customer-support AI review for small teams, including integrations, pricing, agent controls and the published partner terms.',
+    topicTitle: 'Aide AI Review: Customer Support Agents, Pricing and Partner Programme',
+    topicKeyword: 'Aide AI customer support agents review partner programme'
   }
-});
-const data = jsonFrom(result.text);
-const candidates = Array.isArray(data.startups) ? data.startups : [];
+];
+
+let candidates = [];
+try {
+  const result = await ai.models.generateContent({
+    model,
+    contents: prompt,
+    config: {
+      temperature: 0.35,
+      responseMimeType: 'application/json',
+      tools: [{ googleSearch: {} }]
+    }
+  });
+  const data = jsonFrom(result.text);
+  candidates = Array.isArray(data.startups) ? data.startups : [];
+} catch (error) {
+  const status = Number(error?.status || error?.code || 0);
+  const message = String(error?.message || error);
+  if (status === 429 || /RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(message)) {
+    console.warn('Gemini quota is currently exhausted. Using the small, source-linked fallback shortlist; new discoveries will resume when Gemini quota is available.');
+    candidates = verifiedFallbackCandidates;
+  } else {
+    throw error;
+  }
+}
 let added = 0;
 for (const item of candidates) {
   const website = safeUrl(item.website);
@@ -73,7 +127,7 @@ for (const item of candidates) {
     'TechFind360 Editorial Team',
     EMAIL
   ].join('\n');
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const pitch = `# Partnership / editorial review enquiry: ${clean(item.name)}
 
 **Status:** Draft only — review, personalise and send manually if appropriate. No email has been sent.
