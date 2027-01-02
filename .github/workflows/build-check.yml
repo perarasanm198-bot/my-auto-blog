@@ -15,4 +15,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm run build
+      - name: Build static site
+        run: npm run build
+      - name: Verify production assets
+        run: |
+          test -s dist/robots.txt
+          test -s dist/rss.xml
+          test -s dist/sitemap-index.xml
+          echo "robots.txt, rss.xml and sitemap-index.xml are present in dist."

@@ -65,7 +65,7 @@ const flagged = rows.map(r => ({ ...r, reasons: [
 const rulesPath = 'src/data/learning-rules.json';
 const learning = JSON.parse(await fs.readFile(rulesPath, 'utf8'));
 if (!Array.isArray(learning.rules)) throw new Error('learning-rules.json must contain a rules array.');
-let aiIdeas = { titles: [], newRules: [] };
+let aiIdeas = { titles: [], newRules: [] };\nlet addedRules = [];
 const apiKey = process.env.GEMINI_API_KEY;
 if (apiKey && flagged.length) {
   const prompt = `Analyze these Google Search Console query opportunities for an editorial AI tools blog. Create improved, accurate, non-clickbait page titles and opening hooks for up to 8 relevant queries. Also suggest at most 2 general editorial rules to improve search-result relevance and reader satisfaction. Do not invent facts, guarantees, statistics or tool capabilities. Never propose URL or slug changes. Return only valid JSON with shape {"titles":[{"query":"...","suggestedTitle":"...","openingHook":"..."}],"newRules":["..."]}. Data: ${JSON.stringify(flagged.slice(0,20))}`;
@@ -81,7 +81,7 @@ if (apiKey && flagged.length) {
   catch { throw new Error('Gemini returned invalid JSON for title and hook suggestions.'); }
   aiIdeas.titles = Array.isArray(aiIdeas.titles) ? aiIdeas.titles.slice(0,8) : [];
   const seen = new Set(learning.rules.map(rule => String(rule).trim().toLowerCase()));
-  const additions = (Array.isArray(aiIdeas.newRules) ? aiIdeas.newRules : [])
+  addedRules = (Array.isArray(aiIdeas.newRules) ? aiIdeas.newRules : [])
     .map(rule => String(rule).trim()).filter(rule => rule && !seen.has(rule.toLowerCase())).slice(0,2);
   learning.rules.push(...additions);
   if (additions.length) await fs.writeFile(rulesPath, JSON.stringify(learning, null, 2) + '\n');
@@ -90,7 +90,7 @@ const output = {
   generatedAt: new Date().toISOString(), source: csvPath, totalRows: rows.length,
   thresholds: { lowCtr: 0.025, minImpressions: 50 }, flagged,
   aiTitleAndHookSuggestions: aiIdeas.titles,
-  newRulesAdded: (aiIdeas.newRules || []).filter(rule => learning.rules.includes(rule)).slice(0,2),
+  newRulesAdded: addedRules,
   note: 'Suggestions only. Existing article slugs are never renamed. Review all titles, hooks and rules before publication.'
 };
 await fs.writeFile(reportJsonPath, JSON.stringify(output, null, 2) + '\n');

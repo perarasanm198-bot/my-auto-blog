@@ -1,3 +1,4 @@
+export const prerender = true;
 import { getCollection } from 'astro:content';
 
 const SITE_URL = 'https://techfind360.pages.dev';
