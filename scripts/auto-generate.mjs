@@ -176,12 +176,12 @@ if (safeLinks.length < 2) {
   const fallback = existingGuides.filter(item => item.slug !== topic.slug).slice(0, 3 - safeLinks.length);
   if (fallback.length) response += `\n\n## Related guides\n\n${fallback.map(item => `- [${item.title}](${item.url})`).join('\n')}\n`;
 }
-const finalWordCount = response.trim().split(/\\s+/).filter(Boolean).length;
-const finalInternalSlugs = [...new Set([...response.matchAll(/\\]\\((\\/guides\\/([a-z0-9-]+)\\/?)(?:#[^)]+)?\\)/g)].map(match => match[2]))];
+const finalWordCount = response.trim().split(/\s+/).filter(Boolean).length;
+const finalInternalSlugs = [...new Set([...response.matchAll(/\]\((\/guides\/([a-z0-9-]+)\/?)(?:#[^)]+)?\)/g)].map(match => match[2]))];
 const missingInternal = finalInternalSlugs.filter(slug => !validInternal.has(slug));
-const clichePattern = /\\b(?:delve|game[- ]changer|comprehensive guide|in today's fast-paced world)\\b/gi;
+const clichePattern = /\b(?:delve|game[- ]changer|comprehensive guide|in today's fast-paced world)\b/gi;
 const clicheHits = response.match(clichePattern) || [];
-const requiredSections = [/^##\\s+Quick answer/im, /^##\\s+How We Evaluated/im, /^##\\s+Sources Checked/im];
+const requiredSections = [/^##\s+Quick answer/im, /^##\s+How We Evaluated/im, /^##\s+Sources Checked/im];
 const missingSections = requiredSections.filter(pattern => !pattern.test(response));
 if (finalWordCount < 1100) throw new Error('Editorial quality gate: guide is too short (' + finalWordCount + ' words; minimum 1,100).');
 if (missingSections.length) throw new Error('Editorial quality gate: required sections missing: ' + missingSections.map(String).join(', '));
