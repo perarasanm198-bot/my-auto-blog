@@ -21,8 +21,12 @@ jobs:
           node --check scripts/startup-scout.mjs
           node --check scripts/self-learn.mjs
           node --check scripts/indexnow.mjs
+          node --check scripts/generate-visuals.mjs
+          node --check scripts/check-images.mjs
       - name: Build static site
         run: npm run build
+      - name: Verify editorial image paths
+        run: npm run check:images
       - name: Verify production assets
         run: |
           test -s dist/robots.txt
