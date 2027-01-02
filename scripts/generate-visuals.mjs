@@ -295,9 +295,9 @@ function coverSvg(title, category, verdict, credit) {
 function insightSvg(title, insights, category, credit) {
   const cards = insights.map((item, i) => {
     const y = 286 + i * 170, lines = wrapWords(item, 51, 2);
-    return '<rect x="86" y="' + y + '" width="1028" height="132" rx="20" fill="#F8FAF4" fill-opacity=".94" stroke="#D1FAE5" stroke-width="2"/>' +
+    return '<rect x="86" y="' + y + '" width="1028" height="132" rx="20" fill="#082B20" fill-opacity=".86" stroke="#A7F3D0" stroke-opacity=".62" stroke-width="2"/>' +
       '<circle cx="139" cy="' + (y + 65) + '" r="25" fill="#14532D"/><text x="139" y="' + (y + 73) + '" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">' + (i + 1) + '</text>' +
-      lines.map((line, j) => '<text x="190" y="' + (y + 57 + j * 34) + '" fill="#14251C" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="650">' + xml(line) + '</text>').join('');
+      lines.map((line, j) => '<text x="190" y="' + (y + 57 + j * 34) + '" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="650">' + xml(line) + '</text>').join('');
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">' +
     '<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B1D" stop-opacity=".6"/><stop offset="1" stop-color="#031B13" stop-opacity=".86"/></linearGradient></defs>' +
