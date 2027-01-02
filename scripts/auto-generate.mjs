@@ -88,7 +88,7 @@ for (const item of queue) {
     queueReconciled = true;
   }
 }
-if (queueReconciled) await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\\n', 'utf8');
+if (queueReconciled) await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
 let topic = queue.find(item => item.status === 'queued' && !existing.has(String(item.slug).toLowerCase()));
 if (!topic) {
   console.log('No queued topic remains; discovering a fresh AI topic with Google Search grounding.');
