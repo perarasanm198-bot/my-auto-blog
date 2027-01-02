@@ -171,7 +171,7 @@ async function geminiPhoto(prompt, destination) {
   const encoded = part?.inlineData?.data || part?.inline_data?.data;
   if (!encoded) throw new Error('Gemini returned no generated image bytes.');
   await saveImageBuffer(Buffer.from(encoded, 'base64'), destination);
-  return { provider: 'Gemini', license: 'AI-generated', creator: 'TechFind360', sourceUrl: '', credit: 'AI-generated editorial photography' };
+  return { provider: 'Gemini', license: 'AI-generated', creator: 'TechFind360', sourceUrl: '', credit: '' };
 }
 async function pexelsPhoto(query, destination) {
   const key = process.env.PEXELS_API_KEY;
@@ -611,11 +611,11 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   let body = source.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
   body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
   body = normalizeInternalLinks(body, titleBySlug);
-  const credit = posterData.creditUrl
-    ? 'Photo credit: <a href="' + escapeHtml(posterData.creditUrl) + '" rel="nofollow noopener noreferrer">' + escapeHtml(posterData.creditText) + '</a>' + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.')
-    : 'Photo credit: ' + escapeHtml(posterData.creditText) + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.');
-  const insights = figure(posterData.insightImage, 'Three key takeaways from ' + title, 'Three takeaways from the guide. ' + credit, 1200, 900);
-  const workflow = figure(posterData.workflowImage, 'Four real steps from ' + title, 'A four-step workflow drawn from the article. ' + credit, 1200, 900);
+  const credit = posterData.creditUrl && posterData.creditText
+    ? 'Photo by <a href="' + escapeHtml(posterData.creditUrl) + '" rel="nofollow noopener noreferrer">' + escapeHtml(posterData.creditText) + '</a>' + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">licence</a>.' : '.')
+    : '';
+  const insights = figure(posterData.insightImage, 'Three key takeaways from ' + title, 'Three takeaways from the guide.' + (credit ? ' ' + credit : ''), 1200, 900);
+  const workflow = figure(posterData.workflowImage, 'Four real steps from ' + title, 'A four-step workflow drawn from the article.' + (credit ? ' ' + credit : ''), 1200, 900);
   const firstHeading = body.search(/^##\s+/m);
   if (firstHeading >= 0) {
     const nextHeading = body.indexOf('\n## ', firstHeading + 4);
