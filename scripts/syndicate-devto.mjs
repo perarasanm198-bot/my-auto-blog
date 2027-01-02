@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { generateSocialPack } from './social-pack.mjs';
 
 const apiKey = process.env.DEVTO_API_KEY;
 const site = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
@@ -38,8 +39,22 @@ console.log('Loaded ' + published.length + ' existing Dev.to published article(s
 for (const file of guides) {
   const slug = file.replace(/\.md$/i, '');
   const jsonPath = path.join(exportDir, slug + '.json');
-  const item = JSON.parse(await fs.readFile(jsonPath, 'utf8'));
   const url = new URL('/guides/' + slug + '/', site).href;
+  let item;
+  try {
+    item = JSON.parse(await fs.readFile(jsonPath, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    const markdown = await fs.readFile(path.join(guidesDir, file), 'utf8');
+    console.log('Missing social export for ' + slug + '; building a no-AI fallback pack from the guide.');
+    item = await generateSocialPack({
+      root: process.cwd(),
+      slug,
+      markdown,
+      gemini: undefined,
+      siteUrl: site
+    });
+  }
   if (item.canonicalUrl !== url) throw new Error('Canonical URL mismatch in social-export/' + slug + '.json');
   const state = log.articles[slug] || {};
   if (state.devto?.status === 'published' && !force) {
