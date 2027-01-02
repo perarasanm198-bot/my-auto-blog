@@ -12,13 +12,15 @@
     "indexnow": "node scripts/indexnow.mjs",
     "check": "astro check",
     "check:images": "node scripts/check-images.mjs",
-    "distribute": "node scripts/distribute.mjs"
+    "distribute": "node scripts/distribute.mjs",
+    "export:pngs": "node scripts/export-pngs.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^5.1.1",
     "typescript": "^5.7.2",
-    "@google/genai": "^1.34.0"
+    "@google/genai": "^1.34.0",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4"

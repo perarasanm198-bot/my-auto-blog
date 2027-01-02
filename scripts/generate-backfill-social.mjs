@@ -4,7 +4,7 @@ import { generateSocialPack } from './social-pack.mjs';
 
 const slugArg = process.argv.indexOf('--slug');
 const requested = slugArg >= 0 ? process.argv[slugArg + 1] : null;
-const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const force = process.argv.includes('--force');\nconst model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const siteUrl = process.env.SITE_URL || 'https://techfind360.pages.dev';
 const site = new URL(siteUrl);
 console.log('Social pack site URL: ' + site.origin + ' (domain: ' + site.hostname + ')');

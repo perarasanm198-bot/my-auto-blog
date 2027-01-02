@@ -23,7 +23,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_URL: ${{ vars.SITE_URL }}
-      - name: Validate generated image paths
+      - name: Export guide SVGs as crisp PNGs for syndication\n        run: npm run export:pngs\n      - name: Validate generated image paths
         run: node scripts/check-images.mjs
       - name: Build site
         run: npm run build

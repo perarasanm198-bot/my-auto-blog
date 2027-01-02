@@ -55,20 +55,40 @@ export function fitPostWithUrl(text, url, maxLen) {
   return clipped ? clipped + ' ' + canonical : canonical;
 }
 
-export function toDevtoMarkdown(md, site) {
-  let body = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
-  body = body.replace(/<figure\b[^>]*>\s*<img\b([^>]*)>\s*<figcaption>([\s\S]*?)<\/figcaption>\s*<\/figure>/gi, (_, attrs, caption) => {
-    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
-    return src ? '![' + alt + '](' + new URL(src, site).href + ')\n\n_' + caption.replace(/<[^>]+>/g, '').trim() + '_' : caption;
+export async function toDevtoMarkdown(md, site) {
+  let body = md.replace(/^---\\s*\\n[\\s\\S]*?\\n---\\s*\\n?/, '');
+  const pngUrl = async (raw) => {
+    const absolute = new URL(raw, site).href;
+    const pathname = new URL(absolute).pathname;
+    if (!pathname.toLowerCase().endsWith('.svg')) return absolute;
+    return new URL(await ensurePngCopy(pathname), site).href;
+  };
+  const htmlImages = [...body.matchAll(/<img\\b([^>]*)>/gi)];
+  for (const match of htmlImages.reverse()) {
+    const src = match[1].match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+    if (!src) continue;
+    const alt = match[1].match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
+    const url = await pngUrl(src);
+    body = body.slice(0, match.index) + '<img src="' + url + '" alt="' + alt.replace(/["<>]/g, '') + '">' + body.slice(match.index + match[0].length);
+  }
+  body = body.replace(/<figure\\b[^>]*>\\s*<img\\b([^>]*)>\\s*<figcaption>([\\s\\S]*?)<\\/figcaption>\\s*<\\/figure>/gi, (_, attrs, caption) => {
+    const src = attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+    const alt = attrs.match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
+    return src ? '![' + alt + '](' + src + ')\\n\\n_' + caption.replace(/<[^>]+>/g, '').trim() + '_' : caption;
   });
-  body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '');
-  body = body.replace(/<img\b([^>]*)>/gi, (_, attrs) => {
-    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
-    return src ? '![' + alt + '](' + new URL(src, site).href + ')' : '';
+  body = body.replace(/<figure\\b[\\s\\S]*?<\\/figure>/gi, '');
+  body = body.replace(/<img\\b([^>]*)>/gi, (_, attrs) => {
+    const src = attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+    const alt = attrs.match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
+    return src ? '![' + alt + '](' + src + ')' : '';
   });
-  return body.replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  const markdownImages = [...body.matchAll(/!\\[([^\\]]*)\\]\\(([^)]+)\\)/g)];
+  for (const match of markdownImages.reverse()) {
+    const url = await pngUrl(match[2]);
+    body = body.slice(0, match.index) + '![' + match[1] + '](' + url + ')' + body.slice(match.index + match[0].length);
+  }
+  body = body.replace(/\\]\\((\\/[^)]+)\\)/g, (_, href) => '](' + new URL(href, site).href + ')');
+  return body.replace(/<[^>]+>/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();
 }
 
 function extractHeadings(markdown) {
