@@ -77,7 +77,20 @@ jobs:
           git add public/images/png social-export
           if ! git diff --cached --quiet; then
             git commit -m "assets: publish verified PNG syndication assets"
-            git push
+          push_with_rebase() {
+            for attempt in 1 2 3; do
+              echo "Syncing with origin/main (attempt $attempt/3)..."
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                return 0
+              fi
+              echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
+            done
+            echo "::error::Push failed after 3 fetch/rebase attempts."
+            return 1
+          }
+            push_with_rebase
             echo "Pushed assets; Cloudflare Pages deployment should start from this commit."
           else
             echo "No asset changes; verifying the already deployed image URLs."
@@ -137,5 +150,18 @@ jobs:
           git add src/data/distribution-log.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update distribution log [skip ci]"
-            git push
+          push_with_rebase() {
+            for attempt in 1 2 3; do
+              echo "Syncing with origin/main (attempt $attempt/3)..."
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                return 0
+              fi
+              echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
+            done
+            echo "::error::Push failed after 3 fetch/rebase attempts."
+            return 1
+          }
+            push_with_rebase
           fi
