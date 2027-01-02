@@ -5,7 +5,7 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const src = path.join(root, 'src');
 const required = [
-  'llms.txt', 'rss.xml', 'sitemap-index.xml', 'robots.txt',
+  'llms.txt', 'rss.xml', 'rss-social.xml', 'sitemap-index.xml', 'robots.txt',
   'about/index.html', 'contact/index.html', 'privacy/index.html',
   'editorial-policy/index.html', 'disclosure/index.html', 'guides/index.html', 'tools/index.html',
 ];
