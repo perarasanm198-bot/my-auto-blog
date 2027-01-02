@@ -256,5 +256,35 @@
     "category": "Comparisons",
     "monetizationAngle": "AI hosting and SaaS",
     "status": "queued"
+  },
+  {
+    "slug": "ai-agent-security-checklist-before-granting-access",
+    "keyword": "AI agent security checklist",
+    "titleIdea": "AI Agent Security Checklist: 12 Controls Before Giving an Agent Access",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Evergreen search traffic, AI governance and security education",
+    "status": "published",
+    "researchDate": "2027-01-02",
+    "researchNotes": [
+      {
+        "fact": "NIST's October 2026 design tenets recommend distinct agent identification, linked delegation, least and zero standing privilege, and short-lived, revocable authorization.",
+        "source": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
+      },
+      {
+        "fact": "OWASP's agent and MCP security guidance identifies the combined risk of private-data access, untrusted content and external action; it recommends least agency, scoped credentials, sandboxing and treating external content as untrusted.",
+        "source": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/"
+      },
+      {
+        "fact": "Microsoft's AI agent security guidance recommends accountable ownership, least-privilege permissions, human authorization for high-impact actions, observability and incident response.",
+        "source": "https://learn.microsoft.com/en-us/security/saf/ai-agent-security"
+      },
+      {
+        "fact": "OWASP's 2026 Agentic Applications Top 10 lists risks including goal hijack, tool misuse, identity and privilege abuse, supply-chain vulnerabilities and unexpected code execution.",
+        "source": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/"
+      }
+    ],
+    "editorialAngle": "An actionable small-team security checklist for agents connected to business data and tools; distinguish general security principles from vendor-specific capabilities and avoid fearmongering.",
+    "publishedAt": "2027-01-02T10:30:00.000Z"
   }
 ]
