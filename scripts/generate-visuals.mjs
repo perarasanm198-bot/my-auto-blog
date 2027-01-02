@@ -391,10 +391,11 @@ function mosaic(slug) {
   }
   return node('div',{display:'flex',flexDirection:'row',flexWrap:'wrap',width:224,height:224,gap:8,padding:12,borderRadius:30,backgroundColor:'#18181B',border:'1px solid #3F3F46'},cells);
 }
-// Keep product labels derived from actual compared vendors; the migration subject (Relay.app) is not a replacement tool.\nfunction extractComparisonTools(slug, title, explicitTools = '') {
+// Keep product labels derived from actual compared vendors; the migration subject (Relay.app) is not a replacement tool.
+function extractComparisonTools(slug, title, explicitTools = '') {
   const catalogue = [
     ['n8n', /(?:^|[^a-z0-9])n8n(?:$|[^a-z0-9])/i],
-    ['Make', /(?:^|[^a-z0-9])make(?:\\.com)?(?:$|[^a-z0-9])/i],
+    ['Make', /(?:^|[^a-z0-9])make(?:\.com)?(?:$|[^a-z0-9])/i],
     ['Zapier', /(?:^|[^a-z0-9])zapier(?:$|[^a-z0-9])/i],
     ['Gumloop', /(?:^|[^a-z0-9])gumloop(?:$|[^a-z0-9])/i],
     ['Lindy', /(?:^|[^a-z0-9])lindy(?:$|[^a-z0-9])/i],
