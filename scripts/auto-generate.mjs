@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { writeArticleVisuals } from './generate-visuals.mjs';
 
 const root = process.cwd();
 const queuePath = path.join(root, 'src/data/topic-queue.json');
@@ -98,16 +99,16 @@ if (affiliateCatalog.length && usedAffiliates.length === 0) {
   const relevant = affiliateCatalog.slice(0, 2);
   response += `\n\n## Tools to explore\n\n${relevant.map(item => `- [${item.name}](${item.url}) — ${item.description || 'Review the provider’s current features and terms.'}`).join('\n')}\n\n*Affiliate disclosure: qualifying purchases may earn TechFind360 a commission at no extra cost to you.*\n`;
 }
-const escapeXml = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]));
-const titleLines = String(topic.titleIdea).split(/\s+/);
-const shortTitle = titleLines.join(' ').slice(0, 72);
-const category = escapeXml(topic.category || 'AI Guides');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1220"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><circle cx="1030" cy="90" r="230" fill="#60A5FA" opacity=".13"/><circle cx="100" cy="620" r="260" fill="#93C5FD" opacity=".10"/><text x="82" y="112" fill="#93C5FD" font-family="Arial,sans-serif" font-size="26" letter-spacing="5">TECHFIND360 · ${category.toUpperCase()}</text><foreignObject x="82" y="170" width="1030" height="330"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial,sans-serif;font-weight:700;font-size:58px;line-height:1.16;color:#fff">${escapeXml(shortTitle)}</div></foreignObject><text x="84" y="570" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="22">Clear-eyed guides to AI tools and automation.</text></svg>`;
-const coversDir = path.join(root, 'public/covers');
-await fs.mkdir(coversDir, { recursive: true });
-await fs.writeFile(path.join(coversDir, topic.slug + '.svg'), svg, 'utf8');
-const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\nheroImage: "/covers/${topic.slug}.svg"\n---\n\n`;
-await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + response + '\n', 'utf8');
+const visualSet = /compar|versus|vs\./i.test(topic.titleIdea) ? { hero: '/images/editorial/comparison-desk.svg', proof: '/images/editorial/pricing-proof.svg', heroAlt: 'A clean editorial comparison workspace with two side-by-side tool evaluation panels', heroCaption: 'A clear comparison starts with the work each tool needs to do.', proofAlt: 'A side-by-side plan verification workspace for checking published pricing and feature limits', proofCaption: 'Verify current pricing and plan limits on the provider’s own site.' } : { hero: '/images/editorial/reader-workspace.svg', proof: '/images/editorial/workflow-review.svg', heroAlt: 'A calm editorial workspace for researching and planning an AI workflow', heroCaption: 'Start with the task, then choose the simplest reliable workflow.', proofAlt: 'A workflow review desk showing a practical process and a human verification step', proofCaption: 'A useful workflow makes each hand-off and review step visible.' };
+const diagramPath = await writeArticleVisuals({ root, slug: topic.slug, title: topic.titleIdea, markdown: response });
+const proofFigure = `\n\n<figure class="editorial-figure"><img src="${visualSet.proof}" alt="${visualSet.proofAlt}" width="1200" height="900" loading="lazy" /><figcaption>${visualSet.proofCaption}</figcaption></figure>\n`;
+const firstSection = response.search(/^## .+$/m);
+if (firstSection >= 0) { const sectionEnd = response.indexOf('\n## ', firstSection + 4); const insertAt = sectionEnd >= 0 ? sectionEnd : response.length; response = response.slice(0, insertAt) + proofFigure + response.slice(insertAt); } else response += proofFigure;
+const flowFigure = `\n\n<figure class="editorial-figure"><img src="${diagramPath}" alt="Four-step workflow diagram for ${topic.titleIdea}: trigger, process, integrate and complete" width="1200" height="900" loading="lazy" /><figcaption>The four-step workflow: trigger, process, integrate and verify completion.</figcaption></figure>\n`;
+const verdictIndex = response.search(/^## (?:Conclusion|Verdict|Final thoughts|Frequently asked questions|FAQ)/im);
+if (verdictIndex >= 0) response = response.slice(0, verdictIndex) + flowFigure + response.slice(verdictIndex); else response += flowFigure;
+const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visualSet.hero)}\ncoverAlt: ${JSON.stringify(visualSet.heroAlt)}\ncoverCaption: ${JSON.stringify(visualSet.heroCaption)}\nproofImage: ${JSON.stringify(visualSet.proof)}\nvisualCount: 3\n---\n\n`;
+await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + `![${visualSet.heroAlt}](${visualSet.hero})\n\n*${visualSet.heroCaption}*\n\n` + response + '\n', 'utf8');
 topic.status = 'published';
 topic.publishedAt = new Date().toISOString();
 await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
