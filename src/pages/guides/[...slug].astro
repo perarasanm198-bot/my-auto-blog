@@ -4,4 +4,21 @@ import { getCollection, render } from 'astro:content';
 export async function getStaticPaths(){const posts=await getCollection('guides',({data})=>!data.draft);return posts.map(post=>({params:{slug:post.id},props:{post}}));}
 const {post}=Astro.props; const {Content, headings}=await render(post);
 ---
-<Base title={post.data.title} description={post.data.description}><article class="article"><div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {post.data.author}</div><h1>{post.data.title}</h1><p>{post.data.description}</p><p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p><div class="prose"><h2>At a glance</h2><p>{post.data.description}</p><nav aria-label="On this page"><strong>On this page</strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav><Content /></div></article><script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org","@type":"Article","headline":post.data.title,"description":post.data.description,"datePublished":post.data.pubDate.toISOString(),"author":{"@type":"Organization","name":"TechFind360 Editorial"}})} /></Base>
+<Base title={post.data.title} description={post.data.description}>
+  <article class="article">
+    <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {post.data.author}</div>
+    <h1>{post.data.title}</h1>
+    <p>{post.data.description}</p>
+    {post.data.heroImage && <img class="guide-cover" src={post.data.heroImage} alt={`Cover illustration for ${post.data.title}`} width="1200" height="630" fetchpriority="high" />}
+    <p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p>
+    <div class="prose">
+      <h2>At a glance</h2><p>{post.data.description}</p>
+      <nav aria-label="On this page"><strong>On this page</strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+      <Content />
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org","@type":"Article","headline":post.data.title,"description":post.data.description,"datePublished":post.data.pubDate.toISOString(),"image":post.data.heroImage ? new URL(post.data.heroImage, Astro.site || Astro.url).href : undefined,"author":{"@type":"Organization","name":"TechFind360 Editorial"}})} />
+</Base>
+<style>
+.guide-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;margin:24px 0 28px}
+</style>
