@@ -14,6 +14,14 @@ for (const relative of required) {
   catch { throw new Error('Required build output is missing: dist/' + relative); }
 }
 
+const socialRss = await fs.readFile(path.join(dist, 'rss-social.xml'), 'utf8');
+if (!socialRss.includes('xmlns:media="http://search.yahoo.com/mrss/"')
+  || !socialRss.includes('xmlns:atom="http://www.w3.org/2005/Atom"')
+  || !socialRss.includes('<item>') || !socialRss.includes('<enclosure ')
+  || !socialRss.includes('<media:content ')) {
+  throw new Error('Rich-image RSS is missing required namespaces or verified image items.');
+}
+
 const guideDir = path.join(src, 'content/guides');
 const guideFiles = (await fs.readdir(guideDir)).filter((file) => file.endsWith('.md'));
 const published = [];
