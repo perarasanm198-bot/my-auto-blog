@@ -1,0 +1,70 @@
+name: Generate Firecrawl comparison guide posters
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/guides/firecrawl-local-vs-firecrawl-blood-ai-agents.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: techfind360-firecrawl-guide-assets
+  cancel-in-progress: false
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Generate four Satori editorial posters
+        run: node scripts/generate-visuals.mjs --slug firecrawl-local-vs-firecrawl-blood-ai-agents --force
+      - name: Validate PNG posters and image references
+        run: npm run check:images
+      - name: Build static site
+        run: npm run build
+        env:
+          SITE_URL: https://techfind360.pages.dev
+      - name: Check local links
+        run: npm run check:links:local
+        env:
+          SITE_URL: https://techfind360.pages.dev
+      - name: Commit posters and generated article metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/guides/firecrawl-local-vs-firecrawl-blood-ai-agents.md public/images/generated/firecrawl-local-vs-firecrawl-blood-ai-agents assets/generated-photos/firecrawl-local-vs-firecrawl-blood-ai-agents
+          if git diff --cached --quiet; then
+            echo "No poster or metadata changes to commit."
+            exit 0
+          fi
+          git commit -m "assets: generate Firecrawl comparison editorial posters"
+          push_with_rebase() {
+            for attempt in 1 2 3; do
+              echo "Syncing with origin/main (attempt $attempt/3)..."
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                return 0
+              fi
+              echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
+            done
+            echo "::error::Push failed after 3 fetch/rebase attempts."
+            return 1
+          }
+          push_with_rebase
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs firecrawl-local-vs-firecrawl-blood-ai-agents
+      - name: Sync Dev.to canonical article when configured
+        continue-on-error: true
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          SITE_URL: https://techfind360.pages.dev
+        run: node scripts/syndicate-devto.mjs
