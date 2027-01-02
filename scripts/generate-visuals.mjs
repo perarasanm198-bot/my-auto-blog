@@ -316,7 +316,7 @@ async function choosePhoto(root, slug, title, description, destination) {
     'Landscape 16:9 composition, natural warm ivory and wood palette, believable photography, no people, no storefronts, no architecture or building facades.',
     'The laptop screen must be completely blank and unlit. Strictly NO text, letters, numbers, diagrams, annotations, labels, logos, watermarks, signage, posters, UI screenshots or readable marks anywhere in the image.'
   ].join(' ');
-  if (process.env.PIXABAY_API_KEY) {
+  if (process.env.PEXELS_API_KEY) {\n    try { return await pexelsPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }\n    catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }\n  }\n  if (process.env.PIXABAY_API_KEY) {
     try { return await pixabayPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
     catch (error) { console.warn('Pixabay photo fallback for ' + slug + ': ' + error.message); }
   }
@@ -490,7 +490,7 @@ function coverSvg(slug,title,category,frontmatter = {}) {
     node('div',{display:'flex',alignItems:'center',justifyContent:'center',marginTop:'auto',marginBottom:24},[processVisual(slug)]),
     node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
   ],58);
-  return posterRoot(1200,675,'#F6F3EC',[
+  return posterRoot(1200,675,'#0F172A',[
     node('div',{display:'flex',flexDirection:'row',justifyContent:'space-between',alignItems:'center'},[
       brandMark(true),
       node('div',{fontSize:12,fontWeight:800,letterSpacing:2,color:'#78716C'},'AI TOOLS · EDITORIAL GUIDE')
@@ -506,34 +506,34 @@ function coverSvg(slug,title,category,frontmatter = {}) {
   ],64);
 }
 function insightSvg(title, insights, category) {
-  const cards=insights.map((item,i)=>node('div',{display:'flex',alignItems:'center',width:'100%',minHeight:150,padding:'22px 26px',borderRadius:18,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:22},[
-    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:52,height:52,borderRadius:26,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7'][i],color:'#18181B',fontSize:22,fontWeight:800},String(i+1)),
-    node('div',{fontSize:22,lineHeight:1.3,fontWeight:700,color:'#27272A',flex:1},item)
+  const cards=insights.map((item,i)=>node('div',{display:'flex',alignItems:'center',width:'100%',minHeight:150,padding:'22px 26px',borderRadius:18,backgroundColor:'#172554',border:'1px solid #334155',gap:22},[
+    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:52,height:52,borderRadius:26,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7'][i],color:'#F8FAFC',fontSize:22,fontWeight:800},String(i+1)),
+    node('div',{fontSize:22,lineHeight:1.3,fontWeight:700,color:'#E2E8F0',flex:1},item)
   ]));
-  return posterRoot(1200,900,'#FAF9F6',[
+  return posterRoot(1200,900,'#0F172A',[
     brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:28},[
-      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#71717A'},cleanText(category,30).toUpperCase()+' · KEY TAKEAWAYS'),
-      node('div',{fontFamily:'Fraunces',fontSize:42,fontWeight:700,lineHeight:1.1,color:'#18181B'},cleanText(title,78))
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#94A3B8'},cleanText(category,30).toUpperCase()+' · KEY TAKEAWAYS'),
+      node('div',{fontFamily:'Plus Jakarta Sans',fontSize:42,fontWeight:700,lineHeight:1.1,color:'#F8FAFC'},cleanText(title,78))
     ]),
     node('div',{display:'flex',flexDirection:'column',gap:18,flex:1},cards),
-    node('div',{fontSize:13,color:'#71717A',marginTop:20},'techfind360.pages.dev')
+    node('div',{fontSize:13,color:'#94A3B8',marginTop:20},'techfind360.pages.dev')
   ],72);
 }
 function workflowSvg(title,steps,category) {
   const short=steps.slice(0,4).map((step)=>cleanText(step,120));
-  const cards=short.map((step,i)=>node('div',{display:'flex',flexDirection:'column',alignItems:'flex-start',width:240,height:230,padding:22,borderRadius:20,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:18},[
-    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:24,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],fontSize:20,fontWeight:800,color:'#18181B'},String(i+1)),
-    node('div',{fontSize:18,fontWeight:700,lineHeight:1.25,color:'#27272A'},wrapWords(step,18,4).join('\n'))
+  const cards=short.map((step,i)=>node('div',{display:'flex',flexDirection:'column',alignItems:'flex-start',width:240,height:230,padding:22,borderRadius:20,backgroundColor:'#172554',border:'1px solid #334155',gap:18},[
+    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:24,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],fontSize:20,fontWeight:800,color:'#F8FAFC'},String(i+1)),
+    node('div',{fontSize:18,fontWeight:700,lineHeight:1.25,color:'#E2E8F0'},wrapWords(step,18,4).join('\n'))
   ]));
-  return posterRoot(1200,900,'#F6F3EC',[
+  return posterRoot(1200,900,'#0F172A',[
     brandMark(true),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:34},[
-      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#78716C'},'A FOUR-STEP WORKFLOW'),
-      node('div',{fontFamily:'Fraunces',fontSize:40,fontWeight:700,lineHeight:1.1,color:'#1C1917'},cleanText(title,72))
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#94A3B8'},'A FOUR-STEP WORKFLOW'),
+      node('div',{fontFamily:'Plus Jakarta Sans',fontSize:40,fontWeight:700,lineHeight:1.1,color:'#F8FAFC'},cleanText(title,72))
     ]),
     node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',flex:1},cards),
-    node('div',{fontSize:13,color:'#78716C',marginTop:28},'techfind360.pages.dev')
+    node('div',{fontSize:13,color:'#94A3B8',marginTop:28},'techfind360.pages.dev')
   ],72);
 }
 function pinterestSvg(slug,title,category,insights) {
