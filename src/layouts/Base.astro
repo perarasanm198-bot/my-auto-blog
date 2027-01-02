@@ -5,6 +5,7 @@ const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
 const googleSiteVerification = (import.meta.env.GSC_VERIFICATION || process.env.GSC_VERIFICATION || import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim();
 const newsletterUrl = config.newsletter?.url || '';
+const cloudflareAnalyticsToken = config.analytics?.cloudflareWebAnalyticsToken || '';
 const newsletterReady = /^https:\/\//.test(newsletterUrl) && !newsletterUrl.includes('_URL');
 const selectedImage = socialImage || '/images/png/editorial/hero-overview.png';
 const socialImagePath = selectedImage.startsWith('/images/') && /\.svg$/i.test(selectedImage)
@@ -27,6 +28,7 @@ const editorialEmail = 'techfind360.team@gmail.com';
   <link rel="alternate" type="application/rss+xml" title="TechFind360 Social Image RSS" href="/rss-social.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+{cloudflareAnalyticsToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}></script>}
 </head>
 <body>
 <header class="site-header">
