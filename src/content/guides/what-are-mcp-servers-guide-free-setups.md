@@ -45,7 +45,7 @@ Before diving into advanced infrastructure, ensure you understand the foundation
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/what-are-mcp-servers-guide-free-setups/insight-poster.png" alt="Three key takeaways from What Are MCP Servers? Plain-English Guide + 5 Best Free Setups" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/what-are-mcp-servers-guide-free-setups/insight-poster.png" alt="Three key takeaways from What Are MCP Servers? Plain-English Guide + 5 Best Free Setups" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide.</figcaption></figure>
 
 ## Who Are MCP Servers For? (And Who Should Avoid Them)
 
@@ -159,7 +159,7 @@ Setting up your first local MCP server requires editing a single JSON configurat
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/what-are-mcp-servers-guide-free-setups/workflow-poster.png" alt="Four real steps from What Are MCP Servers? Plain-English Guide + 5 Best Free Setups" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/what-are-mcp-servers-guide-free-setups/workflow-poster.png" alt="Four real steps from What Are MCP Servers? Plain-English Guide + 5 Best Free Setups" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article.</figcaption></figure>
 
 ## Frequently Asked Questions
 

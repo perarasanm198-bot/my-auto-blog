@@ -36,7 +36,7 @@ This guide evaluates whether Lindy’s entry-level plan is worth the investment,
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide.</figcaption></figure>
 
 ## Understanding Lindy: Pricing, Credits, and Capabilities
 
@@ -125,7 +125,7 @@ For further reading on how automation tools compare when scaling up complex work
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article.</figcaption></figure>
 
 ## Frequently Asked Questions
 

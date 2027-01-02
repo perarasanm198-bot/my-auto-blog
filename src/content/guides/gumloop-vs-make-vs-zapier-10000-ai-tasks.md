@@ -35,7 +35,7 @@ A 10,000-run workflow scenario is useful for planning, but it does not produce a
 
 A 10,000-run workflow is not necessarily 10,000 billable units on any platform. The real total depends on the exact modules, branches, retries, data volume, AI model and plan. Treat current pricing pages as the source of truth and recalculate before purchasing.
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide.</figcaption></figure>
 
 ## Verified Facts vs. Editorial Judgement
 
@@ -112,7 +112,7 @@ If none of these three platforms fit your exact operational parameters, consider
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article.</figcaption></figure>
 
 ## Frequently Asked Questions
 
