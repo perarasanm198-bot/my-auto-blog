@@ -18,7 +18,9 @@ const socialRss = await fs.readFile(path.join(dist, 'rss-social.xml'), 'utf8');
 if (!socialRss.includes('xmlns:media="http://search.yahoo.com/mrss/"')
   || !socialRss.includes('xmlns:atom="http://www.w3.org/2005/Atom"')
   || !socialRss.includes('<item>') || !socialRss.includes('<enclosure ')
-  || !socialRss.includes('<media:content ')) {
+  || !socialRss.includes('<media:content ')
+  || !socialRss.includes('width=\"1000\" height=\"1500\"')
+  || !socialRss.includes('<media:description>')) {
   throw new Error('Rich-image RSS is missing required namespaces or verified image items.');
 }
 
@@ -31,6 +33,18 @@ for (const file of guideFiles) {
   if (!/^draft:\s*true\s*$/im.test(fm)) published.push(file.slice(0, -3));
 }
 for (const slug of published) {
+  const source = await fs.readFile(path.join(guideDir, slug + '.md'), 'utf8');
+  const body = source.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
+  const links = [...body.matchAll(/\[([^\]]+)\]\((\/guides\/([a-z0-9-]+)\/?)(?:#[^)]+)?\)/g)];
+  for (const match of links) {
+    if (match[1].trim() === match[2] || match[1].trim() === match[3] || match[1].trim().startsWith('/guides/')) {
+      throw new Error('Internal guide anchor is not human-readable in ' + slug + ': ' + match[0]);
+    }
+  }
+  const prose = body.replace(/\[[^\]]+\]\(\/guides\/[a-z0-9-]+\/?(?:#[^)]+)?\)/g, '');
+  if (/(?:^|\s)\/guides\/[a-z0-9-]+\/?(?=$|[\s,.;!?])/m.test(prose)) {
+    throw new Error('Raw /guides/ URL remains in body prose for ' + slug);
+  }
   const output = path.join(dist, 'guides', slug, 'index.html');
   try { await fs.access(output); } catch { throw new Error('Published guide output missing: ' + output); }
 }

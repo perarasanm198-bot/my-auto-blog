@@ -1,0 +1,84 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const apiKey = process.env.DEVTO_API_KEY;
+const site = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
+const force = process.argv.includes('--force');
+const guidesDir = path.join(process.cwd(), 'src/content/guides');
+const exportDir = path.join(process.cwd(), 'social-export');
+const logPath = path.join(process.cwd(), 'src/data/distribution-log.json');
+
+if (!apiKey) {
+  console.log('DEVTO_API_KEY is not configured; skipping Dev.to backfill without failing CI.');
+  process.exit(0);
+}
+const request = async (url, options = {}) => {
+  const response = await fetch(url, {
+    ...options,
+    headers: { 'api-key': apiKey, 'Content-Type': 'application/json', ...(options.headers || {}) },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error('Dev.to HTTP ' + response.status + ': ' + (await response.text()).slice(0, 400));
+  return response.json();
+};
+let log = { articles: {} };
+try { log = JSON.parse(await fs.readFile(logPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+log.articles ||= {};
+
+const guides = (await fs.readdir(guidesDir)).filter((file) => file.endsWith('.md')).sort();
+let published = [];
+for (let page = 1; page <= 20; page++) {
+  const batch = await request('https://dev.to/api/articles/me/published?per_page=100&page=' + page, { headers: {} });
+  if (!Array.isArray(batch)) throw new Error('Dev.to published-article endpoint returned an unexpected payload.');
+  published.push(...batch);
+  if (batch.length < 100) break;
+}
+console.log('Loaded ' + published.length + ' existing Dev.to published article(s).');
+
+for (const file of guides) {
+  const slug = file.replace(/\.md$/i, '');
+  const jsonPath = path.join(exportDir, slug + '.json');
+  const item = JSON.parse(await fs.readFile(jsonPath, 'utf8'));
+  const url = new URL('/guides/' + slug + '/', site).href;
+  if (item.canonicalUrl !== url) throw new Error('Canonical URL mismatch in social-export/' + slug + '.json');
+  const state = log.articles[slug] || {};
+  if (state.devto?.status === 'published' && !force) {
+    console.log('Skipping ' + slug + ': already synced (use --force to refresh).');
+    continue;
+  }
+  const matches = published.filter((article) => article.canonical_url === url);
+  if (matches.length > 1) {
+    state.devto = { status: 'skipped', reason: 'multiple_existing_canonical_matches', at: new Date().toISOString() };
+    log.articles[slug] = state;
+    console.warn('Skipping ' + slug + ': multiple Dev.to articles share the canonical URL.');
+    continue;
+  }
+  const existing = matches[0];
+  if (!existing) {
+    state.devto = { status: 'skipped', reason: 'no_existing_published_article_found_no_duplicate_created', at: new Date().toISOString() };
+    log.articles[slug] = state;
+    console.log('Skipping ' + slug + ': no existing published Dev.to article found; not creating a duplicate.');
+    continue;
+  }
+  const payload = {
+    article: {
+      title: item.title,
+      published: true,
+      body_markdown: item.devtoMarkdown,
+      canonical_url: url,
+      main_image: item.coverImageUrl,
+      tags: (item.tags || []).slice(0, 4),
+      description: item.summary
+    }
+  };
+  const updated = await request('https://dev.to/api/articles/' + existing.id, {
+    method: 'PUT', body: JSON.stringify(payload)
+  });
+  if (!updated.url || updated.canonical_url !== url) throw new Error('Dev.to update response did not preserve the canonical article URL for ' + slug);
+  state.devto = { status: 'published', id: updated.id || existing.id, url: updated.url, at: new Date().toISOString(), synced: true };
+  log.articles[slug] = state;
+  console.log('Updated Dev.to cover + inline posters: ' + updated.url);
+}
+await fs.mkdir(path.dirname(logPath), { recursive: true });
+await fs.writeFile(logPath, JSON.stringify(log, null, 2) + '\n', 'utf8');
+console.log('Dev.to poster synchronization pass completed.');

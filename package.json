@@ -8,6 +8,8 @@
     "build": "node scripts/write-robots.mjs && astro build",
     "preview": "astro preview",
     "generate": "node scripts/auto-generate.mjs",
+    "generate:visuals": "node scripts/generate-visuals.mjs",
+    "sync:devto": "node scripts/syndicate-devto.mjs --force",
     "learn": "node scripts/self-learn.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "check": "astro check",
