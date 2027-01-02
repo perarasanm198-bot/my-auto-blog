@@ -26,8 +26,9 @@
     "intent": "comparison",
     "category": "Comparisons",
     "monetizationAngle": "Recurring affiliate + high CPC",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
+    "status": "published",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "publishedAt": "2027-01-02T07:24:46.790Z"
   },
   {
     "slug": "what-are-mcp-servers-guide-free-setups",
