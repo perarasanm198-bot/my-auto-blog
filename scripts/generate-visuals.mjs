@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import satori from 'satori';
+import { Resvg } from '@resvg/resvg-js';
 
 const MIN_BYTES = 10 * 1024;
 const IMAGE_MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
@@ -314,86 +316,165 @@ async function choosePhoto(root, slug, title, description, destination) {
   catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
   return stockPhoto(root, slug, destination);
 }
-function badgeSvg(category, x = 72, y = 66) {
-  const label = 'TECHFIND360  ·  ' + cleanText(category, 30).toUpperCase();
-  const estimatedWidth = [...label].reduce((sum, char) => sum + ('MW@#%&'.includes(char) ? 12 : "il.,'!:;|".includes(char) ? 5 : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.includes(char) ? 10 : 8), 0);
-  const width = Math.ceil(estimatedWidth + 64);
-  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="42" rx="21" fill="#F8FAF4" fill-opacity=".96"/>' +
-    '<text x="' + (x + 22) + '" y="' + (y + 27) + '" fill="#263238" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing=".5">' + xml(label) + '</text>';
+
+function node(type, style, children = []) {
+  return { type, props: { style, children } };
 }
-function photoFooter(credit, width, y) {
-  return '<text x="' + width + '" y="' + y + '" text-anchor="end" fill="#F8FAF4" fill-opacity=".82" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">' + xml(cleanText(credit, 90)) + '</text>';
+const textStyle = { fontFamily: 'Plus Jakarta Sans', color: '#F8FAF4' };
+function badgeNode(category) {
+  return node('div', {
+    display: 'flex', alignSelf: 'flex-start', padding: '12px 22px',
+    borderRadius: '24px', backgroundColor: '#F8FAF4', color: '#263238',
+    fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: 800,
+    letterSpacing: 1
+  }, 'TECHFIND360  ·  ' + cleanText(category, 30).toUpperCase());
+}
+function footerNode(credit, fontSize = 12) {
+  return node('div', {
+    display: 'flex', justifyContent: 'flex-end', width: '100%',
+    color: 'rgba(248,250,244,.82)', fontFamily: 'Plus Jakarta Sans',
+    fontSize, lineHeight: 1.3
+  }, cleanText(credit, 90));
+}
+function posterRoot(width, height, backgroundColor, children, padding = 72) {
+  return node('div', {
+    display: 'flex', flexDirection: 'column', width, height,
+    boxSizing: 'border-box', padding, backgroundColor,
+    color: '#F8FAF4', fontFamily: 'Plus Jakarta Sans',
+    overflow: 'hidden'
+  }, children);
 }
 function coverSvg(title, category, verdict, credit) {
-  const layout = wrapSvgText(title, 1048, 55, 3);
-  const titleSvg = layout.lines.map((line, i) => '<text x="76" y="' + (380 + i * 68) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="' + layout.fontSize + '" font-weight="700">' + xml(line) + '</text>').join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">' +
-    '<defs><linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172027" stop-opacity=".28"/><stop offset=".34" stop-color="#172027" stop-opacity=".52"/><stop offset="1" stop-color="#101820" stop-opacity=".94"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101820" stop-opacity=".58"/><stop offset=".8" stop-color="#101820" stop-opacity="0"/></linearGradient></defs>' +
-    '<rect width="1200" height="675" fill="url(#scrim)"/><rect width="1200" height="675" fill="url(#edge)"/>' + badgeSvg(category, 76, 62) +
-    '<text x="76" y="310" fill="#D9E2E8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">THE PRACTICAL FIELD GUIDE</text>' +
-    titleSvg + '<rect x="76" y="590" width="82" height="8" rx="4" fill="#8FB6A4"/>' +
-    '<text x="76" y="635" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="19">' + xml(wrapWords(verdict, 105, 1)[0] || '') + '</text>' +
-    photoFooter(credit, 1124, 652) + '</svg>';
+  const headlineSize = title.length > 78 ? 43 : title.length > 55 ? 50 : 58;
+  return posterRoot(1200, 675, 'rgba(10,20,25,.78)', [
+    badgeNode(category),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 20, marginTop: 68 }, [
+      node('div', { ...textStyle, color: '#D9E2E8', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'THE PRACTICAL FIELD GUIDE'),
+      node('div', {
+        fontFamily: 'Fraunces', fontSize: headlineSize, fontWeight: 700,
+        lineHeight: 1.08, color: '#FFFFFF', maxWidth: 1048
+      }, title)
+    ]),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 22, marginTop: 'auto' }, [
+      node('div', { width: 82, height: 8, borderRadius: 4, backgroundColor: '#8FB6A4' }),
+      node('div', { ...textStyle, fontSize: 18, lineHeight: 1.35, maxWidth: 1000 }, wrapWords(verdict, 105, 1)[0] || ''),
+      footerNode(credit)
+    ])
+  ]);
 }
 function insightSvg(title, insights, category, credit) {
-  const cards = insights.map((item, i) => {
-    const y = 366 + i * 160, lines = wrapWords(item, 51, 2);
-    return '<rect x="86" y="' + y + '" width="1028" height="132" rx="20" fill="#082B20" fill-opacity=".86" stroke="#A7F3D0" stroke-opacity=".62" stroke-width="2"/>' +
-      '<circle cx="139" cy="' + (y + 65) + '" r="25" fill="#14532D"/><text x="139" y="' + (y + 73) + '" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">' + (i + 1) + '</text>' +
-      lines.map((line, j) => '<text x="190" y="' + (y + 57 + j * 34) + '" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="650">' + xml(line) + '</text>').join('');
-  }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">' +
-    '<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B1D" stop-opacity=".6"/><stop offset="1" stop-color="#031B13" stop-opacity=".86"/></linearGradient></defs>' +
-    '<rect width="1200" height="900" fill="url(#shade)"/>' + badgeSvg(category, 76, 58) +
-    '<text x="76" y="210" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">THE TAKEAWAYS</text>' +
-    wrapSvgText(title, 1048, 38, 3).lines.map((line, i) => '<text x="76" y="' + (255 + i * 43) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="' + wrapSvgText(title, 1048, 38, 3).fontSize + '" font-weight="700">' + xml(line) + '</text>').join('') +
-    cards + photoFooter(credit, 1124, 866) + '</svg>';
+  const headlineSize = title.length > 78 ? 32 : 39;
+  const cards = insights.map((item, i) => node('div', {
+    display: 'flex', flexDirection: 'row', alignItems: 'center',
+    width: '100%', minHeight: 132, padding: '22px 28px',
+    borderRadius: 20, backgroundColor: 'rgba(8,43,32,.9)',
+    border: '2px solid rgba(167,243,208,.62)', boxSizing: 'border-box'
+  }, [
+    node('div', {
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: 52, height: 52, minWidth: 52, borderRadius: 26,
+      backgroundColor: '#14532D', color: '#FFFFFF',
+      fontSize: 22, fontWeight: 800, marginRight: 28
+    }, String(i + 1)),
+    node('div', {
+      ...textStyle, fontSize: 24, lineHeight: 1.3, fontWeight: 650,
+      flex: 1
+    }, item)
+  ]));
+  return posterRoot(1200, 900, 'rgba(3,27,19,.84)', [
+    badgeNode(category),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 18, marginTop: 54, marginBottom: 30 }, [
+      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'THE TAKEAWAYS'),
+      node('div', { fontFamily: 'Fraunces', fontSize: headlineSize, fontWeight: 700, lineHeight: 1.1, color: '#FFFFFF' }, title)
+    ]),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }, cards),
+    footerNode(credit)
+  ], 76);
 }
 function workflowSvg(title, steps, category, credit) {
-  const positions = [[76, 282], [622, 282], [76, 494], [622, 494]];
-  const cards = steps.map((step, i) => {
-    const x = positions[i][0], y = positions[i][1], lines = wrapWords(step, 34, 3);
-    return '<rect x="' + x + '" y="' + y + '" width="502" height="166" rx="19" fill="#F8FAF4" fill-opacity=".95" stroke="#D1FAE5" stroke-width="2"/>' +
-      '<circle cx="' + (x + 48) + '" cy="' + (y + 47) + '" r="27" fill="#14532D"/>' +
-      '<text x="' + (x + 48) + '" y="' + (y + 55) + '" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">' + (i + 1) + '</text>' +
-      lines.map((line, j) => '<text x="' + (x + 94) + '" y="' + (y + 60 + j * 31) + '" fill="#14251C" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="650">' + xml(line) + '</text>').join('');
-  }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">' +
-    '<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B1D" stop-opacity=".65"/><stop offset="1" stop-color="#031B13" stop-opacity=".86"/></linearGradient></defs>' +
-    '<rect width="1200" height="900" fill="url(#shade)"/>' + badgeSvg(category, 76, 58) +
-    '<text x="76" y="208" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">A WORKFLOW YOU CAN FOLLOW</text>' +
-    '<text x="76" y="252" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="38" font-weight="700">' + xml(wrapWords(title, 54, 1)[0] || title) + '</text>' +
-    cards + '<text x="600" y="748" text-anchor="middle" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">DO THE WORK · REVIEW THE RESULT</text>' +
-    photoFooter(credit, 1124, 866) + '</svg>';
+  const positions = steps.map((step, i) => node('div', {
+    display: 'flex', flexDirection: 'row', alignItems: 'flex-start',
+    width: 502, height: 166, padding: '24px 26px',
+    borderRadius: 19, backgroundColor: 'rgba(248,250,244,.97)',
+    border: '2px solid #D1FAE5', boxSizing: 'border-box'
+  }, [
+    node('div', {
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: 54, height: 54, minWidth: 54, borderRadius: 27,
+      backgroundColor: '#14532D', color: '#FFFFFF',
+      fontSize: 22, fontWeight: 800, marginRight: 22
+    }, String(i + 1)),
+    node('div', {
+      fontFamily: 'Plus Jakarta Sans', color: '#14251C',
+      fontSize: 22, fontWeight: 650, lineHeight: 1.28, flex: 1
+    }, step)
+  ]));
+  const grid = [
+    node('div', { display: 'flex', flexDirection: 'row', gap: 40 }, positions.slice(0, 2)),
+    node('div', { display: 'flex', flexDirection: 'row', gap: 40 }, positions.slice(2, 4))
+  ];
+  return posterRoot(1200, 900, 'rgba(3,27,19,.86)', [
+    badgeNode(category),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 16, marginTop: 54, marginBottom: 30 }, [
+      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'A WORKFLOW YOU CAN FOLLOW'),
+      node('div', { fontFamily: 'Fraunces', color: '#FFFFFF', fontSize: title.length > 60 ? 31 : 38, fontWeight: 700, lineHeight: 1.08 }, title)
+    ]),
+    node('div', { display: 'flex', flexDirection: 'column', gap: 26, flex: 1 }, grid),
+    node('div', { ...textStyle, color: '#A7F3D0', fontSize: 16, fontWeight: 800, letterSpacing: 2, alignSelf: 'center', marginBottom: 24 }, 'DO THE WORK  ·  REVIEW THE RESULT'),
+    footerNode(credit)
+  ], 76);
 }
 function pinterestSvg(title, category, insights, verdict, credit) {
-  const lines = wrapWords(title, 25, 6);
-  const headline = lines.map((line, i) => '<text x="72" y="' + (618 + i * 62) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="49" font-weight="700">' + xml(line) + '</text>').join('');
-  const points = insights.map((item, i) => {
-    const y = 1070 + i * 91, line = wrapWords(item, 43, 1)[0] || item;
-    return '<circle cx="96" cy="' + (y - 7) + '" r="7" fill="#34D399"/><text x="122" y="' + y + '" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="21">' + xml(line) + '</text>';
-  }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">' +
-    '<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B1D" stop-opacity=".24"/><stop offset=".38" stop-color="#062B1D" stop-opacity=".25"/><stop offset="1" stop-color="#031B13" stop-opacity=".98"/></linearGradient></defs>' +
-    '<rect width="1000" height="1500" fill="url(#shade)"/><rect x="72" y="76" width="390" height="48" rx="24" fill="#F8FAF4"/>' +
-    '<text x="96" y="108" fill="#12452D" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1">TECHFIND360 · ' + xml(cleanText(category, 20).toUpperCase()) + '</text>' +
-    '<text x="72" y="540" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">THE PRACTICAL GUIDE</text>' +
-    headline + '<rect x="72" y="1012" width="92" height="8" rx="4" fill="#34D399"/>' +
-    '<text x="72" y="1060" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">3 THINGS TO REMEMBER</text>' +
-    points + '<text x="72" y="1396" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">READ THE FULL GUIDE</text>' +
-    '<text x="72" y="1440" fill="#D1FAE5" font-family="DejaVu Sans,Arial,sans-serif" font-size="15">' + xml(wrapWords(verdict, 85, 1)[0] || '') + '</text>' +
-    '<text x="928" y="1474" text-anchor="end" fill="#F8FAF4" fill-opacity=".78" font-family="DejaVu Sans,Arial,sans-serif" font-size="11">' + xml(cleanText(credit, 80)) + '</text></svg>';
+  const points = insights.map((item) => node('div', {
+    display: 'flex', flexDirection: 'row', alignItems: 'flex-start',
+    gap: 18, fontFamily: 'Plus Jakarta Sans', color: '#F8FAF4',
+    fontSize: 20, lineHeight: 1.35, marginBottom: 20
+  }, [
+    node('div', { width: 14, height: 14, minWidth: 14, borderRadius: 7, backgroundColor: '#34D399', marginTop: 7 }),
+    node('div', { flex: 1 }, wrapWords(item, 43, 1)[0] || item)
+  ]));
+  return posterRoot(1000, 1500, 'rgba(3,27,19,.9)', [
+    badgeNode(category),
+    node('div', { display: 'flex', flexDirection: 'column', marginTop: 300, gap: 22 }, [
+      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 18, fontWeight: 800, letterSpacing: 3 }, 'THE PRACTICAL GUIDE'),
+      node('div', { fontFamily: 'Fraunces', fontSize: title.length > 75 ? 42 : 50, fontWeight: 700, lineHeight: 1.12, color: '#FFFFFF' }, title)
+    ]),
+    node('div', { display: 'flex', flexDirection: 'column', marginTop: 56, gap: 18 }, [
+      node('div', { width: 92, height: 8, borderRadius: 4, backgroundColor: '#34D399', marginBottom: 10 }),
+      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 2, marginBottom: 8 }, '3 THINGS TO REMEMBER'),
+      ...points
+    ]),
+    node('div', { display: 'flex', flexDirection: 'column', marginTop: 'auto', gap: 18 }, [
+      node('div', { ...textStyle, fontSize: 20, fontWeight: 800 }, 'READ THE FULL GUIDE'),
+      node('div', { ...textStyle, color: '#D1E5DA', fontSize: 14, lineHeight: 1.3 }, wrapWords(verdict, 85, 1)[0] || ''),
+      footerNode(credit, 11)
+    ])
+  ]);
 }
-async function renderPoster(photoPath, svg, outputPath, width, height, blur = 0) {
+let posterFontsPromise;
+async function loadPosterFonts() {
+  if (!posterFontsPromise) posterFontsPromise = Promise.all([
+    fs.readFile(new URL('../assets/fonts/Fraunces-VF.ttf.b64', import.meta.url), 'utf8'),
+    fs.readFile(new URL('../assets/fonts/PlusJakartaSans-VF.ttf.b64', import.meta.url), 'utf8')
+  ]).then(([fraunces, jakarta]) => [
+    { name: 'Fraunces', data: Buffer.from(fraunces.trim(), 'base64'), weight: 700, style: 'normal' },
+    { name: 'Plus Jakarta Sans', data: Buffer.from(jakarta.trim(), 'base64'), weight: 700, style: 'normal' }
+  ]);
+  return posterFontsPromise;
+}
+async function renderPoster(photoPath, layout, outputPath, width, height, blur = 0) {
+  const svg = await satori(layout, { width, height, fonts: await loadPosterFonts() });
+  const overlay = Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng());
   let background = sharp(photoPath).rotate().resize(width, height, { fit: 'cover', position: 'attention' });
   if (blur) background = background.blur(blur);
-  await background.composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+  await background.composite([{ input: overlay, top: 0, left: 0 }])
     .png({ compressionLevel: 8, adaptiveFiltering: true, palette: false }).toFile(outputPath);
   const [stat, metadata] = await Promise.all([fs.stat(outputPath), sharp(outputPath).metadata()]);
   if (metadata.format !== 'png' || metadata.width !== width || metadata.height !== height || stat.size <= MIN_BYTES) {
     throw new Error('Poster failed validation: ' + outputPath + ' (' + stat.size + ' bytes, ' + metadata.width + 'x' + metadata.height + ')');
   }
 }
+
 function figure(image, alt, caption, width, height) {
   return '<figure class="editorial-figure"><img src="' + image + '" alt="' + escapeHtml(alt) + '" width="' + width + '" height="' + height + '" loading="lazy" /><figcaption>' + caption + '</figcaption></figure>';
 }
