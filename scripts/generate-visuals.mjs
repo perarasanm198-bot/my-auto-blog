@@ -592,6 +592,7 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
 
     let cachedSource = null;
     try { cachedSource = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); } catch {}
+    // Force fresh source photography for these guides; never reuse their old cached backgrounds.
     const cleanBackgroundSlugs = new Set([
       'best-relay-app-alternatives-2027',
       'gumloop-vs-make-vs-zapier-10000-ai-tasks',
