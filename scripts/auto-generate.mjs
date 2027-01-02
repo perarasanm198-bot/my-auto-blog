@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { writeArticleVisuals } from './generate-visuals.mjs';
+import { generateSocialPack } from './social-pack.mjs';
 
 const root = process.cwd();
 const queuePath = path.join(root, 'src/data/topic-queue.json');
@@ -21,6 +22,7 @@ const existing = new Set(files.map(file => file.replace(/\.md$/i, '').toLowerCas
 const normalize = value => String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const safeSlug = value => String(value ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 72);
 const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\\/+$/, '');
 
 async function gemini(contents, generationConfig = {}, tools) {
   const body = { contents, generationConfig };
@@ -115,5 +117,5 @@ topic.publishedAt = new Date().toISOString();
 await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
 const exportDir = path.join(root, 'social-export');
 await fs.mkdir(exportDir, { recursive: true });
-await fs.writeFile(path.join(exportDir, topic.slug + '.txt'), `X / LinkedIn draft angles for: ${topic.titleIdea}\n\nCreate a short post using the article's strongest practical insight. Verify every claim and add the canonical article URL after deployment.\n\nShort video idea: explain one trade-off in under 45 seconds.\n`);
+await generateSocialPack({ root, slug: topic.slug, title: topic.titleIdea, markdown: frontmatter + response, gemini, siteUrl });
 console.log('Generated and published:', topic.slug);
