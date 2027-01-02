@@ -65,8 +65,17 @@ for (const file of guideFiles) {
     try { await fs.access(target); } catch { missing.push(file + ' -> ' + ref); }
   }
   const sourcePhoto = path.join(root, 'assets/generated-photos', slug, 'source.jpg');
-  try { const meta = await sharp(sourcePhoto).metadata(); if (meta.format !== 'jpeg' || !meta.width || !meta.height) throw new Error('invalid source photo'); }
-  catch { missing.push(file + ' -> missing or invalid local source photograph'); }
+  const sourceMeta = path.join(root, 'assets/generated-photos', slug, 'source.json');
+  let photoInfo = null;
+  try { photoInfo = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); }
+  catch { missing.push(file + ' -> missing or invalid source metadata'); }
+  // Original TechFind360 vector/editorial artwork intentionally has no photographic source.jpg.
+  // Photo-backed assets must still retain a valid local JPEG source for provenance and rebuilds.
+  if (photoInfo && !/^(?:Original TechFind360 editorial graphic|TechFind360)$/i.test(String(photoInfo.provider || '')) &&
+      !/Original artwork/i.test(String(photoInfo.license || ''))) {
+    try { const meta = await sharp(sourcePhoto).metadata(); if (meta.format !== 'jpeg' || !meta.width || !meta.height) throw new Error('invalid source photo'); }
+    catch { missing.push(file + ' -> missing or invalid local source photograph'); }
+  }
 }
 if (missing.length) throw new Error('Guide image validation failed:\n' + missing.join('\n'));
 console.log('Verified ' + guideFiles.length + ' guides, ' + postersChecked + ' editorial PNG posters (>10KB; ' + Math.round(posterBytes / 1024) + 'KB total), and ' + referencesChecked + ' local image references.');
