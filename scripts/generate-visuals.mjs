@@ -418,7 +418,7 @@ function extractComparisonTools(slug, title, explicitTools = '') {
 function comparisonVisual(slug, title, explicitTools = '') {
   const isCost=slug==='gumloop-vs-make-vs-zapier-10000-ai-tasks';
   const tools=extractComparisonTools(slug,title,explicitTools);
-  const labels=tools.length >= 2 ? tools : ['Tool A','Tool B','Tool C'];
+  const labels=slug==='firecrawl-local-vs-firecrawl-blood-ai-agents' ? ['Firecrawl Local','Firecrawl Blood'] : (tools.length >= 2 ? tools : ['Tool A','Tool B','Tool C']);
   const rows=isCost ? labels.map((name,i)=>[name,['10k runs','10k ops','10k tasks'][i] || 'Usage varies',['credits','operations','tasks'][i] || 'check plan']) :
     labels.map((name,i)=>[name,['Primary workflow','Alternative workflow','Third option'][i] || 'Compare fit']);
   return node('div',{display:'flex',flexDirection:'column',width:440,padding:24,gap:18,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E5E2DC',boxShadow:'0 12px 28px rgba(24,24,27,.08)'},[
@@ -629,7 +629,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
   try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
-  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);
+  const takeaways=extractTakeaways(markdown,guideTitle);\n  const steps=slug==='firecrawl-local-vs-firecrawl-blood-ai-agents' ? ['Allowlist URLs','Fetch public HTML','Extract clean text','Limit MCP access'] : extractWorkflowSteps(markdown);
   const posterTitle=headlineFor(slug,guideTitle);
   const coverImage='/images/generated/'+slug+'/cover-poster.png';
   const insightImage='/images/generated/'+slug+'/insight-poster.png';
