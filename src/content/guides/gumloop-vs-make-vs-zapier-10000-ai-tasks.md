@@ -95,7 +95,6 @@ Instead of routing data through rigid app-to-app steps, Gumloop treats data like
 
 Use the [TechFind360 automation monthly cost estimator](/tools/#automation-estimator) to model your monthly runs and average step count before comparing plans. The tool shows simplified usage estimates, not a live price quote; check each vendor's current billing definitions and allowances.
 
-
 Before committing to a yearly subscription on any platform, execute these steps to validate your architecture:
 
 1. **Audit Your Step Count:** Map out every single module required for one execution. Multiply that number by 10,000 to find your baseline consumption units (tasks for Zapier, operations for Make, credits for Gumloop).

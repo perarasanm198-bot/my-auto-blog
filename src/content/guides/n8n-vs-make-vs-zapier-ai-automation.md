@@ -88,7 +88,6 @@ n8n is a strong candidate when your team can manage technical operations and nee
 
 Before selecting a plan, use the [TechFind360 automation monthly cost estimator](/tools/#automation-estimator) to model monthly runs and step events. It compares the platforms' usage units; always verify current allowances and billing rules on the official pricing pages.
 
-
 1. **Write down the task.** Identify the trigger, required input, expected output and owner.
 2. **Estimate volume.** Count how often the workflow runs and how many actions it performs each time.
 3. **List integrations.** Confirm that the exact apps and events you need are supported on the plan you are considering.
