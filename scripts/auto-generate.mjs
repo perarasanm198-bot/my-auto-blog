@@ -31,7 +31,14 @@ for(let attempt=0;attempt<3;attempt++){
 if(!response)throw lastError||new Error('Generation failed');
 if(response.startsWith('```'))response=response.replace(/^\`\`\`(?:markdown)?\s*/i,'').replace(/\s*\`\`\`$/,'');
 response=response.replace(/^\s*#\s+[^\n]+\s*(?:\r?\n)+/,'').trim();
-const frontmatter=`---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0,10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\n---\n\n`;
+const frontmatter=`---
+title: ${JSON.stringify(topic.titleIdea)}
+description: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}
+pubDate: ${new Date().toISOString().slice(0,10)}
+category: ${JSON.stringify(topic.category)}
+author: "TechFind360 Editorial"
+---
+\n\n`;
 await fs.writeFile(path.join(root,'src/content/guides',topic.slug+'.md'),frontmatter+response+'\n','utf8');
 topic.status='published';topic.publishedAt=new Date().toISOString();
 await fs.writeFile(queuePath,JSON.stringify(queue,null,2)+'\n');
