@@ -1,15 +1,15 @@
 # TechFind360 — automated AI editorial site
 
-Astro static site with a GitHub Actions content workflow, topic queue, Search Console learning report and interactive automation estimator.
+Astro static site with GitHub Actions publishing, a topic queue, IndexNow notifications and a Search Console learning report.
 
 ## Included
-- Warm, mobile-first editorial design and Astro content collections.
-- Guides index, article pages, About, Privacy and Affiliate Disclosure pages.
-- Sitemap generation, canonical metadata and Article JSON-LD.
-- Starter editorial guide and 15-topic queue.
-- Gemini content generation with retry handling and safe skip if no API key is configured.
+- Mobile-first editorial design and Astro content collections.
+- Guides index, article pages, About, Contact, Editorial Policy, Privacy and Affiliate Disclosure pages.
+- Canonical metadata, Article JSON-LD, sitemap index and robots.txt.
+- Gemini-assisted guide generation with retry handling and safe skip if no API key is configured.
 - Scheduled GitHub Actions workflow: Monday, Wednesday and Friday at 09:00 UTC.
-- Search Console CSV learning report workflow.
+- IndexNow notification for newly generated guide URLs. IndexNow is used by participating search engines; it does not submit URLs to Google.
+- Search Console CSV learning report. It flags opportunities but does not silently rewrite articles.
 - Interactive automation time-savings estimator.
 
 ## Local development
@@ -21,29 +21,26 @@ npm run dev
 npm run build
 ```
 
-## Deploy with Cloudflare Pages
-1. Create a Cloudflare Pages project and connect this repository.
-2. Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`.
-3. Set `SITE_URL` to the actual deployed HTTPS URL in GitHub Actions Variables and Cloudflare environment variables.
-4. Add `GEMINI_API_KEY` as a GitHub Actions Secret. Optional: `GEMINI_MODEL` as a variable (default: `gemini-3.5-flash-lite`).
-5. Run the **Automated editorial publishing** workflow manually once to test. Scheduled runs need no laptop to stay on.
+## Deployment and automation
+- Cloudflare Pages project: `techfind360`, connected to `main`, build command `npm run build`, output `dist`.
+- Production URL: `https://techfind360.pages.dev`.
+- `SITE_URL` is set in Cloudflare Pages Production variables and is also the fallback in `src/data/site-config.json`.
+- Add `GEMINI_API_KEY` as a GitHub Actions Secret. Optional: `GEMINI_MODEL` as a GitHub Actions variable.
+- Scheduled GitHub Actions runs in the cloud; the user's laptop does not need to remain on.
 
-## Configure before public launch
-- Replace `NEWSLETTER_SIGNUP_URL` with your real newsletter signup URL.
-- Replace `DIGITAL_PRODUCT_URL` with your real checkout URL, or remove the CTA when you add one.
-- Replace `AFFILIATE_URL` with approved, tested affiliate URLs. Do not publish placeholder URLs.
-- Add real contact details and expand the privacy policy to reflect analytics, newsletter and affiliate services actually enabled.
-- Verify article pricing, product claims and links before relying on them commercially. AI-generated content should receive human editorial review.
-- Add IndexNow only after configuring a valid key and its matching public key file; this starter does not claim automatic Google indexing.
+## Monetization configuration
+Newsletter, digital product and affiliate URLs are intentionally blank until real accounts and approved links exist. Do not add placeholder links to the live site.
+- Add a real Beehiiv (or other provider) signup URL to `newsletter.url`.
+- Add a real Payhip (or other checkout) product URL to `products.digitalProductUrl` when a product is ready.
+- Add only approved and tested affiliate URLs to `affiliateCatalog`.
+- Add a public contact email to `email` when an active editorial inbox exists.
+- Update the privacy notice whenever analytics, newsletter embeds, advertising or other tracking services are enabled.
 
 ## Search Console learning input
-Export a query performance CSV to `data/gsc-report.csv` with columns:
-`query,clicks,impressions,ctr,position`
-
-CTR must be a decimal (e.g. `0.025` for 2.5%). Run the **Search Console learning report** workflow manually. It flags opportunities; it does not rewrite or delete existing URLs.
+Export a Google Search Console Queries CSV to `data/gsc-report.csv` with columns Query, Clicks, Impressions, CTR and Position. The parser supports quoted CSV fields and percentage CTR values. Run the **Search Console learning report** workflow manually. It flags high-impression, low-CTR opportunities; it does not change URLs or article content.
 
 ## Cost and limits
-The source code and GitHub Actions setup do not require a paid server. However, $0/month cannot be guaranteed: AI API usage, custom domains, hosting limits, email providers and third-party services may have changing free tiers or paid requirements. GitHub-hosted automation runs in the cloud, so your laptop does not need to remain on.
+The code and GitHub Actions workflow do not require a paid server. $0/month cannot be guaranteed: Gemini API usage, custom domains, hosting limits and third-party services may have changing free tiers or paid requirements. AI-generated content should receive human factual and editorial review.
 
 ## Security
-Never commit API keys. Use GitHub Actions Secrets. The generator writes plain Markdown from model output and does not render raw HTML. Review generated content before treating it as factual or publishing commercially.
+Never commit API keys. Use GitHub Actions Secrets for credentials. The IndexNow key is public by protocol design and is verified by its matching text file at the site root; it is not an account password or API credential.
