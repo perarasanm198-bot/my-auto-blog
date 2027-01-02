@@ -7,6 +7,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'assets/fonts/**'
+      - 'public/images/guides/.gitkeep'
       - '.github/workflows/regenerate-posters.yml'
   workflow_dispatch:
 permissions:
