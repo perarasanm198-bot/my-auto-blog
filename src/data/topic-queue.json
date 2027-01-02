@@ -54,13 +54,41 @@
   },
   {
     "slug": "lindy-ai-review-2027",
-    "titleIdea": "Lindy AI Review (2027): Worth $49/Month vs Building Your Own n8n Agent?",
-    "keyword": "Lindy AI review vs n8n agent",
+    "titleIdea": "Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?",
+    "keyword": "Lindy AI review pricing credits vs n8n",
     "intent": "comparison",
     "category": "Comparisons",
     "monetizationAngle": "Recurring affiliate + high CPC",
     "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "researchDate": "2027-01-02",
+    "researchNotes": [
+      {
+        "fact": "Lindy's Free offer currently provides $50 in credits for seven days. Its Team tier starts at $49.99 per month for 5,000 monthly credits. Prices and credit bundles can be adjusted; readers should recheck the official pricing page before subscribing.",
+        "source": "https://www.lindy.ai/pricing"
+      },
+      {
+        "fact": "Lindy says top-ups are available at $10 per 1,000 credits. Monthly plan credits refresh each billing cycle and do not roll over; top-up credits remain available until used.",
+        "source": "https://www.lindy.ai/pricing"
+      },
+      {
+        "fact": "Lindy describes usage bands as 2–250 credits for everyday asks, 250–1,000 for deep work and 1,000–2,500 for big builds. These are examples, not fixed guarantees for every task.",
+        "source": "https://www.lindy.ai/pricing"
+      },
+      {
+        "fact": "Lindy's product pages describe skills, memory, scheduled routines, meeting support and 3,000+ integrations including MCP support.",
+        "source": "https://www.lindy.ai/product"
+      },
+      {
+        "fact": "n8n Cloud pricing is based on workflow executions rather than individual steps. Its official pricing page lists Starter at €20/month billed annually for 2,500 executions and Pro at €50/month billed annually for 10,000 executions. The official page should be checked for current regional billing and plan changes.",
+        "source": "https://n8n.io/pricing/"
+      },
+      {
+        "fact": "n8n's Community Edition can be self-hosted, but the operator remains responsible for infrastructure, maintenance and administration. Its Sustainable Use License allows internal use and client workflows where clients receive outputs without editing the workflow; customer-facing workflow-building products and hosting as a service can require a commercial licence.",
+        "source": "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case"
+      }
+    ],
+    "editorialAngle": "A fair buyer's guide for non-technical teams comparing a managed AI teammate with a more technical, customizable automation platform. No unsupported head-to-head benchmark and no claim that self-hosting has zero cost."
   },
   {
     "slug": "small-agency-client-onboarding-automation",
