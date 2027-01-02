@@ -87,7 +87,7 @@ Approval should show the exact action, target, data and consequence—not just a
 
 Log who initiated a run, which agent identity was used, which tools were called, what records changed, which approvals were granted and whether the run failed. Protect logs from casual modification and avoid storing unnecessary sensitive content in them.
 
-Watch for unexpected destinations, unusual data volume, repeated permission errors, new tools, activity outside normal hours and actions that do not match the task. Microsoft’s [AI agent security guidance](https://learn.microsoft.com/en-us/security/saf/ai-agent-security) also emphasizes ownership, limited permissions, observability and incident response.
+Watch for unexpected destinations, unusual data volume, repeated permission errors, new tools, activity outside normal hours and actions that do not match the task. Microsoft’s [AI agent security guidance](https://learn.microsoft.com/en-us/security/saf/scenarios/ai-security/ai-agent-security) also emphasizes ownership, limited permissions, observability and incident response.
 
 ### 11. Build a pause, revoke and recovery procedure
 
