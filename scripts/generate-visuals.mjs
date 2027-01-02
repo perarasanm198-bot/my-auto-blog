@@ -326,10 +326,6 @@ async function choosePhoto(root, slug, title, description, destination) {
   }
   try { return await geminiPhoto(prompt, destination); }
   catch (error) { console.warn('Gemini photo fallback for ' + slug + ': ' + error.message); }
-  if (process.env.PEXELS_API_KEY) {
-    try { return await pexelsPhoto('warm minimalist home office desk laptop blank screen natural wood', destination); }
-    catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
-  }
   return null;
 }
 
