@@ -1,0 +1,51 @@
+name: Regenerate editorial posters
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-visuals.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'assets/fonts/**'
+      - '.github/workflows/regenerate-posters.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: techfind360-poster-regeneration
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Regenerate all four poster formats for every guide
+        run: npm run generate:visuals -- --all --force
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      - name: Build production site
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+      - name: Commit regenerated posters and guide references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add package-lock.json src/content/guides public/images/generated assets/generated-photos
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: regenerate editorial posters with satori"
+          git push origin HEAD:main
