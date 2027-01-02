@@ -37,6 +37,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+      # Run after Astro build so the checker can resolve actual dist routes and generated assets.
       - name: Check local links against built routes
         run: npm run check:links:local
       - name: Validate rich-image RSS XML
