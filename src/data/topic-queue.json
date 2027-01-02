@@ -92,172 +92,6 @@
     "publishedAt": "2027-01-02T10:13:42.102Z"
   },
   {
-    "slug": "small-agency-client-onboarding-automation",
-    "titleIdea": "How Small Agencies Automate Client Onboarding Without Expensive Zapier Plans",
-    "keyword": "small agency client onboarding automation checklist",
-    "intent": "tutorial",
-    "category": "Workflow Checklists",
-    "monetizationAngle": "Workflow checklist and email capture",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
-  },
-  {
-    "slug": "aide-ai-review-customer-support-agents-pricing-and-partner-programme",
-    "keyword": "Aide AI customer support agents review partner programme",
-    "titleIdea": "Aide AI Review: Customer Support Agents, Pricing and Partner Programme",
-    "intent": "explainer",
-    "category": "AI Guides",
-    "monetizationAngle": "low-competition search traffic and AdSense",
-    "scoutGenerated": true,
-    "scoutMix": "explainer",
-    "startupSlug": "aide-ai",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.318Z"
-  },
-  {
-    "slug": "preloop-review-human-approval-and-governance-for-mcp-agents",
-    "keyword": "Preloop AI agent governance MCP review",
-    "titleIdea": "Preloop Review: Human Approval and Governance for MCP Agents",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
-    "scoutGenerated": true,
-    "scoutMix": "comparison",
-    "startupSlug": "preloop",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.317Z"
-  },
-  {
-    "slug": "scispot-mcp-server-what-it-means-for-governed-lab-data",
-    "keyword": "Scispot MCP server governed life science lab data",
-    "titleIdea": "Scispot MCP Server: What It Means for Governed Lab Data",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "SaaS comparison and recurring affiliate potential",
-    "scoutGenerated": true,
-    "scoutMix": "comparison",
-    "startupSlug": "scispot-mcp",
-    "status": "queued",
-    "discoveredAt": "2027-01-02T06:55:19.317Z"
-  },
-  {
-    "slug": "how-to-build-an-ai-lead-capture-workflow",
-    "keyword": "AI lead capture workflow tutorial",
-    "titleIdea": "Build an AI Lead-Capture Workflow: A Practical No-Code Guide",
-    "intent": "tutorial",
-    "category": "Automation",
-    "monetizationAngle": "automation platforms",
-    "status": "queued"
-  },
-  {
-    "slug": "chatgpt-vs-claude-for-small-business",
-    "keyword": "ChatGPT vs Claude small business",
-    "titleIdea": "ChatGPT vs Claude for Small Businesses: Strengths and Limits",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "AI assistants",
-    "status": "queued"
-  },
-  {
-    "slug": "free-ai-meeting-notes-tools",
-    "keyword": "free AI meeting notes tools",
-    "titleIdea": "Free AI Meeting-Notes Tools: A Practical Comparison",
-    "intent": "best-for",
-    "category": "AI Tools",
-    "monetizationAngle": "meeting software",
-    "status": "queued"
-  },
-  {
-    "slug": "automate-invoices-with-n8n",
-    "keyword": "automate invoices with n8n tutorial",
-    "titleIdea": "How to Automate Invoice Follow-Ups with n8n",
-    "intent": "tutorial",
-    "category": "Automation",
-    "monetizationAngle": "workflow automation",
-    "status": "queued"
-  },
-  {
-    "slug": "best-ai-chatbots-for-customer-support",
-    "keyword": "best AI chatbots customer support small business",
-    "titleIdea": "AI Customer-Support Chatbots for Small Teams: A Buyer’s Guide",
-    "intent": "best-for",
-    "category": "AI Tools",
-    "monetizationAngle": "customer support SaaS",
-    "status": "queued"
-  },
-  {
-    "slug": "zapier-alternatives-free",
-    "keyword": "free Zapier alternatives",
-    "titleIdea": "Free Zapier Alternatives: What You Gain and What You Give Up",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "automation platforms",
-    "status": "queued"
-  },
-  {
-    "slug": "rag-vs-fine-tuning-explained",
-    "keyword": "RAG vs fine tuning explained business",
-    "titleIdea": "RAG vs Fine-Tuning: Which AI Approach Does Your Business Need?",
-    "intent": "explainer",
-    "category": "AI Guides",
-    "monetizationAngle": "AI infrastructure",
-    "status": "queued"
-  },
-  {
-    "slug": "how-to-write-better-ai-prompts",
-    "keyword": "AI prompt writing guide practical",
-    "titleIdea": "A Practical Prompt-Writing Workflow for Everyday Business Tasks",
-    "intent": "tutorial",
-    "category": "AI Guides",
-    "monetizationAngle": "prompt tools",
-    "status": "queued"
-  },
-  {
-    "slug": "notion-ai-vs-clickup-ai",
-    "keyword": "Notion AI vs ClickUp AI",
-    "titleIdea": "Notion AI vs ClickUp AI: Compare the Workflows, Not the Hype",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "productivity SaaS",
-    "status": "queued"
-  },
-  {
-    "slug": "best-free-ai-image-generators",
-    "keyword": "best free AI image generators commercial use",
-    "titleIdea": "Free AI Image Generators: Check These Limits Before Publishing",
-    "intent": "best-for",
-    "category": "AI Tools",
-    "monetizationAngle": "creative software",
-    "status": "queued"
-  },
-  {
-    "slug": "n8n-webhook-not-working",
-    "keyword": "n8n webhook not working troubleshoot",
-    "titleIdea": "n8n Webhooks Not Working? A Step-by-Step Troubleshooting Guide",
-    "intent": "troubleshooting",
-    "category": "Automation",
-    "monetizationAngle": "automation platforms",
-    "status": "queued"
-  },
-  {
-    "slug": "ai-email-automation-small-business",
-    "keyword": "AI email automation small business workflow",
-    "titleIdea": "A Safer AI Email-Automation Workflow for a Small Business",
-    "intent": "tutorial",
-    "category": "Automation",
-    "monetizationAngle": "email tools",
-    "status": "queued"
-  },
-  {
-    "slug": "open-source-ai-tools-vs-saas",
-    "keyword": "open source AI tools vs SaaS",
-    "titleIdea": "Open-Source AI Tools vs SaaS: Cost, Control and Maintenance",
-    "intent": "comparison",
-    "category": "Comparisons",
-    "monetizationAngle": "AI hosting and SaaS",
-    "status": "queued"
-  },
-  {
     "slug": "ai-agent-security-checklist-before-granting-access",
     "keyword": "AI agent security checklist",
     "titleIdea": "AI Agent Security Checklist: 12 Controls Before Giving an Agent Access",
@@ -286,5 +120,225 @@
     ],
     "editorialAngle": "An actionable small-team security checklist for agents connected to business data and tools; distinguish general security principles from vendor-specific capabilities and avoid fearmongering.",
     "publishedAt": "2027-01-02T10:30:00.000Z"
+  },
+  {
+    "slug": "firecrawl-local-vs-firecrawl-blood-free-local-scraping",
+    "titleIdea": "Firecrawl Local vs Firecrawl Blood: Free Local Scraping for AI Agents",
+    "keyword": "Firecrawl Local vs Firecrawl Blood free local scraping",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 1
+  },
+  {
+    "slug": "make-vs-zapier-free-plan-limits-2027",
+    "titleIdea": "Make vs Zapier Free Plan Limits: Operations, Tasks and Monthly Caps",
+    "keyword": "Make vs Zapier free plan limits operations tasks",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 1
+  },
+  {
+    "slug": "n8n-vs-make-for-solo-founders",
+    "titleIdea": "n8n vs Make for Solo Founders: Maintenance, Hosting and Workflow Limits",
+    "keyword": "n8n vs Make for solo founders",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 1
+  },
+  {
+    "slug": "mcp-filesystem-server-windows-safe-folder-access",
+    "titleIdea": "MCP Filesystem Server on Windows: Safe Folder Access and Configuration",
+    "keyword": "MCP filesystem server Windows safe folder access",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 1
+  },
+  {
+    "slug": "debug-mcp-servers-with-mcp-inspector",
+    "titleIdea": "How to Debug an MCP Server with MCP Inspector: A Practical Checklist",
+    "keyword": "debug MCP server with MCP Inspector",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 1
+  },
+  {
+    "slug": "run-firecrawl-local-with-docker",
+    "titleIdea": "Run Firecrawl Locally with Docker: Setup, Ports and First Crawl",
+    "keyword": "Firecrawl local Docker setup",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 2
+  },
+  {
+    "slug": "mcp-server-permissions-for-local-files-and-databases",
+    "titleIdea": "MCP Server Permissions: Restrict Access to Local Files and Databases",
+    "keyword": "MCP server permissions local files databases",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 2
+  },
+  {
+    "slug": "n8n-webhook-lead-capture-with-human-approval",
+    "titleIdea": "n8n Webhook Lead Capture: Add Validation and Human Approval",
+    "keyword": "n8n webhook lead capture human approval",
+    "intent": "tutorial",
+    "category": "Automation",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 2
+  },
+  {
+    "slug": "gumloop-pdf-extraction-to-google-sheets",
+    "titleIdea": "Gumloop PDF Extraction to Google Sheets: A No-Code Workflow",
+    "keyword": "Gumloop PDF extraction Google Sheets workflow",
+    "intent": "tutorial",
+    "category": "Automation",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 2
+  },
+  {
+    "slug": "solo-founder-automation-stack-free-and-low-cost-tools",
+    "titleIdea": "A Solo Founder's Automation Stack: Free and Low-Cost Tools That Work Together",
+    "keyword": "automation tools for solo founders free low cost",
+    "intent": "best-for",
+    "category": "AI Tools",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 2
+  },
+  {
+    "slug": "mcp-server-docker-compose-local-development",
+    "titleIdea": "MCP Server with Docker Compose: A Repeatable Local Development Setup",
+    "keyword": "MCP server Docker Compose local setup",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 3
+  },
+  {
+    "slug": "claude-desktop-mcp-server-connection-troubleshooting",
+    "titleIdea": "Claude Desktop Cannot Connect to an MCP Server: Fix Common Setup Errors",
+    "keyword": "Claude Desktop MCP server connection troubleshooting",
+    "intent": "troubleshooting",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 3
+  },
+  {
+    "slug": "make-credits-vs-zapier-tasks-three-step-workflow",
+    "titleIdea": "Make Credits vs Zapier Tasks: Cost a Three-Step Workflow",
+    "keyword": "Make credits vs Zapier tasks three step workflow",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 3
+  },
+  {
+    "slug": "n8n-self-hosting-monthly-cost-checklist",
+    "titleIdea": "Self-Hosted n8n Monthly Cost Checklist: VPS, Backups and Updates",
+    "keyword": "self hosted n8n monthly cost checklist",
+    "intent": "best-for",
+    "category": "Automation",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 3
+  },
+  {
+    "slug": "mcp-http-vs-stdio-transport-for-beginners",
+    "titleIdea": "MCP HTTP vs stdio: Which Transport Should a Beginner Use?",
+    "keyword": "MCP HTTP vs stdio transport",
+    "intent": "comparison",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 3
+  },
+  {
+    "slug": "ai-email-triage-with-human-review",
+    "titleIdea": "AI Email Triage for Small Teams: Build a Human-Review Workflow",
+    "keyword": "AI email triage human review workflow",
+    "intent": "tutorial",
+    "category": "Automation",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 4
+  },
+  {
+    "slug": "firecrawl-local-scraping-to-mcp-server",
+    "titleIdea": "Connect Firecrawl Local to an MCP Client: A Practical Starter Setup",
+    "keyword": "Firecrawl Local MCP client setup",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 4
+  },
+  {
+    "slug": "zapier-alternatives-for-one-person-business",
+    "titleIdea": "Zapier Alternatives for a One-Person Business: Practical Low-Cost Picks",
+    "keyword": "Zapier alternatives solo founder one person business",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 4
+  },
+  {
+    "slug": "mcp-server-environment-variables-and-secrets",
+    "titleIdea": "MCP Server Environment Variables: Keep API Keys Out of Config Files",
+    "keyword": "MCP server environment variables secrets",
+    "intent": "tutorial",
+    "category": "AI Guides",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 4
+  },
+  {
+    "slug": "compare-free-plan-limits-for-ai-agent-builders",
+    "titleIdea": "Free Plan Limits for AI Agent Builders: Compare Runs, Credits and Seats",
+    "keyword": "AI agent builder free plan limits runs credits seats",
+    "intent": "comparison",
+    "category": "Comparisons",
+    "monetizationAngle": "Contextual software affiliate potential after fact-checking; otherwise AdSense",
+    "status": "queued",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "queueWeek": 4
   }
 ]
