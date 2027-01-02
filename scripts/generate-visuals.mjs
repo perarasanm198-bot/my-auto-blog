@@ -337,7 +337,7 @@ function coverSvg(title, category, verdict, credit) {
 }
 function insightSvg(title, insights, category, credit) {
   const cards = insights.map((item, i) => {
-    const y = 286 + i * 170, lines = wrapWords(item, 51, 2);
+    const y = 366 + i * 160, lines = wrapWords(item, 51, 2);
     return '<rect x="86" y="' + y + '" width="1028" height="132" rx="20" fill="#082B20" fill-opacity=".86" stroke="#A7F3D0" stroke-opacity=".62" stroke-width="2"/>' +
       '<circle cx="139" cy="' + (y + 65) + '" r="25" fill="#14532D"/><text x="139" y="' + (y + 73) + '" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">' + (i + 1) + '</text>' +
       lines.map((line, j) => '<text x="190" y="' + (y + 57 + j * 34) + '" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="650">' + xml(line) + '</text>').join('');
@@ -507,7 +507,8 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
     try { cachedSource = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); } catch {}
     const duplicateOpenversePhoto = cachedSource?.provider === 'Openverse' &&
       cachedSource.sourceUrl && seenPhotoSources.has(cachedSource.sourceUrl);
-    if (duplicateOpenversePhoto) {
+    const recheckOpenversePhoto = cachedSource?.provider === 'Openverse';
+    if (duplicateOpenversePhoto || recheckOpenversePhoto) {
       await Promise.all([
         fs.rm(sourcePhoto, { force: true }),
         fs.rm(sourceMeta, { force: true }),
@@ -526,7 +527,7 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
     const hasRefs = current.raw.includes('pinterestImage:') && current.raw.includes('workflowImage:') &&
       current.raw.includes('photoLicenseUrl:') &&
       current.coverImage === '/images/generated/' + slug + '/cover-poster.png';
-    if (complete && hasRefs && !force && !duplicateOpenversePhoto) {
+    if (complete && hasRefs && !force && !duplicateOpenversePhoto && !recheckOpenversePhoto) {
       if (cachedSource?.sourceUrl) seenPhotoSources.add(cachedSource.sourceUrl);
       console.log('Poster set already complete for ' + slug);
       continue;
