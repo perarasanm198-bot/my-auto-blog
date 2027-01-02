@@ -13,14 +13,40 @@ if (!apiKey) {
   console.log('DEVTO_API_KEY is not configured; skipping Dev.to backfill without failing CI.');
   process.exit(0);
 }
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const retryDelayMs = (header, attempt) => {
+  if (header) {
+    const seconds = Number(header);
+    if (Number.isFinite(seconds) && seconds > 0) return Math.min(seconds * 1000, 120000);
+    const date = Date.parse(header);
+    if (Number.isFinite(date)) return Math.min(Math.max(date - Date.now(), 1000), 120000);
+  }
+  return [10000, 30000, 60000][attempt - 1] || 60000;
+};
 const request = async (url, options = {}) => {
-  const response = await fetch(url, {
-    ...options,
-    headers: { 'api-key': apiKey, 'Content-Type': 'application/json', ...(options.headers || {}) },
-    signal: AbortSignal.timeout(30000)
-  });
-  if (!response.ok) throw new Error('Dev.to HTTP ' + response.status + ': ' + (await response.text()).slice(0, 400));
-  return response.json();
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        ...options,
+        headers: { 'api-key': apiKey, 'Content-Type': 'application/json', ...(options.headers || {}) },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (response.ok) return response.json();
+      const body = await response.text();
+      if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 4) {
+        throw new Error('Dev.to HTTP ' + response.status + ': ' + body.slice(0, 400));
+      }
+      const waitMs = retryDelayMs(response.headers.get('retry-after'), attempt);
+      console.warn('Dev.to HTTP ' + response.status + '; retrying request in ' + Math.ceil(waitMs / 1000) + 's (attempt ' + attempt + '/4).');
+      await sleep(waitMs);
+    } catch (error) {
+      if (attempt === 4 || !/fetch failed|network|timeout|aborted/i.test(error.message)) throw error;
+      const waitMs = retryDelayMs('', attempt);
+      console.warn('Dev.to network error; retrying in ' + Math.ceil(waitMs / 1000) + 's (attempt ' + attempt + '/4): ' + error.message);
+      await sleep(waitMs);
+    }
+  }
+  throw new Error('Dev.to request exhausted its retry budget.');
 };
 let log = { articles: {} };
 try { log = JSON.parse(await fs.readFile(logPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }

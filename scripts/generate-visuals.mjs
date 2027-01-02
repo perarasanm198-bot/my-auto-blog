@@ -103,12 +103,21 @@ function extractVerdict(markdown, description, title) {
   return cleanText(paragraph || description || ('A practical guide to ' + title + ' with clear steps and honest trade-offs.'), 150);
 }
 function photoKeywords(title, description, slug) {
-  const source = cleanText(title + ' ' + description + ' ' + slug, 260).toLowerCase();
-  if (/\b(server|servers|mcp|protocol|hosting|api)\b/.test(source)) return 'server';
-  if (/\b(automation|workflow|zapier|gumloop|n8n|make)\b/.test(source)) return 'automation';
-  if (/\b(freelancer|freelancers|freelance|creator|creators)\b/.test(source)) return 'workspace';
-  if (/\b(relay|software|app|apps|tool|tools|platform)\b/.test(source)) return 'software';
-  return 'technology';
+  const source = cleanText(title + ' ' + description + ' ' + slug, 300).toLowerCase();
+  const articleQueries = {
+    'ai-automation-basics': 'technology laptop',
+    'best-free-ai-tools-for-freelancers': 'freelance computer',
+    'best-relay-app-alternatives-2027': 'software office computer',
+    'gumloop-vs-make-vs-zapier-10000-ai-tasks': 'computer workspace',
+    'n8n-vs-make-vs-zapier-ai-automation': 'automation laptop',
+    'what-are-mcp-servers-guide-free-setups': 'server room'
+  };
+  if (articleQueries[slug]) return articleQueries[slug];
+  if (/\b(server|servers|mcp|protocol|hosting|api|datacenter)\b/.test(source)) return 'server room';
+  if (/\b(freelancer|freelancers|freelance|creator|creators)\b/.test(source)) return 'freelance computer';
+  if (/\b(automation|workflow|zapier|gumloop|n8n|make)\b/.test(source)) return 'automation laptop';
+  if (/\b(relay|software|app|apps|tool|tools|platform)\b/.test(source)) return 'computer workspace';
+  return 'technology laptop';
 }
 async function jsonRequest(url, options = {}) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(25000) });
@@ -174,27 +183,38 @@ async function unsplashPhoto(query, destination) {
   const creator = photo.user?.name || 'Unsplash photographer';
   return { provider: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', creator, sourceUrl: photo.links?.html || 'https://unsplash.com/', credit: 'Photo by ' + creator + ' via Unsplash' };
 }
-async function openversePhoto(query, destination) {
+async function openversePhoto(query, destination, slug = '') {
   const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
     '&license_type=commercial&license=cc0,by,pdm&aspect_ratio=wide&size=large&page_size=20&format=json';
   const data = await jsonRequest(url, {
-    headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }
+    headers: {
+      'Accept': 'application/json',
+      'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)'
+    }
   });
   const results = (data.results || []).filter((item) => item.url &&
     ['cc0', 'pdm', 'by'].includes(String(item.license || '').toLowerCase()) &&
     Number(item.width || 0) >= 800 && Number(item.height || 0) >= 350);
   if (!results.length) throw new Error('Openverse returned no large CC0, PDM or CC BY wide photographs for ' + query + '.');
+
   const terms = String(query).toLowerCase().split(/\s+/).filter(Boolean);
   const score = (photo) => {
     const text = [photo.title, ...(photo.tags || []).map((tag) => tag.name)].join(' ').toLowerCase();
-    return terms.reduce((sum, term) => sum + (new RegExp('\\b' + term + '\\b').test(text) ? 4 : 0), 0) +
-      ['workspace','office','computer','laptop','desk','technology','business','indoors','workstation','homeoffice']
-        .reduce((sum, term) => sum + (new RegExp('\\b' + term + '\\b').test(text) ? 1 : 0), 0);
+    const topicMatches = terms.reduce((sum, term) => sum + (text.includes(term) ? 6 : 0), 0);
+    const sceneMatches = ['workspace','office','computer','laptop','desk','technology','business','indoors','workstation','homeoffice','server','data center','freelance']
+      .reduce((sum, term) => sum + (text.includes(term) ? 1 : 0), 0);
+    return topicMatches + sceneMatches;
   };
   results.sort((a, b) => score(b) - score(a) ||
     (Number(b.width || 0) * Number(b.height || 0)) - (Number(a.width || 0) * Number(a.height || 0)));
+
+  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 7);
+  const poolSize = Math.min(results.length, 12);
+  const offset = poolSize ? hash % poolSize : 0;
+  const ordered = [...results.slice(offset, poolSize), ...results.slice(0, offset), ...results.slice(poolSize)];
+
   let lastError;
-  for (const photo of results.slice(0, 8)) {
+  for (const photo of ordered.slice(0, 12)) {
     try {
       await downloadImage(photo.url, destination);
       const creator = photo.creator || 'Openverse contributor';
@@ -269,7 +289,7 @@ async function choosePhoto(root, slug, title, description, destination) {
     try { return await unsplashPhoto(query, destination); }
     catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
   }
-  try { return await openversePhoto(query, destination); }
+  try { return await openversePhoto(query, destination, slug); }
   catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
   return stockPhoto(root, slug, destination);
 }
@@ -447,11 +467,7 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
   const directory = path.join(root, 'src/content/guides');
   const files = (await fs.readdir(directory)).filter((file) => file.endsWith('.md')).sort().filter((file) => !onlySlug || file === onlySlug + '.md');
   const titleBySlug = new Map();
-  for (const file of files) {
-    const source = await fs.readFile(path.join(directory, file), 'utf8');
-    const fm = readFrontmatter(source);
-    titleBySlug.set(file.replace(/\.md$/i, ''), fm.title || file.replace(/\.md$/i, '').replace(/-/g, ' '));
-  }
+  const seenPhotoSources = new Set();
   for (const file of files) {
     const slug = file.replace(/\.md$/i, '');
     const full = path.join(directory, file);
@@ -459,6 +475,24 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
     const fm = readFrontmatter(source);
     const title = fm.title || slug.replace(/-/g, ' ');
     const outputDir = path.join(root, 'public/images/generated', slug);
+    const sourceDir = path.join(root, 'assets/generated-photos', slug);
+    const sourcePhoto = path.join(sourceDir, 'source.jpg');
+    const sourceMeta = path.join(sourceDir, 'source.json');
+    const stockPhotoPath = path.join(root, 'public/images/stock', slug + '.jpg');
+
+    let cachedSource = null;
+    try { cachedSource = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); } catch {}
+    const duplicateOpenversePhoto = cachedSource?.provider === 'Openverse' &&
+      cachedSource.sourceUrl && seenPhotoSources.has(cachedSource.sourceUrl);
+    if (duplicateOpenversePhoto) {
+      await Promise.all([
+        fs.rm(sourcePhoto, { force: true }),
+        fs.rm(sourceMeta, { force: true }),
+        fs.rm(stockPhotoPath, { force: true })
+      ]);
+      console.log('Replacing repeated Openverse source photo for ' + slug + ': ' + cachedSource.sourceUrl);
+    }
+
     const names = ['cover-poster.png', 'insight-poster.png', 'workflow-poster.png', 'pinterest-poster.png'];
     let complete = true;
     for (const name of names) {
@@ -466,11 +500,19 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
       catch { complete = false; }
     }
     const current = readFrontmatter(source);
-    const hasRefs = current.raw.includes('pinterestImage:') && current.raw.includes('workflowImage:') && current.coverImage === '/images/generated/' + slug + '/cover-poster.png';
-    if (complete && hasRefs && !force) { console.log('Poster set already complete for ' + slug); continue; }
+    const hasRefs = current.raw.includes('pinterestImage:') && current.raw.includes('workflowImage:') &&
+      current.raw.includes('photoLicenseUrl:') &&
+      current.coverImage === '/images/generated/' + slug + '/cover-poster.png';
+    if (complete && hasRefs && !force && !duplicateOpenversePhoto) {
+      if (cachedSource?.sourceUrl) seenPhotoSources.add(cachedSource.sourceUrl);
+      console.log('Poster set already complete for ' + slug);
+      continue;
+    }
+
     const generated = await generateArticleVisuals({ root, slug, title, markdown: source, category: fm.category, description: fm.description });
+    if (generated.sourceInfo?.sourceUrl) seenPhotoSources.add(generated.sourceInfo.sourceUrl);
     await updateGuideMarkdown(root, file, generated, titleBySlug);
-    console.log('Generated four editorial posters for ' + slug);
+    console.log('Generated four editorial posters for ' + slug + ' (' + (generated.sourceInfo?.provider || 'fallback') + ').');
   }
   console.log('Visual backfill completed for ' + files.length + ' guide(s).');
 }
