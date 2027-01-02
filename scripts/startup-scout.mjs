@@ -32,7 +32,6 @@ const jsonFrom = text => {
 };
 const pctCycle = ['comparison','comparison','explainer','comparison','checklist','explainer','comparison','explainer','checklist','comparison','comparison','explainer','comparison','checklist','explainer','comparison','explainer','comparison','checklist','comparison'];
 const scoutItems = queue.filter(item => item.scoutGenerated);
-const nextMix = pctCycle[scoutItems.length % pctCycle.length];
 
 const prompt = `Act as a careful B2B SaaS market researcher for TechFind360, an independent AI tools and automation publication. Use Google Search grounding to identify 3 real, currently operating, newly launched or rising smaller SaaS / AI workflow startups with a plausible low-competition editorial angle. Prioritise MCP servers, AI agents with human-in-the-loop approvals, Gumloop-like visual AI workflows, Lindy-like assistants, vertical SMB workflows, and credible alternatives for products that have shut down (verify shutdown before claiming it). Avoid major household-name incumbents unless comparing them with smaller entrants.
 
@@ -112,7 +111,7 @@ Thanks for your time,
 *This is a human-review draft. TechFind360 automation never sends outreach email.*`;
   await fs.writeFile(path.join(pitchesDir, `${slug}.md`), pitch + '\n', 'utf8');
 
-  const type = nextMix;
+  const type = pctCycle[(scoutItems.length + added) % pctCycle.length];
   const title = clean(item.topicTitle) || `Is ${clean(item.name)} worth using? A practical workflow review`;
   const topicSlug = slugify(title);
   if (!existingSlugs.has(topicSlug)) {
