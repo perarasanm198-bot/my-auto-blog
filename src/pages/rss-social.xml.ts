@@ -26,7 +26,8 @@ async function pinterestAsset(slug: string, frontmatterPath?: string) {
       title: String(pack.pinterestTitle || pack.title || ''),
       caption: String(pack.pinterestDescription || pack.summary || ''),
       credit: String(pack.photoCredit || ''),
-      creditUrl: String(pack.photoCreditUrl || '')
+      creditUrl: String(pack.photoCreditUrl || ''),
+      licenseUrl: String(pack.photoLicenseUrl || '')
     };
   } catch { return null; }
 }
@@ -52,7 +53,7 @@ export async function GET() {
       '      <media:title>' + xml(image.title || guide.data.title) + '</media:title>',
       '      <media:description>' + xml(caption) + '</media:description>',
       image.credit ? '      <media:credit role="photographer">' + xml(image.credit) + '</media:credit>' : '',
-      image.creditUrl ? '      <media:license>' + xml(image.creditUrl) + '</media:license>' : '',
+      image.licenseUrl ? '      <media:license>' + xml(image.licenseUrl) + '</media:license>' : '',
       '    </item>'
     ].filter(Boolean).join('\n');
   }));

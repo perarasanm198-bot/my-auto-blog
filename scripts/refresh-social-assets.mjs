@@ -56,6 +56,8 @@ for (const file of files) {
   item.pinterestDescription = item.pinterestDescription || ('Start with the real use case before picking a tool: ' + description + ' The pin turns the guide’s key takeaways and steps into a saveable visual.');
   item.photoCredit = yamlValue('photoCredit') || '';
   item.photoCreditUrl = yamlValue('photoCreditUrl') || '';
+  item.photoLicenseUrl = yamlValue('photoLicenseUrl') || '';
+  item.photoLicenseUrl = yamlValue('photoLicenseUrl') || '';
   item.summary = description;
   item.devtoMarkdown = await toDevtoMarkdown(markdown, site.origin);
   if (typeof item.blueskyPost === 'string') {

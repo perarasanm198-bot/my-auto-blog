@@ -64,7 +64,7 @@ for (const file of guideFiles) {
     const target = path.join(publicDir, ref.replace(/^\/+/, ''));
     try { await fs.access(target); } catch { missing.push(file + ' -> ' + ref); }
   }
-  const sourcePhoto = path.join(publicDir, 'images/generated', slug, 'source.jpg');
+  const sourcePhoto = path.join(root, 'assets/generated-photos', slug, 'source.jpg');
   try { const meta = await sharp(sourcePhoto).metadata(); if (meta.format !== 'jpeg' || !meta.width || !meta.height) throw new Error('invalid source photo'); }
   catch { missing.push(file + ' -> missing or invalid local source photograph'); }
 }

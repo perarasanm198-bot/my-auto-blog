@@ -17,7 +17,7 @@ function frontmatter(md) {
   const m = md.match(/^---\s*\n([\s\S]*?)\n---/);
   const get = (key) => (m?.[1]?.match(new RegExp('^' + key + ':\\s*(.+)$', 'm'))?.[1] || '')
     .trim().replace(/^['"]|['"]$/g, '');
-  return { title: get('title'), description: get('description'), category: get('category'), coverImage: get('coverImage'), insightImage: get('insightImage') || get('proofImage'), workflowImage: get('workflowImage'), pinterestImage: get('pinterestImage'), photoCredit: get('photoCredit'), photoCreditUrl: get('photoCreditUrl') };
+  return { title: get('title'), description: get('description'), category: get('category'), coverImage: get('coverImage'), insightImage: get('insightImage') || get('proofImage'), workflowImage: get('workflowImage'), pinterestImage: get('pinterestImage'), photoCredit: get('photoCredit'), photoCreditUrl: get('photoCreditUrl'), photoLicenseUrl: get('photoLicenseUrl') };
 }
 
 function jsonOnly(value) {
@@ -265,6 +265,7 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
     pinterestDescription: pack.pinterestDescription,
     photoCredit: fm.photoCredit || '',
     photoCreditUrl: fm.photoCreditUrl || '',
+    photoLicenseUrl: fm.photoLicenseUrl || '',
     summary,
     tags: [...new Set((fm.category + ' ' + articleTitle).toLowerCase().match(/[a-z0-9]+/g) || [])].filter((tag) => tag.length > 2).slice(0, 8),
     devtoMarkdown,

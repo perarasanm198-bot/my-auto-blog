@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/guides src/data/topic-queue.json public/images social-export
+          git add src/content/guides src/data/topic-queue.json public/images assets/generated-photos social-export
           SLUG=$(git diff --cached --name-only -- 'src/content/guides/*.md' | head -n 1 | sed 's#src/content/guides/##;s#\.md$##')
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then

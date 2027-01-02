@@ -103,9 +103,12 @@ function extractVerdict(markdown, description, title) {
   return cleanText(paragraph || description || ('A practical guide to ' + title + ' with clear steps and honest trade-offs.'), 150);
 }
 function photoKeywords(title, description, slug) {
-  const words = (cleanText(title + ' ' + description + ' ' + slug, 220).toLowerCase().match(/[a-z0-9]+/g) || [])
-    .filter((word) => word.length > 2 && !STOP_WORDS.has(word));
-  return [...new Set(words)].slice(0, 7).join(' ') || 'sunlit modern workspace laptop technology';
+  const source = cleanText(title + ' ' + description + ' ' + slug, 260).toLowerCase();
+  if (/\b(server|servers|mcp|protocol|hosting|api)\b/.test(source)) return 'server';
+  if (/\b(automation|workflow|zapier|gumloop|n8n|make)\b/.test(source)) return 'automation';
+  if (/\b(freelancer|freelancers|freelance|creator|creators)\b/.test(source)) return 'workspace';
+  if (/\b(relay|software|app|apps|tool|tools|platform)\b/.test(source)) return 'software';
+  return 'technology';
 }
 async function jsonRequest(url, options = {}) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(25000) });
@@ -121,7 +124,7 @@ async function saveImageBuffer(buffer, destination) {
   return metadata;
 }
 async function downloadImage(url, destination) {
-  const response = await fetch(url, { headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }, signal: AbortSignal.timeout(25000), redirect: 'follow' });
+  const response = await fetch(url, { headers: { 'Accept': 'application/json', 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }, signal: AbortSignal.timeout(25000), redirect: 'follow' });
   if (!response.ok) throw new Error('Image download HTTP ' + response.status);
   const type = (response.headers.get('content-type') || '').toLowerCase();
   if (!type.startsWith('image/')) throw new Error('Image provider returned a non-image content type: ' + type);
@@ -153,7 +156,7 @@ async function pexelsPhoto(query, destination) {
   if (!photo) throw new Error('Pexels returned no landscape photographs.');
   await downloadImage(photo.src.landscape || photo.src.large, destination);
   const creator = photo.photographer || 'Pexels photographer';
-  return { provider: 'Pexels', license: 'Pexels License', creator, sourceUrl: photo.url || 'https://www.pexels.com/', credit: 'Photo by ' + creator + ' via Pexels' };
+  return { provider: 'Pexels', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', creator, sourceUrl: photo.url || 'https://www.pexels.com/', credit: 'Photo by ' + creator + ' via Pexels' };
 }
 async function unsplashPhoto(query, destination) {
   const key = process.env.UNSPLASH_ACCESS_KEY;
@@ -169,88 +172,83 @@ async function unsplashPhoto(query, destination) {
   }
   await downloadImage(photo.urls.regular, destination);
   const creator = photo.user?.name || 'Unsplash photographer';
-  return { provider: 'Unsplash', license: 'Unsplash License', creator, sourceUrl: photo.links?.html || 'https://unsplash.com/', credit: 'Photo by ' + creator + ' via Unsplash' };
+  return { provider: 'Unsplash', license: 'Unsplash License', licenseUrl: 'https://unsplash.com/license', creator, sourceUrl: photo.links?.html || 'https://unsplash.com/', credit: 'Photo by ' + creator + ' via Unsplash' };
 }
 async function openversePhoto(query, destination) {
-  const words = String(query || '').split(/\s+/).filter(Boolean);
-  const searchTerms = [...new Set([
-    query,
-    words.slice(0, 3).join(' '),
-    words.slice(0, 2).join(' ') + ' workspace',
-    'technology workspace laptop',
-    'modern sunlit office computer'
-  ].map((term) => term.trim()).filter(Boolean))];
-  const allowed = new Set(['cc0', 'pdm', 'by', 'by-sa', 'sampling+']);
+  const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
+    '&license_type=commercial&license=cc0,by,pdm&aspect_ratio=wide&size=large&page_size=20&format=json';
+  const data = await jsonRequest(url, {
+    headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }
+  });
+  const results = (data.results || []).filter((item) => item.url &&
+    ['cc0', 'pdm', 'by'].includes(String(item.license || '').toLowerCase()) &&
+    Number(item.width || 0) >= 800 && Number(item.height || 0) >= 350);
+  if (!results.length) throw new Error('Openverse returned no large CC0, PDM or CC BY wide photographs for ' + query + '.');
+  const terms = String(query).toLowerCase().split(/\s+/).filter(Boolean);
+  const score = (photo) => {
+    const text = [photo.title, ...(photo.tags || []).map((tag) => tag.name)].join(' ').toLowerCase();
+    return terms.reduce((sum, term) => sum + (new RegExp('\\b' + term + '\\b').test(text) ? 4 : 0), 0) +
+      ['workspace','office','computer','laptop','desk','technology','business','indoors','workstation','homeoffice']
+        .reduce((sum, term) => sum + (new RegExp('\\b' + term + '\\b').test(text) ? 1 : 0), 0);
+  };
+  results.sort((a, b) => score(b) - score(a) ||
+    (Number(b.width || 0) * Number(b.height || 0)) - (Number(a.width || 0) * Number(a.height || 0)));
   let lastError;
-  let rejected = [];
-  for (const term of searchTerms) {
-    const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(term) +
-      '&license_type=commercial&aspect_ratio=wide&page_size=20';
-    let data;
+  for (const photo of results.slice(0, 8)) {
     try {
-      data = await jsonRequest(url, {
-        headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }
-      });
-    } catch (error) { lastError = error; continue; }
-    const results = (data.results || []).filter((item) => {
-      const license = String(item.license || '').toLowerCase();
-      return item.url && allowed.has(license) &&
-        (!item.width || Number(item.width) >= 800) &&
-        (!item.height || Number(item.height) >= 350);
-    });
-    rejected = (data.results || []).slice(0, 3).map((item) => ({
-      license: item.license, category: item.category, width: item.width, height: item.height
-    }));
-    if (!results.length) continue;
-    for (const photo of results.slice(0, 8)) {
-      try {
-        await downloadImage(photo.url, destination);
-        const creator = photo.creator || 'Openverse contributor';
-        const landing = photo.foreign_landing_url || photo.detail_url || 'https://openverse.org/';
-        const license = String(photo.license || '').toUpperCase() + (photo.license_version ? ' ' + photo.license_version : '');
-        return {
-          provider: 'Openverse',
-          license,
-          creator,
-          sourceUrl: landing,
-          licenseUrl: photo.license_url || ('https://creativecommons.org/licenses/' + String(photo.license).toLowerCase() + '/' + (photo.license_version || '4.0') + '/'),
-          credit: 'Photo by ' + creator + ' · ' + license + ' · Openverse'
-        };
-      } catch (error) { lastError = error; }
-    }
+      await downloadImage(photo.url, destination);
+      const creator = photo.creator || 'Openverse contributor';
+      const landing = photo.foreign_landing_url || photo.detail_url || 'https://openverse.org/';
+      const license = String(photo.license || '').toUpperCase() + (photo.license_version ? ' ' + photo.license_version : '');
+      return {
+        provider: 'Openverse',
+        license,
+        creator,
+        sourceUrl: landing,
+        licenseUrl: photo.license_url || ('https://creativecommons.org/licenses/' + String(photo.license).toLowerCase() + '/' + (photo.license_version || '4.0') + '/'),
+        credit: 'Photo by ' + creator + ' · ' + license + ' · Openverse'
+      };
+    } catch (error) { lastError = error; }
   }
-  if (lastError) throw lastError;
-  throw new Error('Openverse returned no suitable commercial wide photographs. Sample rejected results: ' + JSON.stringify(rejected));
+  throw lastError || new Error('Openverse images could not be downloaded.');
 }
 async function stockPhoto(root, slug, destination) {
   const stockDir = path.join(root, 'public/images/stock');
   let files = [];
   try { files = (await fs.readdir(stockDir)).filter((file) => /\.jpe?g$/i.test(file)); } catch {}
-  if (!files.length) {
-    const generatedDir = path.join(root, 'public/images/generated');
+  if (files.length) {
+    const targetTokens = new Set(slug.split(/[-_]+/).filter(Boolean));
+    files.sort((a, b) => {
+      const score = (file) => file.toLowerCase().replace(/\.[^.]+$/, '').split(/[-_]+/).reduce((sum, token) => sum + (targetTokens.has(token) ? 2 : 0), 0);
+      return score(b) - score(a) || a.localeCompare(b);
+    });
+    await fs.copyFile(path.join(stockDir, files[0]), destination);
+    const priorSlug = path.basename(files[0]).replace(/\.jpe?g$/i, '');
     try {
-      for (const prior of (await fs.readdir(generatedDir)).sort()) {
-        const source = path.join(generatedDir, prior, 'source.jpg');
-        try {
-          await fs.copyFile(source, destination);
-          return { provider: 'Bundled stock photo', license: 'Source metadata retained', creator: 'TechFind360 stock library', sourceUrl: '', credit: 'From the TechFind360 bundled photo library' };
-        } catch {}
-      }
-    } catch {}
-    const fallbackSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f6e8cb"/><stop offset="1" stop-color="#d5c29c"/></linearGradient><linearGradient id="desk" x2="0" y2="1"><stop stop-color="#c9965d"/><stop offset="1" stop-color="#754a2d"/></linearGradient><linearGradient id="window" x2="1" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#f4c76d"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="30"/></filter></defs><rect width="1800" height="1200" fill="url(#wall)"/><circle cx="290" cy="190" r="330" fill="#fff1bd" opacity=".65" filter="url(#blur)"/><rect x="1050" y="105" width="540" height="540" rx="18" fill="#6c7761"/><rect x="1078" y="132" width="484" height="486" fill="url(#window)"/><path d="M1320 132v486M1078 376h484" stroke="#e5d4ad" stroke-width="18"/><path d="M0 770h1800v430H0z" fill="url(#desk)"/><path d="M640 780l90-250h360l98 250z" fill="#202d31"/><rect x="755" y="550" width="380" height="230" rx="20" fill="#34454a"/><rect x="780" y="575" width="330" height="178" rx="8" fill="#9db1a6"/><path d="M700 780h500l120 32H580z" fill="#4c5552"/><rect x="250" y="690" width="100" height="90" rx="8" fill="#4e6844"/><path d="M300 690c-95-95-35-210 10-245 70 100 65 170-10 245M320 690c20-125 115-170 175-165-35 115-95 165-175 165" fill="#68865a"/><rect x="1380" y="690" width="170" height="90" rx="12" fill="#f3eee0"/><path d="M1425 690v-82h75v82" fill="#d8b875"/><rect x="1385" y="778" width="160" height="12" rx="6" fill="#6a4b32"/></svg>';
-    const fallbackPath = path.join(stockDir, 'fallback-sunlit-workspace.jpg');
-    await fs.mkdir(stockDir, { recursive: true });
-    await sharp(Buffer.from(fallbackSvg)).jpeg({ quality: 90, mozjpeg: true }).toFile(fallbackPath);
-    await fs.copyFile(fallbackPath, destination);
-    return { provider: 'Bundled sunlit fallback scene', license: 'Original TechFind360 artwork', creator: 'TechFind360', sourceUrl: '', credit: 'Original TechFind360 sunlit fallback artwork' };
+      const metadata = JSON.parse(await fs.readFile(path.join(root, 'assets/generated-photos', priorSlug, 'source.json'), 'utf8'));
+      return { ...metadata, provider: 'Bundled stock photo', credit: (metadata.credit || 'TechFind360 stock library') + ' · local stock copy' };
+    } catch {
+      return { provider: 'Bundled stock photo', license: 'Original TechFind360 artwork', creator: 'TechFind360 stock library', sourceUrl: '', licenseUrl: '', credit: 'From the TechFind360 bundled photo library' };
+    }
   }
-  const targetTokens = new Set(slug.split(/[-_]+/).filter(Boolean));
-  files.sort((a, b) => {
-    const score = (file) => file.toLowerCase().replace(/\.[^.]+$/, '').split(/[-_]+/).reduce((sum, token) => sum + (targetTokens.has(token) ? 2 : 0), 0);
-    return score(b) - score(a) || a.localeCompare(b);
-  });
-  await fs.copyFile(path.join(stockDir, files[0]), destination);
-  return { provider: 'Bundled stock photo', license: 'See public/images/stock/credits.json', creator: 'TechFind360 stock library', sourceUrl: '', credit: 'From the TechFind360 bundled photo library' };
+  const generatedDir = path.join(root, 'assets/generated-photos');
+  try {
+    const slugs = (await fs.readdir(generatedDir)).sort();
+    for (const prior of slugs) {
+      const source = path.join(generatedDir, prior, 'source.jpg');
+      try {
+        await fs.copyFile(source, destination);
+        const metadata = JSON.parse(await fs.readFile(path.join(generatedDir, prior, 'source.json'), 'utf8'));
+        return { ...metadata, provider: 'Bundled source photo', credit: (metadata.credit || 'TechFind360 stock library') + ' · local source copy' };
+      } catch {}
+    }
+  } catch {}
+  const fallbackSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f6e8cb"/><stop offset="1" stop-color="#d5c29c"/></linearGradient><linearGradient id="desk" x2="0" y2="1"><stop stop-color="#c9965d"/><stop offset="1" stop-color="#754a2d"/></linearGradient><linearGradient id="window" x2="1" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#f4c76d"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="30"/></filter></defs><rect width="1800" height="1200" fill="url(#wall)"/><circle cx="290" cy="190" r="330" fill="#fff1bd" opacity=".65" filter="url(#blur)"/><rect x="1050" y="105" width="540" height="540" rx="18" fill="#6c7761"/><rect x="1078" y="132" width="484" height="486" fill="url(#window)"/><path d="M1320 132v486M1078 376h484" stroke="#e5d4ad" stroke-width="18"/><path d="M0 770h1800v430H0z" fill="url(#desk)"/><path d="M640 780l90-250h360l98 250z" fill="#202d31"/><rect x="755" y="550" width="380" height="230" rx="20" fill="#34454a"/><rect x="780" y="575" width="330" height="178" rx="8" fill="#9db1a6"/><path d="M700 780h500l120 32H580z" fill="#4c5552"/><rect x="250" y="690" width="100" height="90" rx="8" fill="#4e6844"/><path d="M300 690c-95-95-35-210 10-245 70 100 65 170-10 245M320 690c20-125 115-170 175-165-35 115-95 165-175 165" fill="#68865a"/><rect x="1380" y="690" width="170" height="90" rx="12" fill="#f3eee0"/><path d="M1425 690v-82h75v82" fill="#d8b875"/><rect x="1385" y="778" width="160" height="12" rx="6" fill="#6a4b32"/></svg>';
+  const fallbackPath = path.join(stockDir, 'fallback-sunlit-workspace.jpg');
+  await fs.mkdir(stockDir, { recursive: true });
+  await sharp(Buffer.from(fallbackSvg)).jpeg({ quality: 90, mozjpeg: true }).toFile(fallbackPath);
+  await fs.copyFile(fallbackPath, destination);
+  return { provider: 'Bundled sunlit fallback scene', license: 'Original TechFind360 artwork', creator: 'TechFind360', sourceUrl: '', licenseUrl: '', credit: 'Original TechFind360 sunlit fallback artwork' };
 }
 async function choosePhoto(root, slug, title, description, destination) {
   const query = photoKeywords(title, description, slug);
@@ -384,13 +382,14 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   front = setFrontmatterValue(front, 'pinterestImage', posterData.pinterestImage);
   front = setFrontmatterValue(front, 'photoCredit', posterData.creditText);
   front = setFrontmatterValue(front, 'photoCreditUrl', posterData.creditUrl);
+  front = setFrontmatterValue(front, 'photoLicenseUrl', posterData.licenseUrl);
   front = setFrontmatterValue(front, 'visualCount', 4);
   let body = source.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
   body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
   body = normalizeInternalLinks(body, titleBySlug);
   const credit = posterData.creditUrl
-    ? 'Photo credit: <a href="' + escapeHtml(posterData.creditUrl) + '" rel="nofollow noopener noreferrer">' + escapeHtml(posterData.creditText) + '</a>.'
-    : 'Photo credit: ' + escapeHtml(posterData.creditText) + '.';
+    ? 'Photo credit: <a href="' + escapeHtml(posterData.creditUrl) + '" rel="nofollow noopener noreferrer">' + escapeHtml(posterData.creditText) + '</a>' + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.')
+    : 'Photo credit: ' + escapeHtml(posterData.creditText) + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.');
   const insights = figure(posterData.insightImage, 'Three key takeaways from ' + title, 'Three takeaways from the guide. ' + credit, 1200, 900);
   const workflow = figure(posterData.workflowImage, 'Four real steps from ' + title, 'A four-step workflow drawn from the article. ' + credit, 1200, 900);
   const firstHeading = body.search(/^##\s+/m);
@@ -410,20 +409,25 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   const guideTitle = cleanText(title || slug.replace(/-/g, ' '), 160);
   const folder = path.join(root, 'public/images/generated', slug);
   await fs.mkdir(folder, { recursive: true });
-  const sourcePath = path.join(folder, 'source.jpg');
-  const sourceInfoPath = path.join(folder, 'source.json');
+  const sourceDir = path.join(root, 'assets/generated-photos', slug);
+  const sourcePath = path.join(sourceDir, 'source.jpg');
+  const sourceInfoPath = path.join(sourceDir, 'source.json');
   let sourceInfo;
   try { sourceInfo = JSON.parse(await fs.readFile(sourceInfoPath, 'utf8')); } catch {}
   let usableSource = false;
   try { const metadata = await sharp(sourcePath).metadata(); usableSource = metadata.width >= 320 && metadata.height >= 220; } catch {}
   if (!usableSource) {
+    await fs.mkdir(sourceDir, { recursive: true });
     sourceInfo = await choosePhoto(root, slug, guideTitle, description, sourcePath);
-    await fs.mkdir(path.join(root, 'public/images/stock'), { recursive: true });
-    try { await fs.copyFile(sourcePath, path.join(root, 'public/images/stock', slug + '.jpg')); } catch {}
+    if (['Openverse', 'Gemini'].includes(sourceInfo.provider)) {
+      await fs.mkdir(path.join(root, 'public/images/stock'), { recursive: true });
+      try { await fs.copyFile(sourcePath, path.join(root, 'public/images/stock', slug + '.jpg')); } catch {}
+    }
     await fs.writeFile(sourceInfoPath, JSON.stringify(sourceInfo, null, 2) + '\n');
   }
   const creditText = sourceInfo?.credit || 'TechFind360 editorial photo';
   const creditUrl = sourceInfo?.sourceUrl || '';
+  const licenseUrl = sourceInfo?.licenseUrl || '';
   const takeaways = extractTakeaways(markdown, guideTitle);
   const steps = extractWorkflowSteps(markdown);
   const verdict = extractVerdict(markdown, description, guideTitle);
@@ -437,7 +441,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
     renderPoster(sourcePath, workflowSvg(guideTitle, steps, category, creditText), path.join(folder, 'workflow-poster.png'), 1200, 900, 1.2),
     renderPoster(sourcePath, pinterestSvg(guideTitle, category, takeaways, verdict, creditText), path.join(folder, 'pinterest-poster.png'), 1000, 1500)
   ]);
-  return { coverImage, insightImage, workflowImage, pinterestImage, creditText, creditUrl, takeaways, steps, verdict, sourceInfo };
+  return { coverImage, insightImage, workflowImage, pinterestImage, creditText, creditUrl, licenseUrl, takeaways, steps, verdict, sourceInfo };
 }
 export async function backfillAllGuides({ root = process.cwd(), force = false, onlySlug = '' } = {}) {
   const directory = path.join(root, 'src/content/guides');

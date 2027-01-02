@@ -122,8 +122,8 @@ const visuals = await generateArticleVisuals({
 });
 const htmlEscape = value => String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const photoCredit = visuals.creditUrl
-  ? 'Photo credit: <a href="' + htmlEscape(visuals.creditUrl) + '" rel="nofollow noopener noreferrer">' + htmlEscape(visuals.creditText) + '</a>.'
-  : 'Photo credit: ' + htmlEscape(visuals.creditText) + '.';
+  ? 'Photo credit: <a href="' + htmlEscape(visuals.creditUrl) + '" rel="nofollow noopener noreferrer">' + htmlEscape(visuals.creditText) + '</a>' + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.')
+  : 'Photo credit: ' + htmlEscape(visuals.creditText) + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.');
 const insightFigure = '<figure class="editorial-figure"><img src="' + visuals.insightImage + '" alt="Three key takeaways from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. ' + photoCredit + '</figcaption></figure>';
 const workflowFigure = '<figure class="editorial-figure"><img src="' + visuals.workflowImage + '" alt="Four real steps from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. ' + photoCredit + '</figcaption></figure>';
 response = response.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
@@ -146,7 +146,7 @@ response = response.replace(/(^|\s)\/guides\/([a-z0-9-]+)\/?(?=$|[\s,.;!?])/gm, 
   const natural = titleBySlug.get(slug) || slug.replace(/-/g, ' ');
   return prefix + '[' + natural + '](/guides/' + slug + '/)';
 });
-const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visuals.coverImage)}\ncoverAlt: ${JSON.stringify('Sunlit editorial poster for ' + topic.titleIdea)}\ncoverCaption: ${JSON.stringify('A topic-matched editorial photo and practical takeaway. ' + visuals.creditText)}\nproofImage: ${JSON.stringify(visuals.insightImage)}\ninsightImage: ${JSON.stringify(visuals.insightImage)}\nworkflowImage: ${JSON.stringify(visuals.workflowImage)}\npinterestImage: ${JSON.stringify(visuals.pinterestImage)}\nphotoCredit: ${JSON.stringify(visuals.creditText)}\nphotoCreditUrl: ${JSON.stringify(visuals.creditUrl)}\nvisualCount: 4\n---\n\n`;
+const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visuals.coverImage)}\ncoverAlt: ${JSON.stringify('Sunlit editorial poster for ' + topic.titleIdea)}\ncoverCaption: ${JSON.stringify('A topic-matched editorial photo and practical takeaway. ' + visuals.creditText)}\nproofImage: ${JSON.stringify(visuals.insightImage)}\ninsightImage: ${JSON.stringify(visuals.insightImage)}\nworkflowImage: ${JSON.stringify(visuals.workflowImage)}\npinterestImage: ${JSON.stringify(visuals.pinterestImage)}\nphotoCredit: ${JSON.stringify(visuals.creditText)}\nphotoCreditUrl: ${JSON.stringify(visuals.creditUrl)}\nphotoLicenseUrl: ${JSON.stringify(visuals.licenseUrl)}\nvisualCount: 4\n---\n\n`;
 await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + response + '\n', 'utf8');
 topic.status = 'published';
 topic.publishedAt = new Date().toISOString();
