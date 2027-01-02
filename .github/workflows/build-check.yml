@@ -1,4 +1,4 @@
-name: Site build check
+name: Site build and release checks
 on:
   push:
     branches: [main]
@@ -14,29 +14,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - name: Check automation script syntax
+      - name: Install dependencies
+        run: npm install
+      - name: Parse every workflow YAML file
+        run: npm run check:workflows
+      - name: Check every automation script
         run: |
-          node --check scripts/auto-generate.mjs
-          node --check scripts/startup-scout.mjs
-          node --check scripts/self-learn.mjs
-          node --check scripts/indexnow.mjs
-          node --check scripts/generate-visuals.mjs
-          node --check scripts/check-images.mjs
-          node --check scripts/export-pngs.mjs
-          node --check scripts/social-pack.mjs
-          node --check scripts/distribute.mjs
-          node --check scripts/generate-backfill-social.mjs
+          for file in scripts/*.mjs; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Export every public SVG as a crisp PNG
+        run: npm run export:pngs
+      - name: Refresh existing social exports without AI calls
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run refresh:social-assets
+      - name: Verify source image paths and PNG files
+        run: node scripts/check-images.mjs
       - name: Build static site
         run: npm run build
-      - name: Verify editorial image paths
-        run: npm run check:images
-      - name: Verify production assets
-        run: |
-          test -s dist/robots.txt
-          test -s dist/rss.xml
-          test -s dist/sitemap-index.xml
-          echo "robots.txt, rss.xml and sitemap-index.xml are present in dist."
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Verify built routes, metadata and internal links
+        run: npm run verify:release
 
       - name: Commit generated PNG assets after main-branch verification
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
