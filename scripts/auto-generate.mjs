@@ -108,7 +108,7 @@ const flowFigure = `\n\n<figure class="editorial-figure"><img src="${diagramPath
 const verdictIndex = response.search(/^## (?:Conclusion|Verdict|Final thoughts|Frequently asked questions|FAQ)/im);
 if (verdictIndex >= 0) response = response.slice(0, verdictIndex) + flowFigure + response.slice(verdictIndex); else response += flowFigure;
 const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visualSet.hero)}\ncoverAlt: ${JSON.stringify(visualSet.heroAlt)}\ncoverCaption: ${JSON.stringify(visualSet.heroCaption)}\nproofImage: ${JSON.stringify(visualSet.proof)}\nvisualCount: 3\n---\n\n`;
-await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + `![${visualSet.heroAlt}](${visualSet.hero})\n\n*${visualSet.heroCaption}*\n\n` + response + '\n', 'utf8');
+await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + response + '\n', 'utf8');
 topic.status = 'published';
 topic.publishedAt = new Date().toISOString();
 await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
