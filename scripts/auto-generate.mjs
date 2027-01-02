@@ -69,7 +69,18 @@ if (!topic) {
 const affiliateCatalog = (Array.isArray(config.affiliateCatalog) ? config.affiliateCatalog : [])
   .filter(item => typeof item.url === 'string' && /^https:\/\//i.test(item.url) && !/AFFILIATE_URL|example\.com|placeholder/i.test(item.url))
   .map(item => ({ name: item.name || item.title || 'Approved tool', url: item.url, description: item.description || '' }));
-const existingGuides = files.map(file => ({ slug: file.replace(/\.md$/i, ''), url: `/guides/${file.replace(/\.md$/i, '')}/` }));
+const existingGuides = await Promise.all(files.map(async file => {
+  const slug = file.replace(/\\.md$/i, '');
+  const source = await fs.readFile(path.join(guidesDir, file), 'utf8');
+  const titleLine = source.match(/^title:\\s*(.+)\\s*$/m)?.[1];
+  let title = titleLine || slug.replace(/-/g, ' ');
+  if (title.startsWith('"') && title.endsWith('"')) {
+    try { title = JSON.parse(title); } catch { title = title.slice(1, -1); }
+  } else if (title.startsWith("'") && title.endsWith("'")) {
+    title = title.slice(1, -1).replace(/''/g, "'");
+  }
+  return { title: String(title).trim(), slug, url: `/guides/${slug}/` };
+}));
 const prompt = `Write a genuinely useful, balanced editorial guide in Markdown for TechFind360.
 Topic: ${topic.titleIdea}
 Primary keyword: ${topic.keyword}
@@ -77,7 +88,7 @@ Search intent: ${topic.intent}
 Category: ${topic.category}
 Editorial rules: ${rules.rules.join('; ')}
 Avoid these phrases: ${rules.bannedFiller.join(', ')}
-Existing guides available for internal links (use 2–3 relevant links, and only these exact paths): ${JSON.stringify(existingGuides)}
+Existing guides available for internal links (use 2–3 relevant links, and only these exact paths; use each guide's natural, readable title as the Markdown link text—never expose raw hyphenated slugs): ${JSON.stringify(existingGuides)}
 Approved affiliate catalog (only these real HTTPS URLs may be used; include 1–2 natural, clearly disclosed CTAs only when relevant): ${JSON.stringify(affiliateCatalog)}
 Requirements: 1,200–1,700 words; clear direct opening; concise TL;DR; practical sections; honest trade-offs; explain who should NOT use the recommended approach; no invented prices, benchmarks, personal testing claims, quotes or citations; say when facts need verification; include comparison table if relevant; actionable steps; four useful FAQs; end with a short conclusion. Use 2–3 relevant internal links to existing guides. Never invent affiliate URLs or use unapproved providers. If the approved affiliate catalog is empty, do not add affiliate links or pretend a link is affiliated. Do not include YAML frontmatter or a top-level H1 title (the page template supplies it). Return only Markdown.`;
 let response, lastError;
@@ -93,7 +104,7 @@ const validInternal = new Set(existingGuides.map(item => item.slug));
 const safeLinks = [...new Set(internalLinks)].filter(slug => validInternal.has(slug));
 if (safeLinks.length < 2) {
   const fallback = existingGuides.filter(item => item.slug !== topic.slug).slice(0, 3 - safeLinks.length);
-  if (fallback.length) response += `\n\n## Related guides\n\n${fallback.map(item => `- [${item.slug.replace(/-/g, ' ')}](${item.url})`).join('\n')}\n`;
+  if (fallback.length) response += `\n\n## Related guides\n\n${fallback.map(item => `- [${item.title}](${item.url})`).join('\n')}\n`;
 }
 const affiliateUrls = affiliateCatalog.map(item => item.url);
 const usedAffiliates = affiliateUrls.filter(url => response.includes(url));
