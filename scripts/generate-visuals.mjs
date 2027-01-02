@@ -611,10 +611,10 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   let body = source.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
   body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
   body = normalizeInternalLinks(body, titleBySlug);
-  body = body.replace(/\\bBLUF:\\s*/gi, 'Quick answer: ')
-    .replace(/Verified Facts & Editorial Judgement/gi, 'What we checked & our take')
-    .replace(/Editorial note:\\s*/gi, '')
-    .replace(/\\s+—\\s+/g, '. ');
+  body = body.split('BLUF:').join('Quick answer: ')
+    .split('Verified Facts & Editorial Judgement').join('What we checked & our take')
+    .split('Editorial note: ').join('')
+    .split(' — ').join('. ');
   const credit = posterData.creditUrl && posterData.creditText
     ? 'Photo by <a href="' + escapeHtml(posterData.creditUrl) + '" rel="nofollow noopener noreferrer">' + escapeHtml(posterData.creditText) + '</a>' + (posterData.licenseUrl ? ' · <a href="' + escapeHtml(posterData.licenseUrl) + '" rel="nofollow noopener noreferrer">licence</a>.' : '.')
     : '';
