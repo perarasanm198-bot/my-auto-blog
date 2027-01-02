@@ -14,14 +14,15 @@ async function bluesky(){if(!process.env.BLUESKY_HANDLE||!process.env.BLUESKY_AP
 function shortPost() {
   const base = String(item.shortPost || item.summary || item.title).replace(/https?:\/\/\S+/g, '').trim();
   const hash = tags.slice(0, 2).map(tag => '#' + tag).join(' ');
-  return [base, item.canonicalUrl, hash].filter(Boolean).join(' ').slice(0, 480);
+  const suffix = ' ' + item.canonicalUrl + (hash ? ' ' + hash : '');
+  return base.slice(0, Math.max(0, 480 - suffix.length)) + suffix;
 }
 async function mastodon() {
   if (!process.env.MASTODON_INSTANCE || !process.env.MASTODON_ACCESS_TOKEN) {
     state.mastodon = { status: 'skipped', reason: 'credentials_not_configured', at: new Date().toISOString() };
     console.log('Skipping Mastodon: credentials not configured'); return;
   }
-  if (state.mastodon?.status === 'published' && !force) { console.log('Skipping Mastodon: already syndicated'); return; }
+  if (state.mastodon?.status === 'published') { console.log('Skipping Mastodon: already syndicated'); return; }
   const instance = process.env.MASTODON_INSTANCE.replace(/^https?:\/\//, '').replace(/\/+$/, '');
   const r = await fetch('https://' + instance + '/api/v1/statuses', {
     method: 'POST', headers: { Authorization: 'Bearer ' + process.env.MASTODON_ACCESS_TOKEN, 'Content-Type': 'application/json' },
@@ -37,9 +38,10 @@ async function telegram() {
     state.telegram = { status: 'skipped', reason: 'credentials_not_configured', at: new Date().toISOString() };
     console.log('Skipping Telegram: credentials not configured'); return;
   }
-  if (state.telegram?.status === 'published' && !force) { console.log('Skipping Telegram: already syndicated'); return; }
+  if (state.telegram?.status === 'published') { console.log('Skipping Telegram: already syndicated'); return; }
   const endpoint = 'https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/';
-  const caption = (String(item.summary || item.title).trim() + '\n' + item.canonicalUrl).slice(0, 1024);
+  const captionText = String(item.summary || item.title).trim();
+  const caption = captionText.slice(0, Math.max(0, 1023 - item.canonicalUrl.length)) + '\n' + item.canonicalUrl;
   let r = await fetch(endpoint + 'sendPhoto', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, photo: item.coverImageUrl, caption })
@@ -62,7 +64,7 @@ async function discord() {
     state.discord = { status: 'skipped', reason: 'webhook_not_configured', at: new Date().toISOString() };
     console.log('Skipping Discord: webhook not configured'); return;
   }
-  if (state.discord?.status === 'published' && !force) { console.log('Skipping Discord: already syndicated'); return; }
+  if (state.discord?.status === 'published') { console.log('Skipping Discord: already syndicated'); return; }
   const r = await fetch(process.env.DISCORD_WEBHOOK_URL, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ embeds: [{ title: item.title, url: item.canonicalUrl, description: String(item.summary || item.title).slice(0, 4000), image: { url: item.coverImageUrl } }] })
