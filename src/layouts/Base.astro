@@ -3,6 +3,7 @@ import config from '../data/site-config.json';
 const { title = config.brand, description = config.description, canonical, socialImage, ogType = 'website' } = Astro.props;
 const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
+const googleSiteVerification = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim();
 const newsletterUrl = config.newsletter?.url || '';
 const newsletterReady = /^https:\/\//.test(newsletterUrl) && !newsletterUrl.includes('_URL');
 const selectedImage = socialImage || '/images/png/editorial/hero-overview.png';
@@ -17,11 +18,12 @@ const editorialEmail = 'techfind360.team@gmail.com';
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title} · {config.brand}</title><meta name="description" content={description} />
-  <meta name="google-site-verification" content="ctENg94YzbED2WRejQJogPYdkwgVoz4WB-L_euqczxg" />
+  {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
   <link rel="canonical" href={canonicalUrl} /><meta name="theme-color" content="#FAF9F6" />
   <meta property="og:type" content={ogType} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={absoluteSocialImage} /><meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={absoluteSocialImage} />
   <link rel="alternate" type="application/rss+xml" title="TechFind360 RSS" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="TechFind360 Social Image RSS" href="/rss-social.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>

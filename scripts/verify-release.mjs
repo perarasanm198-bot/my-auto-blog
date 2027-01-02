@@ -5,13 +5,21 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const src = path.join(root, 'src');
 const required = [
-  'llms.txt', 'rss.xml', 'sitemap-index.xml', 'robots.txt',
+  'llms.txt', 'rss.xml', 'rss-social.xml', 'sitemap-index.xml', 'robots.txt',
   'about/index.html', 'contact/index.html', 'privacy/index.html',
   'editorial-policy/index.html', 'disclosure/index.html', 'guides/index.html', 'tools/index.html',
 ];
 for (const relative of required) {
   try { await fs.access(path.join(dist, relative)); }
   catch { throw new Error('Required build output is missing: dist/' + relative); }
+}
+
+const socialRss = await fs.readFile(path.join(dist, 'rss-social.xml'), 'utf8');
+if (!socialRss.includes('xmlns:media="http://search.yahoo.com/mrss/"')
+  || !socialRss.includes('xmlns:atom="http://www.w3.org/2005/Atom"')
+  || !socialRss.includes('<item>') || !socialRss.includes('<enclosure ')
+  || !socialRss.includes('<media:content ')) {
+  throw new Error('Rich-image RSS is missing required namespaces or verified image items.');
 }
 
 const guideDir = path.join(src, 'content/guides');

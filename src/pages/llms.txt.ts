@@ -24,6 +24,7 @@ export async function GET() {
     '## Feeds and discovery',
     '',
     '- RSS: ' + siteUrl + '/rss.xml',
+    '- Rich-image social RSS (Pinterest, Buffer, Make/IFTTT): ' + siteUrl + '/rss-social.xml',
     '- Sitemap: ' + siteUrl + '/sitemap-index.xml',
     '- Guides index: ' + siteUrl + '/guides/',
     '',
