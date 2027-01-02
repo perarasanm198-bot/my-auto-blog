@@ -3,13 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths(){const posts=await getCollection('guides',({data})=>!data.draft);return posts.map(post=>({params:{slug:post.id},props:{post}}));}
 const {post}=Astro.props; const {Content, headings}=await render(post);
+const cover = post.data.coverImage || post.data.heroImage;
+const coverAlt = post.data.coverAlt || `Editorial visual for ${post.data.title}`;
 ---
 <Base title={post.data.title} description={post.data.description}>
   <article class="article">
-    <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {post.data.author}</div>
+    <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {post.data.author} · {post.data.visualCount || 3} visuals</div>
     <h1>{post.data.title}</h1>
     <p>{post.data.description}</p>
-    {post.data.heroImage && <img class="guide-cover" src={post.data.heroImage} alt={`Cover illustration for ${post.data.title}`} width="1200" height="630" fetchpriority="high" />}
+    {cover && <figure class="editorial-figure hero-figure"><img class="guide-cover" src={cover} alt={coverAlt} width="1200" height="900" fetchpriority="high" /><figcaption>{post.data.coverCaption || 'A practical editorial view of the topic.'}</figcaption></figure>}
     <p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p>
     <div class="prose">
       <h2>At a glance</h2><p>{post.data.description}</p>
@@ -17,8 +19,15 @@ const {post}=Astro.props; const {Content, headings}=await render(post);
       <Content />
     </div>
   </article>
-  <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org","@type":"Article","headline":post.data.title,"description":post.data.description,"datePublished":post.data.pubDate.toISOString(),"image":post.data.heroImage ? new URL(post.data.heroImage, Astro.site || Astro.url).href : undefined,"author":{"@type":"Organization","name":"TechFind360 Editorial"}})} />
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org","@type":"Article","headline":post.data.title,"description":post.data.description,"datePublished":post.data.pubDate.toISOString(),"image":cover ? new URL(cover, Astro.site || Astro.url).href : undefined,"author":{"@type":"Organization","name":"TechFind360 Editorial"}})} />
 </Base>
 <style>
-.guide-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;margin:24px 0 28px}
+.editorial-figure{margin:30px 0 34px}
+.editorial-figure img,.guide-cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid #E5E2DC;border-radius:6px}
+.hero-figure .guide-cover{aspect-ratio:16/9}
+.editorial-figure figcaption{font:italic 0.94rem/1.55 Georgia,serif;color:#78716c;margin-top:10px}
+.prose img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid #E5E2DC;border-radius:6px;margin:2rem 0 0}
+.prose figure{margin:2rem 0 2.2rem}
+.prose figure img{margin:0}
+.prose figure figcaption{font:italic 0.94rem/1.55 Georgia,serif;color:#78716c;margin-top:10px}
 </style>
