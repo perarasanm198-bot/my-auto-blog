@@ -628,7 +628,8 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
   try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
-  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);\n  const posterTitle=headlineFor(slug,guideTitle);
+  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);
+  const posterTitle=headlineFor(slug,guideTitle);
   const coverImage='/images/generated/'+slug+'/cover-poster.png';
   const insightImage='/images/generated/'+slug+'/insight-poster.png';
   const workflowImage='/images/generated/'+slug+'/workflow-poster.png';
