@@ -22,6 +22,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SITE_URL: ${{ vars.SITE_URL }}
       - name: Validate generated image paths
         run: node scripts/check-images.mjs
       - name: Build site
@@ -29,18 +30,61 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
       - name: Commit, deploy and notify IndexNow
+        id: publish
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/content/guides src/data/topic-queue.json public/images social-export
+          SLUG=$(git diff --cached --name-only -- 'src/content/guides/*.md' | head -n 1 | sed 's#src/content/guides/##;s#\.md$##')
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
             echo "No new guide or cover was generated; skipping publish notification."
             exit 0
           fi
           git commit -m "content: publish scheduled AI guide"
           git push
-          echo "Waiting 60 seconds for Cloudflare Pages deployment to start and publish..."
+          echo "Waiting 60 seconds for Cloudflare Pages deployment..."
           sleep 60
-          node scripts/indexnow.mjs || echo "::warning::IndexNow notification failed or was rate-limited; content deployment remains successful and can be retried later."
+          node scripts/indexnow.mjs "$SLUG" || echo "::warning::IndexNow notification failed or was rate-limited; content deployment remains successful."
+      - name: Verify live guide before syndication
+        id: live
+        if: steps.publish.outputs.slug != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SLUG: ${{ steps.publish.outputs.slug }}
+        run: |
+          URL="${SITE_URL%/}/guides/${SLUG}/"
+          for attempt in $(seq 1 10); do
+            STATUS=$(curl -L -sS -o /dev/null -w '%{http_code}' "$URL" || true)
+            if [ "$STATUS" = "200" ]; then
+              echo "Live guide verified: $URL"
+              echo "url=$URL" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Live check attempt $attempt returned HTTP $STATUS; waiting 15 seconds..."
+            sleep 15
+          done
+          echo "::error::Live guide did not return HTTP 200; syndication will not run."
+          exit 1
+      - name: Syndicate through official APIs
+        if: steps.live.outputs.url != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node scripts/distribute.mjs --slug "${{ steps.publish.outputs.slug }}" || echo "::warning::Syndication had partial/skipped steps"
+      - name: Commit distribution log without triggering another publish
+        if: steps.live.outputs.url != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/distribution-log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update distribution log [skip ci]"
+            git push
+          fi
