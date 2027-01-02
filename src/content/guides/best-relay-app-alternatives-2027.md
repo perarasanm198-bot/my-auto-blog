@@ -53,7 +53,7 @@ Gumloop approaches automation through a visual, node-based canvas designed heavi
 *   Non-technical users who only want to connect basic business apps (e.g., sending a Slack notification when a Typeform is submitted). For simpler use cases, explore options outlined in [The Best Free AI Tools for Freelancers: What Is Actually Useful?](/guides/best-free-ai-tools-for-freelancers/).
 *   Teams requiring strict, enterprise-grade legacy integrations for obscure local databases without API endpoints.
 
-### Verified Facts & Editorial Judgement
+### What we checked & our take
 *   **Fact:** Gumloop utilizes a canvas interface where users drag and drop modules representing AI models, web scrapers, and logic gates.
 *   **Editorial Judgement:** While its AI node flexibility surpasses traditional linear automation tools, the learning curve is steep. Debugging failed runs requires a solid grasp of data structures (like JSON arrays and key-value pairs).
 
@@ -79,7 +79,7 @@ n8n is a fair-code, node-based automation platform that can be hosted on your ow
 *   Non-technical business users with no experience managing Docker containers, environment variables, or webhooks.
 *   Teams without internal resources to troubleshoot server downtime or database maintenance if self-hosting.
 
-### Verified Facts & Editorial Judgement
+### What we checked & our take
 *   **Fact:** n8n offers both a cloud-managed tier and a self-hosted option under a fair-code license.
 *   **Editorial Judgement:** n8n offers the best value-to-power ratio in the automation space for technical teams. However, error handling requires more manual configuration than consumer-friendly alternatives.
 
@@ -104,7 +104,7 @@ Lindy takes a different philosophical approach than traditional workflow builder
 *   Enterprise engineering teams that require exact, deterministic logic paths where every edge case must be hard-coded.
 *   Users who want granular control over API payloads and strict execution logs.
 
-### Verified Facts & Editorial Judgement
+### What we checked & our take
 *   **Fact:** Lindy allows users to assemble AI agents using conversational prompts and pre-built integrations for common business apps.
 *   **Editorial Judgement:** Lindy drastically lowers the barrier to entry for AI deployment. Yet, because agents rely heavily on probabilistic LLM reasoning, unexpected outputs can occasionally occur, requiring human oversight.
 
