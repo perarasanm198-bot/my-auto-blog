@@ -557,13 +557,8 @@ function pinterestSvg(slug,title,category,insights) {
 }
 let posterFontsPromise;
 async function loadPosterFonts() {
-  if (!posterFontsPromise) posterFontsPromise = Promise.all([
-    fs.readFile(new URL('../assets/fonts/Fraunces-Bold.ttf.b64', import.meta.url), 'utf8'),
-    fs.readFile(new URL('../assets/fonts/PlusJakartaSans-Bold.ttf.b64', import.meta.url), 'utf8')
-  ]).then(([fraunces, jakarta]) => [
-    { name: 'Fraunces', data: Buffer.from(fraunces.trim(), 'base64'), weight: 700, style: 'normal' },
-    { name: 'Plus Jakarta Sans', data: Buffer.from(jakarta.trim(), 'base64'), weight: 700, style: 'normal' }
-  ]);
+  if (!posterFontsPromise) posterFontsPromise = fs.readFile(new URL('../assets/fonts/PlusJakartaSans-Bold.ttf.b64', import.meta.url), 'utf8')
+    .then((jakarta) => [{ name: 'Plus Jakarta Sans', data: Buffer.from(jakarta.trim(), 'base64'), weight: 700, style: 'normal' }]);
   return posterFontsPromise;
 }
 async function renderPoster(layout, outputPath, width, height) {
