@@ -350,112 +350,177 @@ function posterRoot(width, height, backgroundColor, children, padding = 72) {
     overflow: 'hidden'
   }, children);
 }
-function coverSvg(title, category, verdict, credit) {
-  const headlineSize = title.length > 78 ? 43 : title.length > 55 ? 50 : 58;
-  return posterRoot(1200, 675, 'rgba(10,20,25,.78)', [
-    badgeNode(category),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 20, marginTop: 68 }, [
-      node('div', { ...textStyle, color: '#D9E2E8', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'THE PRACTICAL FIELD GUIDE'),
-      node('div', {
-        fontFamily: 'Fraunces', fontSize: headlineSize, fontWeight: 700,
-        lineHeight: 1.08, color: '#FFFFFF', maxWidth: 1048
-      }, title)
+const COVER_STYLES = {
+  'ai-agent-security-checklist-before-granting-access': 'B',
+  'best-free-ai-tools-for-freelancers': 'C',
+  'best-relay-app-alternatives-2027': 'A',
+  'gumloop-vs-make-vs-zapier-10000-ai-tasks': 'A',
+  'lindy-ai-review-2027': 'D',
+  'what-are-mcp-servers-guide-free-setups': 'B',
+  'ai-automation-basics': 'D',
+  'n8n-vs-make-vs-zapier-ai-automation': 'A'
+};
+const SHORT_HEADLINES = {
+  'ai-agent-security-checklist-before-granting-access': 'Secure AI Agents',
+  'best-free-ai-tools-for-freelancers': 'Free AI Tools for Freelancers',
+  'best-relay-app-alternatives-2027': 'Best Relay Alternatives',
+  'gumloop-vs-make-vs-zapier-10000-ai-tasks': '10,000 AI Runs Compared',
+  'lindy-ai-review-2027': 'Inside Lindy AI',
+  'what-are-mcp-servers-guide-free-setups': 'MCP Servers, Explained',
+  'ai-automation-basics': 'AI Automation Basics',
+  'n8n-vs-make-vs-zapier-ai-automation': 'Automation Tools Compared'
+};
+const headlineFor = (slug, title) => SHORT_HEADLINES[slug] || cleanText(title, 52).split(/\s+/).slice(0, 6).join(' ');
+const styleFor = (slug) => COVER_STYLES[slug] || (/[vV]s|comparison/i.test(slug) ? 'A' : /security|mcp|server/i.test(slug) ? 'B' : /review|workflow|automation/i.test(slug) ? 'D' : 'C');
+function brandMark(dark = false) {
+  return node('div', { display:'flex', alignItems:'center', gap:10 }, [
+    node('div',{display:'flex',width:26,height:26,borderRadius:7,backgroundColor:dark?'#F4F4F5':'#18181B',alignItems:'center',justifyContent:'center'},[
+      node('div',{width:12,height:12,borderRadius:3,backgroundColor:dark?'#09090B':'#FFFFFF'})
     ]),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 22, marginTop: 'auto' }, [
-      node('div', { width: 82, height: 8, borderRadius: 4, backgroundColor: '#8FB6A4' }),
-      node('div', { ...textStyle, fontSize: 18, lineHeight: 1.35, maxWidth: 1000 }, wrapWords(verdict, 105, 1)[0] || ''),
-      footerNode(credit)
-    ])
+    node('div',{fontFamily:'Plus Jakarta Sans',fontSize:14,fontWeight:800,letterSpacing:1,color:dark?'#F4F4F5':'#18181B'},'TECHFIND360')
   ]);
 }
-function insightSvg(title, insights, category, credit) {
-  const headlineSize = title.length > 78 ? 32 : 39;
-  const cards = insights.map((item, i) => node('div', {
-    display: 'flex', flexDirection: 'row', alignItems: 'center',
-    width: '100%', minHeight: 132, padding: '22px 28px',
-    borderRadius: 20, backgroundColor: 'rgba(8,43,32,.9)',
-    border: '2px solid rgba(167,243,208,.62)', boxSizing: 'border-box'
-  }, [
-    node('div', {
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      width: 52, height: 52, minWidth: 52, borderRadius: 26,
-      backgroundColor: '#14532D', color: '#FFFFFF',
-      fontSize: 22, fontWeight: 800, marginRight: 28
-    }, String(i + 1)),
-    node('div', {
-      ...textStyle, fontSize: 24, lineHeight: 1.3, fontWeight: 650,
-      flex: 1
-    }, item)
-  ]));
-  return posterRoot(1200, 900, 'rgba(3,27,19,.84)', [
-    badgeNode(category),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 18, marginTop: 54, marginBottom: 30 }, [
-      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'THE TAKEAWAYS'),
-      node('div', { fontFamily: 'Fraunces', fontSize: headlineSize, fontWeight: 700, lineHeight: 1.1, color: '#FFFFFF' }, title)
-    ]),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }, cards),
-    footerNode(credit)
-  ], 76);
+function mosaic(slug) {
+  const hash = [...slug].reduce((v,ch)=>((v*33)+ch.charCodeAt(0))>>>0,5381);
+  const palette=['#34D399','#22D3EE','#FBBF24','#F4F4F5','#A78BFA'];
+  const cells=[];
+  for(let i=0;i<64;i++){
+    const n=(hash^(i*2654435761))>>>0;
+    const active=((n>>>3)%5)!==0;
+    cells.push(node('div',{width:24,height:24,borderRadius: i%7===0?8:5,backgroundColor:active?palette[n%palette.length]:'#27272A',opacity:active?0.96:0.48}));
+  }
+  return node('div',{display:'flex',flexDirection:'row',flexWrap:'wrap',width:224,height:224,gap:8,padding:12,borderRadius:30,backgroundColor:'#18181B',border:'1px solid #3F3F46'},cells);
 }
-function workflowSvg(title, steps, category, credit) {
-  const positions = steps.map((step, i) => node('div', {
-    display: 'flex', flexDirection: 'row', alignItems: 'flex-start',
-    width: 502, height: 166, padding: '24px 26px',
-    borderRadius: 19, backgroundColor: 'rgba(248,250,244,.97)',
-    border: '2px solid #D1FAE5', boxSizing: 'border-box'
-  }, [
-    node('div', {
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      width: 54, height: 54, minWidth: 54, borderRadius: 27,
-      backgroundColor: '#14532D', color: '#FFFFFF',
-      fontSize: 22, fontWeight: 800, marginRight: 22
-    }, String(i + 1)),
-    node('div', {
-      fontFamily: 'Plus Jakarta Sans', color: '#14251C',
-      fontSize: 22, fontWeight: 650, lineHeight: 1.28, flex: 1
-    }, step)
-  ]));
-  const grid = [
-    node('div', { display: 'flex', flexDirection: 'row', gap: 40 }, positions.slice(0, 2)),
-    node('div', { display: 'flex', flexDirection: 'row', gap: 40 }, positions.slice(2, 4))
-  ];
-  return posterRoot(1200, 900, 'rgba(3,27,19,.86)', [
-    badgeNode(category),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 16, marginTop: 54, marginBottom: 30 }, [
-      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 3 }, 'A WORKFLOW YOU CAN FOLLOW'),
-      node('div', { fontFamily: 'Fraunces', color: '#FFFFFF', fontSize: title.length > 60 ? 31 : 38, fontWeight: 700, lineHeight: 1.08 }, title)
+function comparisonVisual(slug) {
+  const isCost=slug==='gumloop-vs-make-vs-zapier-10000-ai-tasks';
+  const rows=isCost?[
+    ['Gumloop','10k runs','credits'],
+    ['Make','10k ops','operations'],
+    ['Zapier','10k tasks','tasks']
+  ]:[['Gumloop','Visual AI flows','AI workflows'],['n8n','Flexible automation','Self-host / cloud'],['Lindy','AI agents','Agent workflows']];
+  return node('div',{display:'flex',flexDirection:'column',width:440,padding:24,gap:18,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E5E2DC',boxShadow:'0 12px 28px rgba(24,24,27,.08)'},[
+    node('div',{display:'flex',justifyContent:'space-between',alignItems:'center'},[
+      node('div',{fontSize:13,fontWeight:800,color:'#71717A',letterSpacing:1},isCost?'10,000-RUN COST CHECK':'TOOL SHORTLIST'),
+      node('div',{width:10,height:10,borderRadius:5,backgroundColor:'#16A34A'})
     ]),
-    node('div', { display: 'flex', flexDirection: 'column', gap: 26, flex: 1 }, grid),
-    node('div', { ...textStyle, color: '#A7F3D0', fontSize: 16, fontWeight: 800, letterSpacing: 2, alignSelf: 'center', marginBottom: 24 }, 'DO THE WORK  ·  REVIEW THE RESULT'),
-    footerNode(credit)
-  ], 76);
-}
-function pinterestSvg(title, category, insights, verdict, credit) {
-  const points = insights.map((item) => node('div', {
-    display: 'flex', flexDirection: 'row', alignItems: 'flex-start',
-    gap: 18, fontFamily: 'Plus Jakarta Sans', color: '#F8FAF4',
-    fontSize: 20, lineHeight: 1.35, marginBottom: 20
-  }, [
-    node('div', { width: 14, height: 14, minWidth: 14, borderRadius: 7, backgroundColor: '#34D399', marginTop: 7 }),
-    node('div', { flex: 1 }, wrapWords(item, 43, 1)[0] || item)
-  ]));
-  return posterRoot(1000, 1500, 'rgba(3,27,19,.9)', [
-    badgeNode(category),
-    node('div', { display: 'flex', flexDirection: 'column', marginTop: 300, gap: 22 }, [
-      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 18, fontWeight: 800, letterSpacing: 3 }, 'THE PRACTICAL GUIDE'),
-      node('div', { fontFamily: 'Fraunces', fontSize: title.length > 75 ? 42 : 50, fontWeight: 700, lineHeight: 1.12, color: '#FFFFFF' }, title)
-    ]),
-    node('div', { display: 'flex', flexDirection: 'column', marginTop: 56, gap: 18 }, [
-      node('div', { width: 92, height: 8, borderRadius: 4, backgroundColor: '#34D399', marginBottom: 10 }),
-      node('div', { ...textStyle, color: '#A7F3D0', fontSize: 17, fontWeight: 800, letterSpacing: 2, marginBottom: 8 }, '3 THINGS TO REMEMBER'),
-      ...points
-    ]),
-    node('div', { display: 'flex', flexDirection: 'column', marginTop: 'auto', gap: 18 }, [
-      node('div', { ...textStyle, fontSize: 20, fontWeight: 800 }, 'READ THE FULL GUIDE'),
-      node('div', { ...textStyle, color: '#D1E5DA', fontSize: 14, lineHeight: 1.3 }, wrapWords(verdict, 85, 1)[0] || ''),
-      footerNode(credit, 11)
-    ])
+    ...rows.map((row,i)=>node('div',{display:'flex',alignItems:'center',padding:'15px 16px',borderRadius:14,backgroundColor:i===0?'#F0FDF4':'#FAFAF9',border:'1px solid #E7E5E4',gap:12},[
+      node('div',{display:'flex',width:34,height:34,borderRadius:10,backgroundColor:['#DCFCE7','#E0F2FE','#FEF3C7'][i],alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:800,color:'#18181B'},String(i+1)),
+      node('div',{display:'flex',flexDirection:'column',flex:1,gap:4},[
+        node('div',{fontSize:18,fontWeight:800,color:'#18181B'},row[0]),
+        node('div',{fontSize:12,color:'#71717A'},row[2])
+      ]),
+      node('div',{fontSize:13,fontWeight:700,color:'#52525B'},row[1])
+    ]))
   ]);
+}
+function processVisual(slug) {
+  const steps=slug==='lindy-ai-review-2027'?['Trigger','AI Agent','Human Review','Output']:['Connect','Set Trigger','Run Flow','Review'];
+  return node('div',{display:'flex',flexDirection:'row',alignItems:'center',gap:10},steps.flatMap((label,i)=>[
+    node('div',{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',width:118,height:118,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:10},[
+      node('div',{display:'flex',width:38,height:38,borderRadius:19,alignItems:'center',justifyContent:'center',backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],color:'#18181B',fontSize:18,fontWeight:800},String(i+1)),
+      node('div',{fontSize:13,fontWeight:800,color:'#27272A',textAlign:'center'},label)
+    ]),
+    ...(i<3?[node('div',{fontSize:20,color:'#A1A1AA',fontWeight:800},'→')]:[])
+  ]));
+}
+function coverSvg(slug,title,category) {
+  const style=styleFor(slug), headline=headlineFor(slug,title);
+  if(style==='B') return posterRoot(1200,675,'#09090B',[
+    brandMark(true),
+    node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',flex:1,marginTop:36},[
+      node('div',{display:'flex',flexDirection:'column',gap:18,width:610},[
+        node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#A1A1AA'},cleanText(category,28).toUpperCase()),
+        node('div',{fontFamily:'Fraunces',fontSize:58,fontWeight:700,lineHeight:1.08,color:'#FAFAFA'},headline),
+        node('div',{fontSize:17,color:'#A1A1AA'},'A clear, practical field guide')
+      ]),
+      mosaic(slug)
+    ]),
+    node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
+  ],64);
+  if(style==='A') return posterRoot(1200,675,'#FAF9F6',[
+    node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:20,border:'1px solid #E5E2DC',borderRadius:22,flex:1},[
+      node('div',{display:'flex',flexDirection:'column',width:540,gap:22},[
+        brandMark(false),
+        node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#71717A'},'INDEPENDENT TOOL COMPARISON'),
+        node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#18181B'},headline),
+        node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
+      ]),
+      comparisonVisual(slug)
+    ])
+  ],28);
+  if(style==='D') return posterRoot(1200,675,'#F6F3EC',[
+    brandMark(false),
+    node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:36},[
+      node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#78716C'},'THE PROCESS, MADE CLEAR'),
+      node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#1C1917'},headline)
+    ]),
+    node('div',{display:'flex',alignItems:'center',justifyContent:'center',marginTop:'auto',marginBottom:24},[processVisual(slug)]),
+    node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
+  ],58);
+  return posterRoot(1200,675,'#F6F3EC',[
+    node('div',{display:'flex',flexDirection:'row',justifyContent:'space-between',alignItems:'center'},[
+      brandMark(false),
+      node('div',{fontSize:12,fontWeight:800,letterSpacing:2,color:'#78716C'},'AI TOOLS · EDITORIAL GUIDE')
+    ]),
+    node('div',{display:'flex',flexDirection:'column',justifyContent:'flex-end',flex:1,gap:18,maxWidth:900},[
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#78716C'},'A BRIGHTER WAY TO WORK'),
+      node('div',{fontFamily:'Fraunces',fontSize:64,fontWeight:700,lineHeight:1.04,color:'#1C1917'},headline)
+    ]),
+    node('div',{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:36},[
+      node('div',{fontSize:14,color:'#57534E'},'Practical tools. Clear decisions.'),
+      node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
+    ])
+  ],64);
+}
+function insightSvg(title, insights, category) {
+  const cards=insights.map((item,i)=>node('div',{display:'flex',alignItems:'center',width:'100%',minHeight:150,padding:'22px 26px',borderRadius:18,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:22},[
+    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:52,height:52,borderRadius:26,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7'][i],color:'#18181B',fontSize:22,fontWeight:800},String(i+1)),
+    node('div',{fontSize:22,lineHeight:1.3,fontWeight:700,color:'#27272A',flex:1},item)
+  ]));
+  return posterRoot(1200,900,'#FAF9F6',[
+    brandMark(false),
+    node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:28},[
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#71717A'},cleanText(category,30).toUpperCase()+' · KEY TAKEAWAYS'),
+      node('div',{fontFamily:'Fraunces',fontSize:42,fontWeight:700,lineHeight:1.1,color:'#18181B'},cleanText(title,78))
+    ]),
+    node('div',{display:'flex',flexDirection:'column',gap:18,flex:1},cards),
+    node('div',{fontSize:13,color:'#71717A',marginTop:20},'techfind360.pages.dev')
+  ],72);
+}
+function workflowSvg(title,steps,category) {
+  const short=steps.slice(0,4).map((step)=>cleanText(step,54));
+  const cards=short.map((step,i)=>node('div',{display:'flex',flexDirection:'column',alignItems:'flex-start',width:240,height:230,padding:22,borderRadius:20,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:18},[
+    node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:24,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],fontSize:20,fontWeight:800,color:'#18181B'},String(i+1)),
+    node('div',{fontSize:20,fontWeight:700,lineHeight:1.25,color:'#27272A'},step)
+  ]));
+  return posterRoot(1200,900,'#F6F3EC',[
+    brandMark(false),
+    node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:42,marginBottom:34},[
+      node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#78716C'},'A FOUR-STEP WORKFLOW'),
+      node('div',{fontFamily:'Fraunces',fontSize:40,fontWeight:700,lineHeight:1.1,color:'#1C1917'},cleanText(title,72))
+    ]),
+    node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',flex:1},cards),
+    node('div',{fontSize:13,color:'#78716C',marginTop:28},'techfind360.pages.dev')
+  ],72);
+}
+function pinterestSvg(slug,title,category,insights) {
+  const style=styleFor(slug);
+  const palette=style==='B'?{bg:'#09090B',fg:'#FAFAFA',muted:'#A1A1AA',accent:'#34D399'}:{bg:'#FAF9F6',fg:'#18181B',muted:'#71717A',accent:'#16A34A'};
+  return posterRoot(1000,1500,palette.bg,[
+    brandMark(style==='B'),
+    node('div',{display:'flex',flexDirection:'column',gap:24,marginTop:170},[
+      node('div',{fontSize:15,fontWeight:800,letterSpacing:2,color:palette.accent},cleanText(category,28).toUpperCase()+' · TECHFIND360'),
+      node('div',{fontFamily:'Fraunces',fontSize:58,fontWeight:700,lineHeight:1.08,color:palette.fg},headlineFor(slug,title))
+    ]),
+    node('div',{display:'flex',flexDirection:'column',gap:26,marginTop:70},insights.map((item,i)=>node('div',{display:'flex',gap:18,alignItems:'flex-start'},[
+      node('div',{width:14,height:14,borderRadius:7,backgroundColor:palette.accent,marginTop:8}),
+      node('div',{fontSize:23,fontWeight:650,lineHeight:1.32,color:palette.fg,flex:1},wrapWords(item,42,2).join(' '))
+    ]))),
+    node('div',{display:'flex',flexDirection:'column',marginTop:'auto',gap:16},[
+      node('div',{height:1,backgroundColor:style==='B'?'#3F3F46':'#E7E5E4'}),
+      node('div',{fontSize:15,color:palette.muted},'techfind360.pages.dev')
+    ])
+  ],72);
 }
 let posterFontsPromise;
 async function loadPosterFonts() {
@@ -468,17 +533,13 @@ async function loadPosterFonts() {
   ]);
   return posterFontsPromise;
 }
-async function renderPoster(photoPath, layout, outputPath, width, height, blur = 0) {
-  const svg = await satori(layout, { width, height, fonts: await loadPosterFonts() });
-  const overlay = Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng());
-  let background = sharp(photoPath).rotate().resize(width, height, { fit: 'cover', position: 'attention' });
-  if (blur) background = background.blur(blur);
-  await background.composite([{ input: overlay, top: 0, left: 0 }])
-    .png({ compressionLevel: 8, adaptiveFiltering: true, palette: false }).toFile(outputPath);
-  const [stat, metadata] = await Promise.all([fs.stat(outputPath), sharp(outputPath).metadata()]);
-  if (metadata.format !== 'png' || metadata.width !== width || metadata.height !== height || stat.size <= MIN_BYTES) {
-    throw new Error('Poster failed validation: ' + outputPath + ' (' + stat.size + ' bytes, ' + metadata.width + 'x' + metadata.height + ')');
-  }
+async function renderPoster(layout, outputPath, width, height) {
+  const svg=await satori(layout,{width,height,fonts:await loadPosterFonts()});
+  const png=Buffer.from(new Resvg(svg,{fitTo:{mode:'width',value:width}}).render().asPng());
+  await fs.mkdir(path.dirname(outputPath),{recursive:true});
+  await sharp(png).png({compressionLevel:8,adaptiveFiltering:true,palette:false}).toFile(outputPath);
+  const [stat,metadata]=await Promise.all([fs.stat(outputPath),sharp(outputPath).metadata()]);
+  if(metadata.format!=='png'||metadata.width!==width||metadata.height!==height||stat.size<=MIN_BYTES) throw new Error('Poster failed validation: '+outputPath+' ('+stat.size+' bytes, '+metadata.width+'x'+metadata.height+')');
 }
 
 function figure(image, alt, caption, width, height) {
@@ -504,8 +565,8 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
   const title = fm.title || file.replace(/\.md$/i, '').replace(/-/g, ' ');
   let front = fm.raw;
   front = setFrontmatterValue(front, 'coverImage', posterData.coverImage);
-  front = setFrontmatterValue(front, 'coverAlt', 'Sunlit editorial poster for ' + title);
-  front = setFrontmatterValue(front, 'coverCaption', 'A topic-matched editorial photo and practical takeaway. ' + posterData.creditText + '.');
+  front = setFrontmatterValue(front, 'coverAlt', posterData.coverAlt || 'Editorial graphic about ' + title + '.');
+  front = setFrontmatterValue(front, 'coverCaption', 'Original TechFind360 editorial graphic.');
   front = setFrontmatterValue(front, 'proofImage', posterData.insightImage);
   front = setFrontmatterValue(front, 'insightImage', posterData.insightImage);
   front = setFrontmatterValue(front, 'workflowImage', posterData.workflowImage);
@@ -536,42 +597,31 @@ async function updateGuideMarkdown(root, file, posterData, titleBySlug) {
 }
 export async function generateArticleVisuals({ root = process.cwd(), slug, title, markdown = '', category = 'AI Guides', description = '' }) {
   if (!/^[a-z0-9-]{2,72}$/.test(slug)) throw new Error('Invalid guide slug: ' + slug);
-  const guideTitle = cleanText(title || slug.replace(/-/g, ' '), 160);
-  const folder = path.join(root, 'public/images/generated', slug);
-  await fs.mkdir(folder, { recursive: true });
-  const sourceDir = path.join(root, 'assets/generated-photos', slug);
-  const sourcePath = path.join(sourceDir, 'source.jpg');
-  const sourceInfoPath = path.join(sourceDir, 'source.json');
-  let sourceInfo;
-  try { sourceInfo = JSON.parse(await fs.readFile(sourceInfoPath, 'utf8')); } catch {}
-  let usableSource = false;
-  try { const metadata = await sharp(sourcePath).metadata(); usableSource = metadata.width >= 320 && metadata.height >= 220; } catch {}
-  if (!usableSource) {
-    await fs.mkdir(sourceDir, { recursive: true });
-    sourceInfo = await choosePhoto(root, slug, guideTitle, description, sourcePath);
-    if (['Openverse', 'Gemini'].includes(sourceInfo.provider)) {
-      await fs.mkdir(path.join(root, 'public/images/stock'), { recursive: true });
-      try { await fs.copyFile(sourcePath, path.join(root, 'public/images/stock', slug + '.jpg')); } catch {}
-    }
-    await fs.writeFile(sourceInfoPath, JSON.stringify(sourceInfo, null, 2) + '\n');
-  }
-  const creditText = sourceInfo?.credit || 'TechFind360 editorial photo';
-  const creditUrl = sourceInfo?.sourceUrl || '';
-  const licenseUrl = sourceInfo?.licenseUrl || '';
-  const takeaways = extractTakeaways(markdown, guideTitle);
-  const steps = extractWorkflowSteps(markdown);
-  const verdict = extractVerdict(markdown, description, guideTitle);
-  const coverImage = '/images/generated/' + slug + '/cover-poster.png';
-  const insightImage = '/images/generated/' + slug + '/insight-poster.png';
-  const workflowImage = '/images/generated/' + slug + '/workflow-poster.png';
-  const pinterestImage = '/images/generated/' + slug + '/pinterest-poster.png';
+  const guideTitle=cleanText(title||slug.replace(/-/g,' '),160);
+  const folder=path.join(root,'public/images/generated',slug);
+  await fs.mkdir(folder,{recursive:true});
+  const sourceDir=path.join(root,'assets/generated-photos',slug);
+  await fs.mkdir(sourceDir,{recursive:true});
+  const sourceInfo={provider:'Original TechFind360 editorial graphic',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:'Original TechFind360 editorial graphic'};
+  await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
+  try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
+  try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
+  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);
+  const coverImage='/images/generated/'+slug+'/cover-poster.png';
+  const insightImage='/images/generated/'+slug+'/insight-poster.png';
+  const workflowImage='/images/generated/'+slug+'/workflow-poster.png';
+  const pinterestImage='/images/generated/'+slug+'/pinterest-poster.png';
   await Promise.all([
-    renderPoster(sourcePath, coverSvg(guideTitle, category, verdict, creditText), path.join(folder, 'cover-poster.png'), 1200, 675),
-    renderPoster(sourcePath, insightSvg(guideTitle, takeaways, category, creditText), path.join(folder, 'insight-poster.png'), 1200, 900, 0.8),
-    renderPoster(sourcePath, workflowSvg(guideTitle, steps, category, creditText), path.join(folder, 'workflow-poster.png'), 1200, 900, 1.2),
-    renderPoster(sourcePath, pinterestSvg(guideTitle, category, takeaways, verdict, creditText), path.join(folder, 'pinterest-poster.png'), 1000, 1500)
+    renderPoster(coverSvg(slug,guideTitle,category),path.join(folder,'cover-poster.png'),1200,675),
+    renderPoster(insightSvg(guideTitle,takeaways,category),path.join(folder,'insight-poster.png'),1200,900),
+    renderPoster(workflowSvg(guideTitle,steps,category),path.join(folder,'workflow-poster.png'),1200,900),
+    renderPoster(pinterestSvg(slug,guideTitle,category,takeaways),path.join(folder,'pinterest-poster.png'),1000,1500)
   ]);
-  return { coverImage, insightImage, workflowImage, pinterestImage, creditText, creditUrl, licenseUrl, takeaways, steps, verdict, sourceInfo };
+  const coverAlt=styleFor(slug)==='A'?'Minimal white comparison card showing '+headlineFor(slug,guideTitle)+'.':
+    styleFor(slug)==='B'?'Dark geometric node mosaic representing '+headlineFor(slug,guideTitle)+'.':
+    styleFor(slug)==='D'?'Warm editorial process strip showing four steps for '+headlineFor(slug,guideTitle)+'.':
+    'Bright ivory editorial feature card about '+headlineFor(slug,guideTitle)+'.';
+  return {coverImage,insightImage,workflowImage,pinterestImage,creditText:sourceInfo.credit,creditUrl:'',licenseUrl:'',takeaways,steps,verdict:extractVerdict(markdown,description,guideTitle),sourceInfo,coverAlt};
 }
 export async function backfillAllGuides({ root = process.cwd(), force = false, onlySlug = '' } = {}) {
   const directory = path.join(root, 'src/content/guides');
@@ -592,23 +642,9 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
 
     let cachedSource = null;
     try { cachedSource = JSON.parse(await fs.readFile(sourceMeta, 'utf8')); } catch {}
-    // Force fresh source photography for these guides; never reuse their old cached backgrounds.
-    const cleanBackgroundSlugs = new Set([
-      'best-relay-app-alternatives-2027',
-      'gumloop-vs-make-vs-zapier-10000-ai-tasks',
-      'best-free-ai-tools-for-freelancers'
-    ]);
-    const duplicateOpenversePhoto = cachedSource?.provider === 'Openverse' &&
-      cachedSource.sourceUrl && seenPhotoSources.has(cachedSource.sourceUrl);
-    const recheckOpenversePhoto = cachedSource?.provider === 'Openverse';
-    const replaceRequestedBackground = cleanBackgroundSlugs.has(slug);
-    if (duplicateOpenversePhoto || recheckOpenversePhoto || replaceRequestedBackground) {
-      await Promise.all([
-        fs.rm(sourcePhoto, { force: true }),
-        fs.rm(sourceMeta, { force: true }),
-        fs.rm(stockPhotoPath, { force: true })
-      ]);
-      console.log('Replacing repeated Openverse source photo for ' + slug + ': ' + cachedSource.sourceUrl);
+    const replaceGraphicSource = force || Boolean(COVER_STYLES[slug]);
+    if (replaceGraphicSource) {
+      await Promise.all([fs.rm(sourcePhoto,{force:true}),fs.rm(sourceMeta,{force:true}),fs.rm(stockPhotoPath,{force:true})]);
     }
 
     const names = ['cover-poster.png', 'insight-poster.png', 'workflow-poster.png', 'pinterest-poster.png'];
@@ -621,16 +657,16 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
     const hasRefs = current.raw.includes('pinterestImage:') && current.raw.includes('workflowImage:') &&
       current.raw.includes('photoLicenseUrl:') &&
       current.coverImage === '/images/generated/' + slug + '/cover-poster.png';
-    if (complete && hasRefs && !force && !duplicateOpenversePhoto && !recheckOpenversePhoto) {
+    if (complete && hasRefs && !force && !COVER_STYLES[slug]) {
       if (cachedSource?.sourceUrl) seenPhotoSources.add(cachedSource.sourceUrl);
       console.log('Poster set already complete for ' + slug);
       continue;
     }
 
     const generated = await generateArticleVisuals({ root, slug, title, markdown: source, category: fm.category, description: fm.description });
-    if (generated.sourceInfo?.sourceUrl) seenPhotoSources.add(generated.sourceInfo.sourceUrl);
+    
     await updateGuideMarkdown(root, file, generated, titleBySlug);
-    console.log('Generated four editorial posters for ' + slug + ' (' + (generated.sourceInfo?.provider || 'fallback') + ').');
+    console.log('Generated four editorial posters for ' + slug + ' (' + styleFor(slug) + ' graphic style).');
   }
   console.log('Visual backfill completed for ' + files.length + ' guide(s).');
 }
