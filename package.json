@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/write-robots.mjs && astro build",
     "preview": "astro preview",
     "generate": "node scripts/auto-generate.mjs",
     "learn": "node scripts/self-learn.mjs",
@@ -13,7 +13,10 @@
     "check": "astro check",
     "check:images": "node scripts/check-images.mjs",
     "distribute": "node scripts/distribute.mjs",
-    "export:pngs": "node scripts/export-pngs.mjs"
+    "export:pngs": "node scripts/export-pngs.mjs",
+    "refresh:social-assets": "node scripts/refresh-social-assets.mjs",
+    "check:workflows": "node scripts/check-workflows.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
@@ -23,6 +26,7 @@
     "sharp": "^0.33.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4"
+    "@astrojs/check": "^0.9.4",
+    "js-yaml": "^4.1.0"
   }
 }

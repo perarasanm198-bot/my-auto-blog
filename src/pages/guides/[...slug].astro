@@ -1,25 +1,112 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AffiliateCallout from '../../components/AffiliateCallout.astro';
 import { getCollection, render } from 'astro:content';
-export async function getStaticPaths(){const posts=await getCollection('guides',({data})=>!data.draft);return posts.map(post=>({params:{slug:post.id},props:{post}}));}
-const {post}=Astro.props; const {Content, headings}=await render(post);
+
+export async function getStaticPaths() {
+  const posts = await getCollection('guides', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+const relatedGuides = [
+  ...allGuides.filter((guide) => guide.id !== post.id && guide.data.category === post.data.category),
+  ...allGuides.filter((guide) => guide.id !== post.id && guide.data.category !== post.data.category)
+].sort((a, b) => {
+  const aSame = a.data.category === post.data.category ? 0 : 1;
+  const bSame = b.data.category === post.data.category ? 0 : 1;
+  return aSame - bSame || b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+}).slice(0, 3);
+
 const cover = post.data.coverImage || post.data.heroImage;
-const coverAlt = post.data.coverAlt || `Editorial visual for ${post.data.title}`;
+const coverAlt = post.data.coverAlt || 'Editorial visual for ' + post.data.title;
+const socialCover = cover
+  ? cover.replace('/images/', '/images/png/').replace(/\.svg$/i, '.png')
+  : '/images/png/editorial/hero-overview.png';
+const siteUrl = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
+const canonicalUrl = new URL('/guides/' + post.id + '/', siteUrl).href;
+
+const body = post.body || '';
+const faqStart = body.search(/^##\s+Frequently Asked Questions?\s*$/im);
+let faqSection = faqStart >= 0 ? body.slice(faqStart).replace(/^##\s+Frequently Asked Questions?\s*\r?\n/i, '') : '';
+const nextSection = faqSection.search(/^##\s+/m);
+if (nextSection >= 0) faqSection = faqSection.slice(0, nextSection);
+const faqItems = faqSection.split(/^###\s+/m).slice(1).map((block) => {
+  const lines = block.split(/\r?\n/);
+  const question = (lines.shift() || '').trim();
+  const answer = lines.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/[*_>#]/g, '').replace(/^\s*[-*]\s+/gm, '').replace(/\s+/g, ' ').trim();
+  return { question, answer };
+}).filter((item) => item.question && item.answer);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': canonicalUrl + '#article',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      headline: post.data.title,
+      description: post.data.description,
+      image: [new URL(socialCover, siteUrl).href],
+      datePublished: post.data.pubDate.toISOString(),
+      dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
+      author: { '@type': 'Organization', name: 'TechFind360 Editorial' },
+      publisher: { '@type': 'Organization', name: 'TechFind360' },
+      inLanguage: 'en'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: siteUrl + '/guides/' },
+        { '@type': 'ListItem', position: 3, name: post.data.title, item: canonicalUrl }
+      ]
+    },
+    ...(faqItems.length ? [{
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer }
+      }))
+    }] : [])
+  ]
+};
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} canonical={canonicalUrl} socialImage={socialCover} ogType="article">
   <article class="article">
-    <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · {post.data.author} · {post.data.visualCount || 3} visuals</div>
+    <div class="meta">{post.data.category} · {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} · {post.data.author} · {post.data.visualCount || 3} visuals</div>
     <h1>{post.data.title}</h1>
     <p>{post.data.description}</p>
     {cover && <figure class="editorial-figure hero-figure"><img class="guide-cover" src={cover} alt={coverAlt} width="1200" height="900" fetchpriority="high" /><figcaption>{post.data.coverCaption || 'A practical editorial view of the topic.'}</figcaption></figure>}
     <p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p>
     <div class="prose">
-      <h2>At a glance</h2><p>{post.data.description}</p>
-      <nav aria-label="On this page"><strong>On this page</strong><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+      <h2>At a glance</h2>
+      <p>{post.data.description}</p>
+      <details class="toc" open>
+        <summary>In this guide</summary>
+        <ul>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul>
+      </details>
       <Content />
+      <AffiliateCallout guideContent={body} />
     </div>
+    {relatedGuides.length > 0 && <section class="related-guides" aria-labelledby="related-title">
+      <div class="eyebrow">Continue exploring</div>
+      <h2 id="related-title">Related guides</h2>
+      <div class="related-grid">
+        {relatedGuides.map((guide) => <a class="related-card" href={'/guides/' + guide.id + '/'}>
+          <img src={guide.data.coverImage || guide.data.heroImage || '/images/editorial/reader-workspace.svg'} alt={guide.data.coverAlt || ''} width="800" height="600" loading="lazy" />
+          <span class="meta">{guide.data.category}</span>
+          <strong>{guide.data.title}</strong>
+          <span class="related-read">Read guide ↗</span>
+        </a>)}
+      </div>
+    </section>}
   </article>
-  <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org","@type":"Article","headline":post.data.title,"description":post.data.description,"datePublished":post.data.pubDate.toISOString(),"image":cover ? new URL(cover, Astro.site || Astro.url).href : undefined,"author":{"@type":"Organization","name":"TechFind360 Editorial"}})} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 </Base>
 <style>
 .editorial-figure{margin:30px 0 34px}
@@ -30,4 +117,16 @@ const coverAlt = post.data.coverAlt || `Editorial visual for ${post.data.title}`
 .prose figure{margin:2rem 0 2.2rem}
 .prose figure img{margin:0}
 .prose figure figcaption{font:italic 0.94rem/1.55 Georgia,serif;color:#78716c;margin-top:10px}
+.toc{margin:1.5rem 0;padding:16px 18px;border:1px solid #e5e2dc;border-radius:6px;background:#fff}
+.toc summary{font-weight:700;cursor:pointer;color:#14532D}
+.toc ul{margin:10px 0 0;padding-left:20px}
+.toc li{margin:4px 0}
+.related-guides{margin:58px 0 20px}
+.related-guides h2{font:600 2rem/1.2 Fraunces,serif;margin:8px 0 20px}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.related-card{display:flex;min-width:0;flex-direction:column;gap:8px;padding:12px;border:1px solid #e5e2dc;background:#fff;border-radius:6px;overflow:hidden}
+.related-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#FAF9F6;border:1px solid #e5e2dc;border-radius:4px}
+.related-card strong{font:600 1.05rem/1.3 Fraunces,serif;overflow-wrap:anywhere}
+.related-read{font-size:.84rem;font-weight:700;color:#14532D;margin-top:auto}
+@media(max-width:760px){.related-grid{grid-template-columns:1fr}.related-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:start}.related-card img{grid-row:span 3}.related-card .meta,.related-card strong,.related-card .related-read{min-width:0}}
 </style>

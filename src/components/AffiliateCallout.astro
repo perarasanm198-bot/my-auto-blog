@@ -1,0 +1,32 @@
+---
+import config from '../data/site-config.json';
+const guideText = String(Astro.props.guideContent || '').toLowerCase();
+const catalog = Array.isArray(config.affiliateCatalog) ? config.affiliateCatalog : [];
+const verified = catalog.filter((item) => {
+  if (!item || item.approved !== true) return false;
+  const url = String(item.affiliateUrl || item.url || '');
+  const name = String(item.name || item.title || '').trim();
+  if (!name || !/^https:\/\//i.test(url)) return false;
+  const keywords = [name, ...(Array.isArray(item.keywords) ? item.keywords : [])]
+    .map((value) => String(value || '').trim().toLowerCase()).filter(Boolean);
+  return keywords.some((keyword) => keyword.length > 2 && guideText.includes(keyword));
+});
+---
+{verified.length > 0 && <aside class="affiliate-callout" aria-label="Verified tools with affiliate links">
+  <div class="eyebrow">Commercial disclosure</div>
+  <h2>Compare verified tools</h2>
+  <p>These approved tools match topics covered in this guide. We may earn a commission if you use an affiliate link, at no extra cost to you. Editorial conclusions remain independent.</p>
+  <ul>{verified.map((item) => <li>
+    <a href={item.affiliateUrl || item.url} rel="sponsored noopener noreferrer" target="_blank">{item.name || item.title}</a>
+    {item.description && <span>{item.description}</span>}
+  </li>)}</ul>
+</aside>}
+<style>
+.affiliate-callout{margin:2rem 0;padding:20px;border:1px solid #d6d3d1;border-left:4px solid #14532D;border-radius:6px;background:#fff}
+.affiliate-callout h2{font:600 1.45rem/1.2 Fraunces,serif;margin:8px 0}
+.affiliate-callout p,.affiliate-callout li span{font-size:.9rem;color:#57534e}
+.affiliate-callout ul{margin:10px 0 0;padding-left:20px}
+.affiliate-callout li{margin:8px 0}
+.affiliate-callout a{font-weight:700;text-decoration:underline;color:#14532D}
+.affiliate-callout li span{display:block}
+</style>

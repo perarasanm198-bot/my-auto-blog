@@ -61,7 +61,7 @@ export async function toDevtoMarkdown(md, site) {
   const pngUrl = async (raw) => {
     const absolute = new URL(raw, site).href;
     const pathname = new URL(absolute).pathname;
-    if (!pathname.toLowerCase().endsWith('.svg')) return absolute;
+    if (absolute.origin !== siteOrigin || !pathname.startsWith('/images/') || !pathname.toLowerCase().endsWith('.svg')) return absolute;
     return new URL(await ensurePngCopy(pathname), site).href;
   };
   const htmlImages = [...body.matchAll(/<img\b([^>]*)>/gi)];

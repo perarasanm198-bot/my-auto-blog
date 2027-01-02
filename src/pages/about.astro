@@ -1,5 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-const editorialEmail = 'techfind360.team@gmail.com';
+import config from '../data/site-config.json';
+const editorialEmail = config.email;
 ---
-<Base title="About TechFind360" description="Learn about TechFind360's mission and editorial approach to AI tools and automation."><div class="wrap"><article class="article"><div class="eyebrow">About</div><h1>Useful technology, explained plainly.</h1><div class="prose"><p>TechFind360 publishes practical guides to AI tools, automation and software for freelancers and small businesses.</p><p>Our goal is to explain what a product does, where it helps, what it costs to operate, and where its limitations matter. We distinguish information from vendors and public documentation from independently verified hands-on observations.</p><h2>Editorial standards</h2><ul><li>We prioritise official documentation for product facts.</li><li>We disclose commercial relationships.</li><li>We avoid claiming a tool is best for everyone.</li><li>We update guides when important product details change.</li><li>AI-assisted drafts require factual and editorial review.</li></ul><p>Read our <a href="/editorial-policy/">editorial policy</a> for more detail.</p><h2>Contact and partnerships</h2><p>For corrections, founder enquiries and startup spotlight proposals, email <a href={`mailto:${editorialEmail}`}>{editorialEmail}</a>.</p></div></article></div></Base>
+<Base title="About TechFind360" description="Learn about TechFind360's mission and editorial approach to AI tools and automation.">
+  <div class="wrap"><article class="article">
+    <div class="eyebrow">About</div>
+    <h1>Useful technology, explained plainly.</h1>
+    <div class="prose">
+      <p>TechFind360 publishes practical guides to AI tools, automation and software for freelancers and small businesses. Our job is to make complicated choices easier to understand, not to repeat product marketing.</p>
+      <h2>How we review tools</h2>
+      <p>We start with the reader's task and compare tools against the work they need to do. Our review notes consider supported integrations, workflow flexibility, pricing and usage limits, data handling, permission controls, setup effort, reliability and ongoing maintenance.</p>
+      <p>We prioritise official product documentation for features, prices and terms. Where we have not independently tested a product or plan, we say so and avoid presenting vendor claims as hands-on findings. Time-sensitive details should be checked with the provider before a purchase or deployment.</p>
+      <h2>Editorial standards</h2>
+      <ul>
+        <li>We explain who a tool suits and who should think twice before choosing it.</li>
+        <li>We distinguish documented facts from our editorial judgement.</li>
+        <li>We do not invent benchmarks, customer stories, quotes or test results.</li>
+        <li>Commercial relationships do not guarantee coverage or favourable conclusions.</li>
+        <li>AI-assisted drafts require factual review, editing and quality checks before publication.</li>
+      </ul>
+      <p>Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/disclosure/">affiliate disclosure</a>.</p>
+      <h2>Corrections and partnerships</h2>
+      <p>For a correction, include the guide URL, the statement in question and a reliable supporting source. For product and partnership enquiries, contact <a href={'mailto:' + editorialEmail}>{editorialEmail}</a>.</p>
+    </div>
+  </article></div>
+</Base>

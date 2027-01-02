@@ -1,7 +1,8 @@
 export const prerender = true;
 import { getCollection } from 'astro:content';
+import config from '../data/site-config.json';
 
-const SITE_URL = 'https://techfind360.pages.dev';
+const SITE_URL = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 const xml = (value: unknown) => String(value ?? '').replace(/[<>&'"]/g, (char) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
 }[char]!));

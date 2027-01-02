@@ -51,7 +51,7 @@ for (const slug of slugs) {
     slug,
     title,
     markdown,
-    gemini,
+    gemini: process.env.GEMINI_API_KEY ? gemini : undefined,
     siteUrl: site.origin,
   });
 }

@@ -1,0 +1,71 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+const src = path.join(root, 'src');
+const required = [
+  'llms.txt', 'rss.xml', 'sitemap-index.xml', 'robots.txt',
+  'about/index.html', 'contact/index.html', 'privacy/index.html',
+  'editorial-policy/index.html', 'disclosure/index.html', 'guides/index.html', 'tools/index.html',
+];
+for (const relative of required) {
+  try { await fs.access(path.join(dist, relative)); }
+  catch { throw new Error('Required build output is missing: dist/' + relative); }
+}
+
+const guideDir = path.join(src, 'content/guides');
+const guideFiles = (await fs.readdir(guideDir)).filter((file) => file.endsWith('.md'));
+const published = [];
+for (const file of guideFiles) {
+  const source = await fs.readFile(path.join(guideDir, file), 'utf8');
+  const fm = source.match(/^---\s*\n([\s\S]*?)\n---/)?.[1] || '';
+  if (!/^draft:\s*true\s*$/im.test(fm)) published.push(file.slice(0, -3));
+}
+for (const slug of published) {
+  const output = path.join(dist, 'guides', slug, 'index.html');
+  try { await fs.access(output); } catch { throw new Error('Published guide output missing: ' + output); }
+}
+
+async function walk(dir) {
+  const results = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...await walk(full));
+    else if (entry.isFile()) results.push(full);
+  }
+  return results;
+}
+const htmlFiles = (await walk(dist)).filter((file) => file.endsWith('.html'));
+const forbidden = ['perarasanm198@gmail.com', 'example.com'];
+for (const file of htmlFiles) {
+  const html = await fs.readFile(file, 'utf8');
+  for (const token of forbidden) if (html.toLowerCase().includes(token)) throw new Error('Forbidden placeholder or private email found in ' + file);
+  if (!html.includes('twitter:card') || !html.includes('og:image')) throw new Error('Missing social metadata in ' + file);
+  const links = [...html.matchAll(/\bhref=["'](\/[^"'#?]*)(?:[?#][^"']*)?["']/gi)].map((match) => match[1]);
+  for (const href of links) {
+    const clean = decodeURIComponent(href).replace(/^\/+/, '');
+    const candidate = clean ? path.join(dist, clean) : path.join(dist, 'index.html');
+    let resolved = candidate;
+    try { const stat = await fs.stat(candidate); if (stat.isDirectory()) resolved = path.join(candidate, 'index.html'); }
+    catch {
+      if (!path.extname(candidate)) resolved = path.join(candidate, 'index.html');
+    }
+    try { await fs.access(resolved); }
+    catch { throw new Error('Broken internal link ' + href + ' in ' + file); }
+  }
+}
+const robots = await fs.readFile(path.join(dist, 'robots.txt'), 'utf8');
+if (!robots.includes('/sitemap-index.xml') || !/User-agent:\s*\*/.test(robots) || !/Allow:\s*\//.test(robots)) {
+  throw new Error('robots.txt is missing an allow-all rule or sitemap reference.');
+}
+for (const token of forbidden) {
+  const sourceFiles = await walk(src);
+  for (const file of sourceFiles) {
+    const value = await fs.readFile(file, 'utf8');
+    if (value.toLowerCase().includes(token)) throw new Error('Forbidden token found in source file ' + file);
+  }
+}
+const guideHtml = await fs.readFile(path.join(dist, 'guides', published[0], 'index.html'), 'utf8');
+if (!guideHtml.includes('Article') || !guideHtml.includes('BreadcrumbList')) throw new Error('Guide structured data is incomplete.');
+console.log('Verified ' + htmlFiles.length + ' HTML pages, ' + published.length + ' published guides, required routes, internal links, metadata and privacy strings.');
