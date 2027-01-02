@@ -84,6 +84,10 @@ Make is worth testing when a workflow needs conditions, multiple paths or data t
 n8n is a strong candidate when your team can manage technical operations and needs flexibility. If you self-host, budget for infrastructure, backups, updates, monitoring and secure credential storage. Compare that total cost with a managed plan rather than treating hosting as free.
 
 ## A practical selection process
+## Estimate your workflow usage
+
+Before selecting a plan, use the [TechFind360 automation monthly cost estimator](/tools/#automation-estimator) to model monthly runs and step events. It compares the platforms' usage units; always verify current allowances and billing rules on the official pricing pages.
+
 
 1. **Write down the task.** Identify the trigger, required input, expected output and owner.
 2. **Estimate volume.** Count how often the workflow runs and how many actions it performs each time.
