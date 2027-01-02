@@ -21,7 +21,7 @@ Hello,
 
 I’m reaching out from TechFind360 ([https://techfind360.pages.dev](https://techfind360.pages.dev)), an independent publication covering practical AI tools and automation for freelancers and small businesses.
 
-We came across [Preloop](https://preloop.ai/) and are exploring a practical, balanced feature on An open-source, self-hostable control plane for AI agents with MCP tool policies, human approvals, spend limits and audit trails.. Our angle would focus on the real workflow, setup effort, pricing transparency, limitations and who the product is best suited to — not a promotional puff piece.
+We came across [Preloop](https://preloop.ai/) and are exploring a practical, balanced feature covering its product, the workflows it supports, pricing transparency, limitations and who it is best suited to — not a promotional puff piece.
 
 If this is of interest, could you share the best public product documentation, current pricing and whether you have an official affiliate or editorial partnership programme? We are happy to review the product on its merits; any commercial relationship would be disclosed and would not determine our conclusions.
 
