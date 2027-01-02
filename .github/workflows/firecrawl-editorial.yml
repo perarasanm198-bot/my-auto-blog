@@ -1,0 +1,58 @@
+name: Build and publish Firecrawl guide posters
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/guides/firecrawl-local-vs-firecrawl-blood-ai-agents.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: techfind360-firecrawl-editorial
+  cancel-in-progress: false
+jobs:
+  posters-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Generate the four Satori editorial posters
+        run: node scripts/generate-visuals.mjs --slug firecrawl-local-vs-firecrawl-blood-ai-agents --force
+      - name: Validate all guide images
+        run: npm run check:images
+      - name: Build the static site
+        run: npm run build
+        env:
+          SITE_URL: https://techfind360.pages.dev
+      - name: Validate local links
+        run: npm run check:links:local
+      - name: Commit generated posters and refreshed guide markup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/guides/firecrawl-local-vs-firecrawl-blood-ai-agents.md public/images/generated/firecrawl-local-vs-firecrawl-blood-ai-agents assets/generated-photos/firecrawl-local-vs-firecrawl-blood-ai-agents
+          if git diff --cached --quiet; then
+            echo "No generated poster changes to commit."
+            exit 0
+          fi
+          git commit -m "assets: generate Firecrawl comparison posters"
+          pushed=false
+          for attempt in 1 2 3; do
+            echo "Pulling latest main with rebase (attempt $attempt/3)..."
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            echo "::warning::Push/rebase attempt $attempt failed; retrying."
+            git rebase --abort || true
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::Could not push generated posters after three git pull --rebase origin main retries."
+            exit 1
+          fi
