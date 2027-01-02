@@ -1,0 +1,84 @@
+name: Backfill editorial posters and sync Dev.to
+on:
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: Re-render poster PNGs from each guide's cached local source photo
+        required: false
+        default: true
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: editorial-poster-backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate all four editorial posters for every guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ "${{ inputs.force_regenerate }}" = "true" ]; then
+            node scripts/generate-visuals.mjs --all --force
+          else
+            node scripts/generate-visuals.mjs --all
+          fi
+      - name: Refresh social exports using the four verified posters
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run refresh:social-assets
+      - name: Validate all poster files and local image references
+        run: npm run check:images
+      - name: Build the static site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: npm run build
+      - name: Synchronize published Dev.to articles
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -n "$DEVTO_API_KEY" ]; then
+            node scripts/syndicate-devto.mjs --force
+          else
+            echo "DEVTO_API_KEY is not configured; skipping Dev.to API updates."
+          fi
+      - name: Commit generated posters and distribution metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/guides public/images/generated public/images/stock assets/generated-photos social-export src/data/distribution-log.json
+          if git diff --cached --quiet; then
+            echo "No poster, guide or distribution changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: backfill editorial photo posters and sync Dev.to"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "::warning::Push raced with main; retrying after rebase (attempt $attempt/3)."
+          done
+          echo "::error::Could not push poster backfill after three rebase attempts."
+          exit 1
