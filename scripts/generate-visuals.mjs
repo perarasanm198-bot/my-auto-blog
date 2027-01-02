@@ -636,10 +636,19 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   const sourceDir=path.join(root,'assets/generated-photos',slug);
   await fs.mkdir(sourceDir,{recursive:true});
   const photoPath=path.join(root,'public/images/guides',slug+'.jpg');
-  const photoInfo=sourceInfo.provider !== 'Satori editorial poster' ? sourceInfo : null;
-  await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
-  try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
-  try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
+  let sourceInfo=null;
+  try {
+    const cached=JSON.parse(await fs.readFile(path.join(sourceDir,'source.json'),'utf8'));
+    const stat=await fs.stat(photoPath);
+    const metadata=await sharp(photoPath).metadata();
+    if(stat.size>10*1024&&metadata.width>=1200&&metadata.height>=675&&cached.provider&&cached.provider!=='Satori editorial poster') sourceInfo=cached;
+  } catch {}
+  if(!sourceInfo) {
+    sourceInfo=await choosePhoto(root,slug,guideTitle,description,photoPath).catch(error=>{console.warn('Photo tier skipped for '+slug+': '+error.message);return null;});
+    if(sourceInfo) await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\\n');
+  }
+  if(!sourceInfo) sourceInfo={provider:'Satori editorial poster',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:''};
+  const photoInfo=sourceInfo.provider!=='Satori editorial poster'?sourceInfo:null;
   const takeaways=extractTakeaways(markdown,guideTitle);
   const steps=slug==='firecrawl-local-vs-firecrawl-blood-ai-agents' ? ['Allowlist URLs','Fetch public HTML','Extract clean text','Limit MCP access'] : extractWorkflowSteps(markdown);
   const posterTitle=headlineFor(slug,guideTitle);
