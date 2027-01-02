@@ -74,9 +74,18 @@ jobs:
             echo "Syncing with origin/main (attempt $attempt/3)..."
             git fetch origin main
             if ! git rebase origin/main; then
-              git rebase --abort
-              echo "::error::Rebase failed; refusing a force push."
-              exit 1
+              if [ "$(git diff --name-only --diff-filter=U)" = "src/data/distribution-log.json" ]; then
+                echo "Merging concurrent per-platform distribution log updates."
+                git show origin/main:src/data/distribution-log.json > /tmp/distribution-main.json
+                git show REBASE_HEAD:src/data/distribution-log.json > /tmp/distribution-replayed.json
+                node scripts/merge-distribution-log.mjs /tmp/distribution-main.json /tmp/distribution-replayed.json src/data/distribution-log.json
+                git add src/data/distribution-log.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                git rebase --abort
+                echo "::error::Unexpected rebase conflict; refusing a force push."
+                exit 1
+              fi
             fi
             if git push origin HEAD:main; then
               exit 0
