@@ -117,5 +117,9 @@ topic.publishedAt = new Date().toISOString();
 await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
 const exportDir = path.join(root, 'social-export');
 await fs.mkdir(exportDir, { recursive: true });
-await generateSocialPack({ root, slug: topic.slug, title: topic.titleIdea, markdown: frontmatter + response, gemini, siteUrl });
+try {
+  await generateSocialPack({ root, slug: topic.slug, title: topic.titleIdea, markdown: frontmatter + response, gemini, siteUrl });
+} catch (error) {
+  console.warn('Social pack generation skipped without blocking the guide publish:', error.message);
+}
 console.log('Generated and published:', topic.slug);
