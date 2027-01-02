@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { ensurePngCopy } from './export-pngs.mjs';
 
 const banned = [
   'game-changer',
@@ -15,7 +16,7 @@ function frontmatter(md) {
   const m = md.match(/^---\s*\n([\s\S]*?)\n---/);
   const get = (key) => (m?.[1]?.match(new RegExp('^' + key + ':\\s*(.+)$', 'm'))?.[1] || '')
     .trim().replace(/^['"]|['"]$/g, '');
-  return { title: get('title'), description: get('description'), category: get('category') };
+  return { title: get('title'), description: get('description'), category: get('category'), coverImage: get('coverImage') };
 }
 
 function jsonOnly(value) {
@@ -56,39 +57,39 @@ export function fitPostWithUrl(text, url, maxLen) {
 }
 
 export async function toDevtoMarkdown(md, site) {
-  let body = md.replace(/^---\\s*\\n[\\s\\S]*?\\n---\\s*\\n?/, '');
+  let body = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
   const pngUrl = async (raw) => {
     const absolute = new URL(raw, site).href;
     const pathname = new URL(absolute).pathname;
     if (!pathname.toLowerCase().endsWith('.svg')) return absolute;
     return new URL(await ensurePngCopy(pathname), site).href;
   };
-  const htmlImages = [...body.matchAll(/<img\\b([^>]*)>/gi)];
+  const htmlImages = [...body.matchAll(/<img\b([^>]*)>/gi)];
   for (const match of htmlImages.reverse()) {
-    const src = match[1].match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+    const src = match[1].match(/\bsrc=["']([^"']+)["']/i)?.[1];
     if (!src) continue;
-    const alt = match[1].match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
+    const alt = match[1].match(/\balt=["']([^"']*)["']/i)?.[1] || '';
     const url = await pngUrl(src);
     body = body.slice(0, match.index) + '<img src="' + url + '" alt="' + alt.replace(/["<>]/g, '') + '">' + body.slice(match.index + match[0].length);
   }
-  body = body.replace(/<figure\\b[^>]*>\\s*<img\\b([^>]*)>\\s*<figcaption>([\\s\\S]*?)<\\/figcaption>\\s*<\\/figure>/gi, (_, attrs, caption) => {
-    const src = attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
-    return src ? '![' + alt + '](' + src + ')\\n\\n_' + caption.replace(/<[^>]+>/g, '').trim() + '_' : caption;
+  body = body.replace(/<figure\b[^>]*>\s*<img\b([^>]*)>\s*<figcaption>([\s\S]*?)<\/figcaption>\s*<\/figure>/gi, (_, attrs, caption) => {
+    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
+    return src ? '![' + alt + '](' + src + ')\n\n_' + caption.replace(/<[^>]+>/g, '').trim() + '_' : caption;
   });
-  body = body.replace(/<figure\\b[\\s\\S]*?<\\/figure>/gi, '');
-  body = body.replace(/<img\\b([^>]*)>/gi, (_, attrs) => {
-    const src = attrs.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\\balt=["']([^"']*)["']/i)?.[1] || '';
+  body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '');
+  body = body.replace(/<img\b([^>]*)>/gi, (_, attrs) => {
+    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
     return src ? '![' + alt + '](' + src + ')' : '';
   });
-  const markdownImages = [...body.matchAll(/!\\[([^\\]]*)\\]\\(([^)]+)\\)/g)];
+  const markdownImages = [...body.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
   for (const match of markdownImages.reverse()) {
     const url = await pngUrl(match[2]);
     body = body.slice(0, match.index) + '![' + match[1] + '](' + url + ')' + body.slice(match.index + match[0].length);
   }
-  body = body.replace(/\\]\\((\\/[^)]+)\\)/g, (_, href) => '](' + new URL(href, site).href + ')');
-  return body.replace(/<[^>]+>/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();
+  body = body.replace(/\]\((\/[^)]+)\)/g, (_, href) => '](' + new URL(href, site).href + ')');
+  return body.replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 function extractHeadings(markdown) {
@@ -139,9 +140,11 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
   const canonicalUrl = new URL('/guides/' + slug + '/', normalizedSiteUrl).href;
   const fm = frontmatter(markdown);
   const articleTitle = title || fm.title || slug.replace(/-/g, ' ');
-  const devtoMarkdown = toDevtoMarkdown(markdown, normalizedSiteUrl);
+  const devtoMarkdown = await toDevtoMarkdown(markdown, normalizedSiteUrl);
   const summary = fm.description || devtoMarkdown.replace(/[#*_\`]/g, '').replace(/\s+/g, ' ').slice(0, 220);
   const headings = extractHeadings(markdown);
+  const coverImagePath = fm.coverImage || '';
+  const coverImageUrl = coverImagePath ? new URL(await ensurePngCopy(coverImagePath), normalizedSiteUrl).href : '';
   const prompt = [
     'Write a natural social pack for a solo automation builder sharing practical notes.',
     'Use short plain-English sentences, honest trade-offs, no fake personal experience, benchmark numbers or unsupported claims.',
@@ -220,6 +223,7 @@ export async function generateSocialPack({ root = process.cwd(), slug, title, ma
     title: articleTitle,
     slug,
     canonicalUrl,
+    coverImageUrl,
     summary,
     tags: [...new Set((fm.category + ' ' + articleTitle).toLowerCase().match(/[a-z0-9]+/g) || [])].filter((tag) => tag.length > 2).slice(0, 8),
     devtoMarkdown,

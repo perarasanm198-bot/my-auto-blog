@@ -4,7 +4,8 @@ import { generateSocialPack } from './social-pack.mjs';
 
 const slugArg = process.argv.indexOf('--slug');
 const requested = slugArg >= 0 ? process.argv[slugArg + 1] : null;
-const force = process.argv.includes('--force');\nconst model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const force = process.argv.includes('--force');
+const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const siteUrl = process.env.SITE_URL || 'https://techfind360.pages.dev';
 const site = new URL(siteUrl);
 console.log('Social pack site URL: ' + site.origin + ' (domain: ' + site.hostname + ')');
@@ -34,12 +35,14 @@ const slugs = requested ? [requested] : files.map((file) => file.slice(0, -3));
 for (const slug of slugs) {
   console.log('Generating social pack for ' + slug + '...');
   if (!files.includes(slug + '.md')) throw new Error('Guide not found: ' + slug);
-  try {
-    await fs.access(path.join('social-export', slug + '.json'));
-    console.log('Already exists: ' + slug);
-    continue;
-  } catch {
-    // Missing export: generate it below.
+  if (!force) {
+    try {
+      await fs.access(path.join('social-export', slug + '.json'));
+      console.log('Already exists: ' + slug);
+      continue;
+    } catch {
+      // Missing export: generate it below.
+    }
   }
   const markdown = await fs.readFile(path.join('src/content/guides', slug + '.md'), 'utf8');
   const title = markdown.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1]?.replace(/^["']|["']$/g, '');

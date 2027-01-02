@@ -23,6 +23,7 @@ jobs:
           node --check scripts/indexnow.mjs
           node --check scripts/generate-visuals.mjs
           node --check scripts/check-images.mjs
+          node --check scripts/export-pngs.mjs
           node --check scripts/social-pack.mjs
           node --check scripts/distribute.mjs
           node --check scripts/generate-backfill-social.mjs
