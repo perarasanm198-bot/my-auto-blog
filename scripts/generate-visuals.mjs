@@ -409,6 +409,7 @@ function extractComparisonTools(slug, title, explicitTools = '') {
   ];
   const source = String(title || '') + ' ' + String(slug || '').replace(/-/g, ' ');
   const explicit = String(explicitTools || '').split(/[,|]/).map(value => value.trim()).filter(Boolean);
+  if (explicit.length >= 2) return explicit.slice(0, 3);
   const matches = catalogue.map(([name, pattern]) => ({ name, index: source.search(pattern) }))
     .filter(item => item.index >= 0).sort((a, b) => a.index - b.index).map(item => item.name);
   return [...explicit, ...matches].filter((name, index, all) =>
@@ -510,7 +511,7 @@ function insightSvg(title, insights, category) {
   ],72);
 }
 function workflowSvg(title,steps,category) {
-  const short=steps.slice(0,4).map((step)=>cleanText(step,54));
+  const short=steps.slice(0,4).map((step)=>cleanText(step,120));
   const cards=short.map((step,i)=>node('div',{display:'flex',flexDirection:'column',alignItems:'flex-start',width:240,height:230,padding:22,borderRadius:20,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:18},[
     node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:24,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],fontSize:20,fontWeight:800,color:'#18181B'},String(i+1)),
     node('div',{fontSize:18,fontWeight:700,lineHeight:1.25,color:'#27272A'},wrapWords(step,18,4).join('\n'))
