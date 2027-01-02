@@ -17,11 +17,6 @@ This guide evaluates **n8n vs Make vs Zapier for small business** use cases, bre
 
 ---
 
-
-![A clean side-by-side editorial comparison workspace for automation platforms](/images/editorial/hero-comparison.svg)
-
-*Compare the workflow, ownership and maintenance—not just the headline price.*
-
 ## TL;DR
 
 - **Zapier:** Best for non-technical teams that need familiar integrations and quick setup. Avoid it when high task volume makes the cost difficult to justify.
