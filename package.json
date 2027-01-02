@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "generate": "node scripts/auto-generate.mjs",
     "learn": "node scripts/self-learn.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "check": "astro check"
   },
   "dependencies": {
