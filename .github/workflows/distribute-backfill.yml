@@ -51,7 +51,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs/promises';
           const files=process.env.INPUT_SLUG?[ 'social-export/'+process.env.INPUT_SLUG+'.json' ]:(await fs.readdir('social-export')).filter(x=>x.endsWith('.json')).map(x=>'social-export/'+x);
-          for(const file of files){let item;try{item=JSON.parse(await fs.readFile(file,'utf8'));}catch{continue;}if(!item.coverImageUrl)throw Error('Missing coverImageUrl in '+file);let valid=false;for(let n=1;n<=10;n++){const r=await fetch(item.coverImageUrl);const ct=r.headers.get('content-type')||'';if(r.status===200&&/^image\\/png(?:;|$)/i.test(ct)){valid=true;break;}console.log('PNG attempt '+n+': HTTP '+r.status+' '+ct);await new Promise(ok=>setTimeout(ok,15000));}if(!valid)throw Error('Cloudflare PNG verification failed: '+item.coverImageUrl);console.log('Verified '+item.coverImageUrl);}
+          for(const file of files){let item;try{item=JSON.parse(await fs.readFile(file,'utf8'));}catch{continue;}if(!item.coverImageUrl)throw Error('Missing coverImageUrl in '+file);let valid=false;for(let n=1;n<=10;n++){const r=await fetch(item.coverImageUrl);const ct=r.headers.get('content-type')||'';if(r.status===200&&/^image\/png(?:;|$)/i.test(ct)){valid=true;break;}console.log('PNG attempt '+n+': HTTP '+r.status+' '+ct);await new Promise(ok=>setTimeout(ok,15000));}if(!valid)throw Error('Cloudflare PNG verification failed: '+item.coverImageUrl);console.log('Verified '+item.coverImageUrl);}
           NODE
       - name: Distribute requested or pending guide
         env:
