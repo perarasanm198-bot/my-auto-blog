@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const guides = (await getCollection('guides', ({data}) => !data.draft)).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
-const featured = guides.slice(0,6);
+const cardCount = Math.min(9, Math.floor(guides.length / 3) * 3);
+const featured = guides.slice(0, cardCount);
 ---
 <Base title="Practical AI tools and automation guides" description="Independent guides to AI tools, automation workflows and software for freelancers and small businesses.">
 <div class="wrap"><section class="hero"><div class="eyebrow">Independent guides · Built for practical work</div><h1>Make AI useful.<br/>Skip the noise.</h1><p>Clear, practical guides to AI tools, automation and software — so you can choose wisely and get real work done.</p><a class="button" href="/guides/">Explore the guides ↗</a></section>
