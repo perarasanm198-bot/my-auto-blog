@@ -6,7 +6,7 @@ const guides = defineCollection({
     title: z.string(), description: z.string(), pubDate: z.coerce.date(),
     category: z.string().default('AI Guides'), keyword: z.string().optional(),
     author: z.string().default('TechFind360 Editorial'), draft: z.boolean().default(false),
-    updatedDate: z.coerce.date().optional(), heroImage: z.string().optional()
+    updatedDate: z.coerce.date().optional(), heroImage: z.string().optional(), coverImage: z.string().optional(), coverAlt: z.string().optional(), coverCaption: z.string().optional(), proofImage: z.string().optional(), visualCount: z.number().int().min(0).max(3).optional()
   })
 });
 export const collections = { guides };
