@@ -46,6 +46,22 @@ function wrapWords(value, maxChars, maxLines = 3) {
   if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:!?-]*$/, '') + '…';
   return lines;
 }
+function wrapSvgText(value, maxWidth, fontSize, maxLines = 3) {
+  const words = cleanText(value, 240).split(/\s+/).filter(Boolean);
+  const measure = (value) => [...value].reduce((sum, char) => sum + ('MW@#%&'.includes(char) ? .86 : "il.,'!:;|".includes(char) ? .3 : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.includes(char) ? .66 : .55), 0) * fontSize;
+  let size = fontSize, lines = [];
+  for (; size >= 30; size--) {
+    lines = []; let line = '';
+    for (const word of words) {
+      const next = line ? line + ' ' + word : word;
+      if (measure(next) > maxWidth && line) { lines.push(line); line = word; } else line = next;
+    }
+    if (line) lines.push(line);
+    if (lines.length <= maxLines && lines.every((item) => measure(item) <= maxWidth)) break;
+  }
+  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:!?-]*$/, '') + '…'; }
+  return { lines, fontSize: size };
+}
 function stripMarkdown(value) {
   return cleanText(String(value || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1').replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '').replace(/\*\*/g, ''), 260);
 }
@@ -294,21 +310,23 @@ async function choosePhoto(root, slug, title, description, destination) {
   return stockPhoto(root, slug, destination);
 }
 function badgeSvg(category, x = 72, y = 66) {
-  const label = ('TECHFIND360  ·  ' + cleanText(category, 30).toUpperCase()).slice(0, 48);
-  return '<rect x="' + x + '" y="' + y + '" width="' + (label.length * 10 + 38) + '" height="42" rx="21" fill="#F8FAF4" fill-opacity=".93"/>' +
-    '<text x="' + (x + 20) + '" y="' + (y + 27) + '" fill="#12452D" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1">' + xml(label) + '</text>';
+  const label = 'TECHFIND360  ·  ' + cleanText(category, 30).toUpperCase();
+  const estimatedWidth = [...label].reduce((sum, char) => sum + ('MW@#%&'.includes(char) ? 12 : "il.,'!:;|".includes(char) ? 5 : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.includes(char) ? 10 : 8), 0);
+  const width = Math.ceil(estimatedWidth + 64);
+  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="42" rx="21" fill="#F8FAF4" fill-opacity=".96"/>' +
+    '<text x="' + (x + 22) + '" y="' + (y + 27) + '" fill="#263238" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing=".5">' + xml(label) + '</text>';
 }
 function photoFooter(credit, width, y) {
   return '<text x="' + width + '" y="' + y + '" text-anchor="end" fill="#F8FAF4" fill-opacity=".82" font-family="DejaVu Sans,Arial,sans-serif" font-size="12">' + xml(cleanText(credit, 90)) + '</text>';
 }
 function coverSvg(title, category, verdict, credit) {
-  const lines = wrapWords(title, 34, 3);
-  const titleSvg = lines.map((line, i) => '<text x="76" y="' + (380 + i * 68) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="55" font-weight="700">' + xml(line) + '</text>').join('');
+  const layout = wrapSvgText(title, 1048, 55, 3);
+  const titleSvg = layout.lines.map((line, i) => '<text x="76" y="' + (380 + i * 68) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="' + layout.fontSize + '" font-weight="700">' + xml(line) + '</text>').join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">' +
-    '<defs><linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#052D1E" stop-opacity=".22"/><stop offset=".34" stop-color="#052D1E" stop-opacity=".45"/><stop offset="1" stop-color="#041D15" stop-opacity=".96"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#031B13" stop-opacity=".48"/><stop offset=".8" stop-color="#031B13" stop-opacity="0"/></linearGradient></defs>' +
+    '<defs><linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172027" stop-opacity=".28"/><stop offset=".34" stop-color="#172027" stop-opacity=".52"/><stop offset="1" stop-color="#101820" stop-opacity=".94"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101820" stop-opacity=".58"/><stop offset=".8" stop-color="#101820" stop-opacity="0"/></linearGradient></defs>' +
     '<rect width="1200" height="675" fill="url(#scrim)"/><rect width="1200" height="675" fill="url(#edge)"/>' + badgeSvg(category, 76, 62) +
-    '<text x="76" y="310" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">THE PRACTICAL FIELD GUIDE</text>' +
-    titleSvg + '<rect x="76" y="590" width="82" height="8" rx="4" fill="#34D399"/>' +
+    '<text x="76" y="310" fill="#D9E2E8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">THE PRACTICAL FIELD GUIDE</text>' +
+    titleSvg + '<rect x="76" y="590" width="82" height="8" rx="4" fill="#8FB6A4"/>' +
     '<text x="76" y="635" fill="#F8FAF4" font-family="DejaVu Sans,Arial,sans-serif" font-size="19">' + xml(wrapWords(verdict, 105, 1)[0] || '') + '</text>' +
     photoFooter(credit, 1124, 652) + '</svg>';
 }
