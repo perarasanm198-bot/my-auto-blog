@@ -1,13 +1,217 @@
 ---
 import Base from '../../layouts/Base.astro';
-const editorialEmail = 'techfind360.team@gmail.com';
+const title = 'Free Automation Cost Estimator & MCP Config Builder | TechFind360';
+const description = 'Estimate n8n, Make and Zapier usage, compare workflow billing units, and generate scoped local MCP server configuration JSON. Free, private, browser-based tools.';
 ---
-<Base title="Free tools and startup partnerships">
-<div class="wrap">
-  <section class="hero"><div class="eyebrow">Small tools, useful answers</div><h1>Make the numbers clearer.</h1><p>A simple automation time-savings estimator. Use your own assumptions; this is an estimate, not a promise.</p></section>
-  <div class="toolbox"><h2>Automation savings estimator</h2><label for="tasks">Tasks automated per week</label><input id="tasks" type="number" min="0" value="20"/><label for="minutes">Minutes per task</label><input id="minutes" type="number" min="0" value="8"/><label for="rate">Value of one work hour (USD)</label><input id="rate" type="number" min="0" value="25"/><p>Estimated time saved per week</p><div class="result" id="hours">2.7 hours</div><p>Estimated value per week</p><div class="result" id="value">$66.67</div><small>Estimates depend on actual workflow reliability, review time and maintenance.</small></div>
-  <section class="partner-panel" aria-labelledby="partner-title"><div class="eyebrow">For SaaS founders</div><h2 id="partner-title">Partner With TechFind360 / Startup Spotlight</h2><p>Building a useful SaaS product, AI agent, MCP server or workflow tool? Tell us what problem it solves. We are open to honest product reviews, practical comparisons and future featured listings for tools that genuinely help freelancers and small businesses.</p><p>Editorial coverage is independently assessed; a partnership or affiliate relationship does not guarantee a review, placement or positive recommendation. Please include your product website, target users, current pricing and partner-program details.</p><a class="button" href={`mailto:${editorialEmail}?subject=${encodeURIComponent('TechFind360 Startup Spotlight enquiry')}`}>Contact the editorial team ↗</a><p class="partner-email"><a href={`mailto:${editorialEmail}`}>{editorialEmail}</a></p></section>
-</div>
-<script>const tasks=document.querySelector('#tasks'),minutes=document.querySelector('#minutes'),rate=document.querySelector('#rate');function calc(){const h=Math.max(0,+tasks.value)*Math.max(0,+minutes.value)/60;document.querySelector('#hours').textContent=h.toFixed(1)+' hours';document.querySelector('#value').textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(h*Math.max(0,+rate.value));} [tasks,minutes,rate].forEach(x=>x.addEventListener('input',calc));</script>
-<style>.partner-panel{margin:56px 0 72px;padding:34px;background:#f1efea;border:1px solid #e5e2dc;max-width:760px}.partner-panel h2{font:600 clamp(1.8rem,4vw,2.5rem)/1.15 Fraunces,serif;color:#14532d;margin:.4em 0}.partner-panel p{max-width:680px;color:#3f3f46}.partner-panel .partner-email{font-size:.9rem;margin-bottom:0}.partner-panel .partner-email a{text-decoration:underline;text-decoration-color:#14532d}</style>
+<Base title={title} description={description}>
+  <div class="tools-page">
+    <header class="hero">
+      <p class="eyebrow">TECHFIND360 · FREE INTERACTIVE TOOLS</p>
+      <h1>Practical tools for automation builders</h1>
+      <p>Compare workflow usage and create a local MCP starter configuration. Both tools run in your browser; your inputs are not sent to a server.</p>
+      <nav class="jump-links" aria-label="Tools"><a href="#automation-estimator">Automation cost estimator</a><a href="#mcp-builder">MCP config builder</a></nav>
+    </header>
+
+    <section class="tool-section" id="automation-estimator" aria-labelledby="estimator-title">
+      <div class="section-kicker">01 / PLAN YOUR AUTOMATION</div>
+      <h2 id="estimator-title">Automation Monthly Cost Estimator</h2>
+      <p class="intro">Estimate how much activity your workflows may generate, then compare how n8n, Make and Zapier measure usage. This is a usage comparison—not a quote or a promise of a particular paid tier.</p>
+      <div class="estimator-layout">
+        <div class="panel inputs">
+          <label for="workflow-number">Workflows / runs per month</label>
+          <div class="range-row"><input id="workflow-range" type="range" min="500" max="50000" step="500" value="5000" aria-label="Workflows per month slider"><input id="workflow-number" type="number" min="500" max="50000" step="500" value="5000" inputmode="numeric"></div>
+          <label for="steps-number">Average steps / operations per run</label>
+          <input id="steps-number" type="number" min="2" max="20" value="5" inputmode="numeric">
+          <fieldset><legend>Hosting preference</legend><div class="toggle-options"><label><input type="radio" name="hosting" value="cloud" checked> Cloud</label><label><input type="radio" name="hosting" value="selfhost"> Willing to self-host</label></div></fieldset>
+          <p class="hint">Assumption: every run completes and each counted step produces one billable operation/task. Real billing rules differ by product and feature.</p>
+        </div>
+        <div class="panel summary-panel" aria-live="polite">
+          <p class="eyebrow">YOUR ESTIMATED MONTHLY ACTIVITY</p>
+          <div class="big-number" id="runs-output">5,000</div><p class="muted">workflow executions / runs</p>
+          <div class="metric"><span>Estimated step events</span><strong id="events-output">25,000</strong></div>
+          <div class="metric"><span>Hosting preference</span><strong id="hosting-output">Cloud</strong></div>
+          <button class="button secondary" id="copy-summary" type="button">Copy result summary</button><span class="copy-status" id="summary-status" role="status"></span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <article class="compare-card"><div class="brand">n8n</div><h3>Executions</h3><p class="usage" id="n8n-usage">5,000 executions / month</p><p>n8n Cloud plans are based on workflow executions. Self-hosting changes the hosting-cost model; infrastructure and maintenance still have a cost.</p><p class="tier-note"><strong>Estimated tier note:</strong> Usage-only estimate; check current Cloud plan limits. No tier is assigned without a live plan check.</p><a href="https://n8n.io/pricing/" target="_blank" rel="noopener noreferrer">Official n8n pricing ↗</a></article>
+        <article class="compare-card"><div class="brand">Make</div><h3>Operations / credits</h3><p class="usage" id="make-usage">25,000 estimated operations / month</p><p>Make generally counts credits/operations for module actions. Actual credit use can vary by module, feature and execution behavior.</p><p class="tier-note"><strong>Estimated tier note:</strong> Usage-only estimate; compare with current included credits. No tier is assigned without a live plan check.</p><a href="https://www.make.com/en/pricing" target="_blank" rel="noopener noreferrer">Official Make pricing ↗</a></article>
+        <article class="compare-card"><div class="brand">Zapier</div><h3>Tasks</h3><p class="usage" id="zapier-usage">25,000 estimated tasks / month</p><p>Zapier generally counts successful action steps as tasks; trigger checks and some built-in steps may be treated differently.</p><p class="tier-note"><strong>Estimated tier note:</strong> Usage-only estimate; compare with current task allowances. No tier is assigned without a live plan check.</p><a href="https://zapier.com/pricing" target="_blank" rel="noopener noreferrer">Official Zapier pricing ↗</a></article>
+      </div>
+      <p class="estimate-disclaimer">Estimate — verify live vendor pricing. Usage is not a direct price calculation: included allowances, billing definitions, plan limits, overages and regional terms can change. We intentionally do not invent monthly prices or plan names.</p>
+      <div class="related"><strong>Continue reading:</strong> <a href="/n8n-vs-make-vs-zapier-ai-automation/">n8n vs Make vs Zapier for AI automation</a> · <a href="/gumloop-vs-make-vs-zapier-10000-ai-tasks/">Gumloop vs Make vs Zapier for 10,000 AI tasks</a></div>
+    </section>
+
+    <section class="tool-section" id="mcp-builder" aria-labelledby="mcp-title">
+      <div class="section-kicker">02 / BUILD A LOCAL CONFIG</div>
+      <h2 id="mcp-title">MCP Server Config JSON Builder</h2>
+      <p class="intro">Choose beginner-friendly local MCP servers and generate a JSON configuration snippet. Nothing is installed and no connection is made by this page.</p>
+      <div class="builder-layout">
+        <div class="panel">
+          <label for="folder-path">Scoped local folder path</label>
+          <input id="folder-path" type="text" value="/Users/yourname/Documents/mcp-workspace" spellcheck="false" autocomplete="off">
+          <p class="hint">Use a dedicated project folder, not a drive root or the filesystem root (/). Examples: /Users/name/Documents/project or C:\\Users\\name\\Documents\\project.</p>
+          <fieldset class="server-list"><legend>Starter servers</legend>
+            <label class="server-option"><input type="checkbox" value="filesystem" checked><span><strong>Filesystem</strong><small>Access files only inside your chosen folder.</small></span></label>
+            <label class="server-option"><input type="checkbox" value="sqlite"><span><strong>SQLite</strong><small>Local database stored inside the chosen folder.</small></span></label>
+            <label class="server-option"><input type="checkbox" value="fetch"><span><strong>Fetch</strong><small>Retrieve web content; review untrusted page content.</small></span></label>
+            <label class="server-option"><input type="checkbox" value="git"><span><strong>Git</strong><small>Git operations scoped to the chosen repository folder.</small></span></label>
+          </fieldset>
+          <div class="security-note"><strong>Least-privilege reminder</strong><p>Start with a dedicated, non-sensitive folder and a test repository/database. These example servers may expose write-capable tools; this JSON does not enforce read-only access. Review each server's permissions and tool list before approving access. Never point a server at /, your home directory, or folders containing secrets.</p></div>
+          <span class="validation" id="path-status" role="status">Review the example folder path before using the config.</span>
+        </div>
+        <div class="panel code-panel">
+          <div class="code-heading"><strong>Generated mcpServers JSON</strong><span id="json-status" role="status">Live preview</span></div>
+          <pre><code id="mcp-json"></code></pre>
+          <div class="button-row"><button class="button" id="copy-json" type="button">Copy JSON</button><button class="button secondary" id="download-json" type="button">Download .json</button></div>
+          <p class="hint">Paste the object into the MCP client configuration format supported by your client. Commands use npx and may download packages when you run them.</p>
+        </div>
+      </div>
+      <div class="related"><strong>Security and setup guides:</strong> <a href="/ai-agent-security-checklist-before-granting-access/">AI agent security checklist</a> · <a href="/what-are-mcp-servers-guide-free-setups/">What are MCP servers? Free local setups</a></div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary>Does the automation estimator show exact monthly prices?</summary><p>No. It estimates activity using simplified assumptions. Vendor plans, included usage, billing rules and overages change, so check the official pricing pages before choosing a plan.</p></details>
+      <details><summary>Does this page upload my inputs or MCP configuration?</summary><p>No. Calculations and JSON generation happen in your browser. Copying or downloading is initiated locally by your browser.</p></details>
+      <details><summary>Is the generated MCP configuration read-only?</summary><p>No. A folder scope limits where a server can work, but it does not make every tool read-only. Review the server's available tools and use a dedicated test folder with no sensitive files.</p></details>
+    </section>
+  </div>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const range = $('#workflow-range'), runs = $('#workflow-number'), steps = $('#steps-number');
+    const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
+    function updateEstimator() {
+      const count = Math.min(50000, Math.max(500, Number(runs.value) || 500));
+      const stepCount = Math.min(20, Math.max(2, Number(steps.value) || 2));
+      runs.value = String(count); range.value = String(count); steps.value = String(stepCount);
+      const events = count * stepCount;
+      $('#runs-output').textContent = fmt(count);
+      $('#events-output').textContent = fmt(events);
+      $('#hosting-output').textContent = document.querySelector('input[name="hosting"]:checked').value === 'cloud' ? 'Cloud' : 'Willing to self-host';
+      $('#n8n-usage').textContent = fmt(count) + ' executions / month';
+      $('#make-usage').textContent = fmt(events) + ' estimated operations / month';
+      $('#zapier-usage').textContent = fmt(events) + ' estimated tasks / month';
+    }
+    range.addEventListener('input', () => { runs.value = range.value; updateEstimator(); });
+    runs.addEventListener('input', updateEstimator); steps.addEventListener('input', updateEstimator);
+    document.querySelectorAll('input[name="hosting"]').forEach((el) => el.addEventListener('change', updateEstimator));
+    $('#copy-summary').addEventListener('click', async () => {
+      const count = Number(runs.value), stepCount = Number(steps.value), events = count * stepCount;
+      const hosting = $('#hosting-output').textContent;
+      const summary = 'TechFind360 Automation Usage Estimate\nRuns: ' + fmt(count) + '/month\nAverage steps per run: ' + stepCount + '\nEstimated step events: ' + fmt(events) + '\nHosting preference: ' + hosting + '\nn8n: ' + fmt(count) + ' executions\nMake: approximately ' + fmt(events) + ' operations/credits\nZapier: approximately ' + fmt(events) + ' tasks\nEstimate — verify live vendor pricing. Actual billing rules vary.';
+      try { await navigator.clipboard.writeText(summary); $('#summary-status').textContent = 'Copied'; } catch { $('#summary-status').textContent = 'Clipboard unavailable in this browser'; }
+    });
+
+    const pathInput = $('#folder-path');
+    const serverChecks = [...document.querySelectorAll('.server-option input')];
+    function validPath(path) {
+      const p = path.trim().replace(/\\/g, '/');
+      if (!p || p === '/' || /^[A-Za-z]:\/$/.test(p) || p === '~' || p === '/Users' || p === '/home') return false;
+      return (p.startsWith('/') || /^[A-Za-z]:\//.test(p)) && !p.split('/').some(part => part === '..');
+    }
+    function makeConfig() {
+      const path = pathInput.value.trim().replace(/\\/g, '/').replace(/\/$/, '');
+      const safe = validPath(path);
+      $('#path-status').textContent = safe ? 'Folder scope looks valid. Confirm it exists and contains no sensitive files.' : 'Enter an absolute project folder path. Root folders and parent traversal are not allowed.';
+      $('#path-status').classList.toggle('invalid', !safe);
+      const config = { mcpServers: {} };
+      if (safe) serverChecks.filter(c => c.checked).forEach(c => {
+        const key = c.value;
+        if (key === 'filesystem') config.mcpServers.filesystem = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', path] };
+        if (key === 'sqlite') config.mcpServers.sqlite = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-sqlite', path + '/techfind360.sqlite'] };
+        if (key === 'fetch') config.mcpServers.fetch = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-fetch'] };
+        if (key === 'git') config.mcpServers.git = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-git', path] };
+      });
+      $('#mcp-json').textContent = JSON.stringify(config, null, 2);
+      $('#copy-json').disabled = !safe || Object.keys(config.mcpServers).length === 0;
+      $('#download-json').disabled = !safe || Object.keys(config.mcpServers).length === 0;
+      return { config, safe };
+    }
+    pathInput.addEventListener('input', makeConfig);
+    serverChecks.forEach(c => c.addEventListener('change', makeConfig));
+    $('#copy-json').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('#mcp-json').textContent); $('#json-status').textContent = 'JSON copied'; } catch { $('#json-status').textContent = 'Clipboard unavailable'; }
+    });
+    $('#download-json').addEventListener('click', () => {
+      const blob = new Blob([$('#mcp-json').textContent], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = 'mcpServers.json'; a.click(); URL.revokeObjectURL(url);
+      $('#json-status').textContent = 'Download prepared';
+    });
+    updateEstimator(); makeConfig();
+  </script>
+  <style>
+    :global(html){scroll-behavior:smooth}
+    .tools-page{max-width:1120px;margin:0 auto;padding:28px 22px 76px;color:#20251f}
+    .hero{padding:48px 0 36px;border-bottom:1px solid #e5e3dc}
+    .eyebrow,.section-kicker{color:#14532d;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.025em;color:#173d29}
+    h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;max-width:820px;margin:.35em 0}
+    h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.12;margin:.35em 0}
+    .hero>p:not(.eyebrow),.intro{max-width:760px;color:#555d55;font-size:1.05rem;line-height:1.7}
+    .jump-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .jump-links a,.related a{color:#14532d;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+    .jump-links a{border:1px solid #cbd8cd;border-radius:999px;padding:9px 14px;text-decoration:none;background:#fff}
+    .tool-section{padding:54px 0;border-bottom:1px solid #e5e3dc;scroll-margin-top:24px}
+    .estimator-layout,.builder-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:26px 0}
+    .panel,.compare-card{background:#fff;border:1px solid #e5e3dc;border-radius:16px;padding:22px;min-width:0}
+    label,legend{font-weight:700;color:#28382c}
+    input[type=number],input[type=text]{display:block;width:100%;min-width:0;box-sizing:border-box;margin:8px 0 20px;padding:12px;border:1px solid #cbd2c8;border-radius:9px;background:#fff;color:#1d2a20;font:inherit}
+    .range-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
+    input[type=range]{width:100%;accent-color:#14532d}
+    .range-row input[type=number]{margin:8px 0 20px}
+    fieldset{border:0;padding:0;margin:6px 0 18px;min-width:0}
+    .toggle-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .toggle-options label{padding:10px 12px;border:1px solid #dce2d9;border-radius:9px;font-weight:600}
+    .hint,.muted{font-size:.86rem;line-height:1.55;color:#687168}
+    .summary-panel{background:#f0f4ed}
+    .big-number{font-size:clamp(2.4rem,6vw,3.5rem);font-weight:800;letter-spacing:-.05em;color:#14532d}
+    .metric{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #d7e0d5}
+    .metric strong{text-align:right}
+    .comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+    .compare-card h3{font-size:1.2rem;margin:8px 0;color:#203c2a}
+    .brand{font-weight:850;font-size:1.25rem;color:#14532d}
+    .compare-card p{color:#596259;line-height:1.55;font-size:.92rem}
+    .compare-card .usage{font-weight:800;color:#1d3324;font-size:1.03rem}
+    .compare-card a{color:#14532d;font-weight:700}
+    .tier-note{padding:11px;background:#f7f6f1;border-radius:9px}
+    .estimate-disclaimer{background:#f7f3e9;border-left:4px solid #b68b3c;padding:14px 16px;line-height:1.6;font-size:.92rem}
+    .related{margin-top:20px;line-height:2}
+    .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #14532d;border-radius:9px;background:#14532d;color:white;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}
+    .button.secondary{background:#fff;color:#14532d}
+    .button:disabled{opacity:.45;cursor:not-allowed}
+    .copy-status{margin-left:10px;font-size:.85rem;color:#14532d}
+    .server-list{margin-top:22px}
+    .server-option{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #eceee9}
+    .server-option input{margin-top:5px;accent-color:#14532d}
+    .server-option span{display:grid;gap:3px}
+    .server-option small{font-weight:400;color:#687168;line-height:1.45}
+    .security-note{padding:14px;background:#f0f4ed;border:1px solid #d8e4d7;border-radius:10px;line-height:1.55;font-size:.9rem}
+    .security-note p{margin-bottom:0;color:#4d5b4e}
+    .validation{display:block;margin-top:12px;color:#14532d;font-size:.85rem}
+    .validation.invalid{color:#a32920}
+    .code-panel{background:#18231c;color:#edf4ed}
+    .code-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .code-heading span{font-size:.78rem;color:#c5d8c5}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;overflow-x:auto;background:#101913;border:1px solid #35443a;border-radius:10px;padding:16px;margin:16px 0;color:#d9f1d9;font-size:.82rem;line-height:1.55}
+    .button-row{display:flex;flex-wrap:wrap;gap:9px}
+    .code-panel .hint{color:#c1cec1}
+    .faq{padding:48px 0}
+    .faq details{padding:16px 0;border-bottom:1px solid #e5e3dc}
+    .faq summary{cursor:pointer;font-weight:750;color:#243b2a}
+    .faq details p{color:#5d665e;line-height:1.6;max-width:780px}
+    @media(max-width:760px){.tools-page{padding:18px 16px 56px}.hero{padding-top:32px}.estimator-layout,.builder-layout{grid-template-columns:1fr}.comparison-grid{grid-template-columns:1fr}.tool-section{padding:40px 0}.panel,.compare-card{padding:18px}}
+    @media(max-width:390px){.tools-page{padding-left:14px;padding-right:14px}.range-row{grid-template-columns:minmax(0,1fr) 94px;gap:8px}.panel,.compare-card{padding:15px}.button-row .button{flex:1}.metric{font-size:.9rem}}
+  </style>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":["SoftwareApplication","WebApplication"],"name":"TechFind360 Free Automation and MCP Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any modern browser","url":"https://techfind360.pages.dev/tools/","description":description,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+      {"@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Does the automation estimator show exact monthly prices?","acceptedAnswer":{"@type":"Answer","text":"No. It estimates activity using simplified assumptions. Check official vendor pricing pages because plan allowances and billing rules change."}},
+        {"@type":"Question","name":"Does this page upload my inputs or MCP configuration?","acceptedAnswer":{"@type":"Answer","text":"No. Calculations and JSON generation happen in your browser. Copying or downloading is initiated locally by your browser."}},
+        {"@type":"Question","name":"Is the generated MCP configuration read-only?","acceptedAnswer":{"@type":"Answer","text":"No. Folder scope does not make every tool read-only. Review each server's available tools and use a dedicated test folder with no sensitive files."}}
+      ]}
+    ]
+  })} />
 </Base>
