@@ -5,16 +5,16 @@ pubDate: 2027-01-01
 category: "Automation"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/ai-automation-basics/cover-poster.png"
-coverAlt: "Sunlit editorial poster for AI Automation for Small Businesses: Start With One Reliable Workflow"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy."
+coverAlt: "Warm editorial process strip showing four steps for AI Automation Basics."
+coverCaption: "Original TechFind360 editorial graphic."
 proofImage: "/images/generated/ai-automation-basics/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/ai-automation-basics/insight-poster.png"
 workflowImage: "/images/generated/ai-automation-basics/workflow-poster.png"
 pinterestImage: "/images/generated/ai-automation-basics/pinterest-poster.png"
-photoCredit: "Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=114935704"
-photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+photoCredit: "Original TechFind360 editorial graphic"
+photoCreditUrl: ""
+photoLicenseUrl: ""
 ---
 
 **TL;DR:** Start with one stable, repetitive task; map its trigger, inputs and expected result; choose a tool that fits your team's technical ability; and keep a person in control of sensitive actions. Measure time saved against software, API, hosting and maintenance costs before expanding.
@@ -25,7 +25,7 @@ Write down one process that happens repeatedly: sorting enquiries, preparing a f
 
 Avoid automating a process that changes every time, has unclear ownership or makes high-impact decisions without review.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/insight-poster.png" alt="Three key takeaways from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/insight-poster.png" alt="Three key takeaways from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Map the workflow
 
@@ -65,7 +65,7 @@ Use AI for classification, summarisation or drafting when the input is messy or 
 
 Pick one low-risk task, run the manual and automated process side by side, and compare the results over a representative sample. Use synthetic or non-sensitive records at first. Keep the workflow only if the measured benefit exceeds setup, review and maintenance costs. Write down the owner, failure alert and manual fallback before relying on it.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/workflow-poster.png" alt="Four real steps from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/workflow-poster.png" alt="Four real steps from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Frequently asked questions
 

@@ -5,16 +5,16 @@ pubDate: 2027-01-02
 category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/cover-poster.png"
-coverAlt: "Sunlit editorial poster for Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy · local source copy."
+coverAlt: "Minimal white comparison card showing 10,000 AI Runs Compared."
+coverCaption: "Original TechFind360 editorial graphic."
 proofImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png"
 workflowImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png"
 pinterestImage: "/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/pinterest-poster.png"
-photoCredit: "Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy · local source copy"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=132339799"
-photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en/"
+photoCredit: "Original TechFind360 editorial graphic"
+photoCreditUrl: ""
+photoLicenseUrl: ""
 ---
 
 Choosing an automation platform to handle 10,000 monthly AI-heavy tasks comes down to a simple mathematical and architectural problem: Do you pay per individual execution step, per flat operational consumption block, or for modular data orchestration where you BYO (Bring Your Own) AI model API keys? 
@@ -35,7 +35,7 @@ A 10,000-run workflow scenario is useful for planning, but it does not produce a
 
 A 10,000-run workflow is not necessarily 10,000 billable units on any platform. The real total depends on the exact modules, branches, retries, data volume, AI model and plan. Treat current pricing pages as the source of truth and recalculate before purchasing.
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy · local source copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/insight-poster.png" alt="Three key takeaways from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Verified Facts vs. Editorial Judgement
 
@@ -109,7 +109,7 @@ If none of these three platforms fit your exact operational parameters, consider
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy · local source copy</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/gumloop-vs-make-vs-zapier-10000-ai-tasks/workflow-poster.png" alt="Four real steps from Gumloop vs Make.com vs Zapier: Real Monthly Cost for 10,000 AI Tasks" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Frequently Asked Questions
 

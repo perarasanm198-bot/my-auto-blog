@@ -5,15 +5,15 @@ pubDate: 2027-01-02
 category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/lindy-ai-review-2027/cover-poster.png"
-coverAlt: "Sunlit editorial poster for Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy."
+coverAlt: "Warm editorial process strip showing four steps for Inside Lindy AI."
+coverCaption: "Original TechFind360 editorial graphic."
 proofImage: "/images/generated/lindy-ai-review-2027/insight-poster.png"
 insightImage: "/images/generated/lindy-ai-review-2027/insight-poster.png"
 workflowImage: "/images/generated/lindy-ai-review-2027/workflow-poster.png"
 pinterestImage: "/images/generated/lindy-ai-review-2027/pinterest-poster.png"
-photoCredit: "Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=114935704"
-photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+photoCredit: "Original TechFind360 editorial graphic"
+photoCreditUrl: ""
+photoLicenseUrl: ""
 visualCount: 4
 ---
 
@@ -36,7 +36,7 @@ This guide evaluates whether Lindy’s entry-level plan is worth the investment,
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Understanding Lindy: Pricing, Credits, and Capabilities
 
@@ -125,7 +125,7 @@ For further reading on how automation tools compare when scaling up complex work
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
 
 ## Frequently Asked Questions
 
