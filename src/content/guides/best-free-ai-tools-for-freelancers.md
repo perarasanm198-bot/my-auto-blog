@@ -15,11 +15,6 @@ Freelancers do not need a dozen AI subscriptions to work faster. A small set of 
 
 The most useful way to choose is by task, not by hype. Start with the bottleneck that costs you the most time, test one tool against a real but non-sensitive example, and keep it only if the result is genuinely better.
 
-
-![A calm editorial workspace for evaluating practical AI tools for freelance work](/images/editorial/hero-workspace.svg)
-
-*Choose tools by the work they help you finish, not by launch-day hype.*
-
 ## Quick answer: build a small toolkit
 
 | Your task | Tool category to try | What to check before relying on it |
