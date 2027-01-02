@@ -83,4 +83,4 @@ jobs:
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           SITE_URL: https://techfind360.pages.dev
-        run: node scripts/syndicate-devto.mjs
+        run: node scripts/syndicate-devto.mjs --slug firecrawl-local-vs-firecrawl-blood-ai-agents
