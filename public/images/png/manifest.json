@@ -1,0 +1,92 @@
+{
+  "assets": [
+    {
+      "source": "/images/diagrams/ai-automation-basics-flow.svg",
+      "output": "/images/png/diagrams/ai-automation-basics-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 74639,
+      "sha256": "4dab575ff687072b26c0ded0d2b8801b75012ed866bd9d385a1afdcb696a1364"
+    },
+    {
+      "source": "/images/diagrams/best-free-ai-tools-for-freelancers-flow.svg",
+      "output": "/images/png/diagrams/best-free-ai-tools-for-freelancers-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 74404,
+      "sha256": "a1442fc7500c48532f4b41cba2cc4915e8c54c3d7c5f949df8251a889c3db256"
+    },
+    {
+      "source": "/images/diagrams/best-relay-app-alternatives-2027-flow.svg",
+      "output": "/images/png/diagrams/best-relay-app-alternatives-2027-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 99402,
+      "sha256": "4d5ebc1131954c3bef0fe81fbd6e25c87befddabb0f0b37b410a65bc14c8e5d3"
+    },
+    {
+      "source": "/images/diagrams/n8n-vs-make-vs-zapier-ai-automation-flow.svg",
+      "output": "/images/png/diagrams/n8n-vs-make-vs-zapier-ai-automation-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 74389,
+      "sha256": "112f3f0a46208c195e8e4731983c66271ec758971561cb149461fa56d01fc515"
+    },
+    {
+      "source": "/images/editorial/comparison-desk.svg",
+      "output": "/images/png/editorial/comparison-desk.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 109225,
+      "sha256": "0685492b617305d4875b0ee15a31024d8774b4614d04cfde64639084739f6ac2"
+    },
+    {
+      "source": "/images/editorial/hero-comparison.svg",
+      "output": "/images/png/editorial/hero-comparison.png",
+      "width": 1200,
+      "height": 675,
+      "bytes": 88911,
+      "sha256": "daefa1a6f93cce652a69fcd4f6ecfed65ff9013cfe3453ab89e0a918e36cf218"
+    },
+    {
+      "source": "/images/editorial/hero-overview.svg",
+      "output": "/images/png/editorial/hero-overview.png",
+      "width": 1200,
+      "height": 675,
+      "bytes": 55282,
+      "sha256": "dd47381212081426da70944ad60f3a1d5b80b851a541575faf84a4d6c9b02df0"
+    },
+    {
+      "source": "/images/editorial/hero-workspace.svg",
+      "output": "/images/png/editorial/hero-workspace.png",
+      "width": 1200,
+      "height": 675,
+      "bytes": 68011,
+      "sha256": "f6b16267bce2f8a8d254164bbb7fd32ac6296144f6e5a63dd0f43a18cb7a91b2"
+    },
+    {
+      "source": "/images/editorial/pricing-proof.svg",
+      "output": "/images/png/editorial/pricing-proof.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 103749,
+      "sha256": "73206e87a640c3c3d0382bb1fd03843388d806f4769588561b94348decee9723"
+    },
+    {
+      "source": "/images/editorial/reader-workspace.svg",
+      "output": "/images/png/editorial/reader-workspace.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 101786,
+      "sha256": "6bff725013c3a96d2f08d8a797612658e9035e9bb80a24fc0a7f9306622aa2b9"
+    },
+    {
+      "source": "/images/editorial/workflow-review.svg",
+      "output": "/images/png/editorial/workflow-review.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 99235,
+      "sha256": "5d71261cdea12d9d09f3fefd2fabee72ea0ccc9b18e26d0c6243e9f289bd0029"
+    }
+  ]
+}
