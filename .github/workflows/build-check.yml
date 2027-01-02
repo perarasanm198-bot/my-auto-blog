@@ -69,7 +69,7 @@ jobs:
             echo "All generated posters and social packs are already committed."
             exit 0
           fi
-          git commit -m "assets: backfill topic-matched editorial posters [skip ci]"
+          git commit -m "assets: backfill topic-matched editorial posters"
           for attempt in 1 2 3; do
             echo "Syncing with origin/main (attempt $attempt/3)..."
             git fetch origin main
