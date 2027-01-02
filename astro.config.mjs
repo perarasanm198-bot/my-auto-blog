@@ -11,7 +11,7 @@ function affiliateRel() {
       if (!node || !Array.isArray(node.children)) return;
       for (const child of node.children) {
         if (child.type === 'element' && child.tagName === 'a' && approved.has(String(child.properties?.href || ''))) {
-          const prior = Array.isArray(child.properties.rel) ? child.properties.rel : String(child.properties.rel || '').split(/\\s+/).filter(Boolean);
+          const prior = Array.isArray(child.properties.rel) ? child.properties.rel : String(child.properties.rel || '').split(/\s+/).filter(Boolean);
           child.properties.rel = [...new Set([...prior, 'sponsored', 'noopener', 'noreferrer'])];
         }
         visit(child);
