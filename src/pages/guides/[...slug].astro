@@ -84,7 +84,6 @@ const jsonLd = {
     {cover && <figure class="editorial-figure hero-figure"><img class="guide-cover" src={cover} alt={coverAlt} width="1200" height="675" fetchpriority="high" />{post.data.coverCaption && !String(post.data.coverCaption).includes("Original TechFind360 editorial graphic") && <figcaption>{post.data.coverCaption}</figcaption>}</figure>}
     <p class="disclosure">Disclosure: Some links may be affiliate links. See our <a href="/disclosure/">disclosure policy</a>.</p>
     <div class="prose" data-pagefind-body>
-      <h2>At a glance</h2>
       <details class="toc" open data-toc>
         <summary>In this guide</summary>
         <ul>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={'#' + heading.slug} data-toc-link={heading.slug}>{heading.text}</a></li>)}</ul>
