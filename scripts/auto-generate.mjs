@@ -154,10 +154,10 @@ for (let attempt = 0; attempt < 3; attempt++) {
 if (!response) throw lastError || new Error('Article generation failed.');
 response = response.replace(/^\`\`\`(?:markdown)?\s*/i, '').replace(/\s*\`\`\`$/, '').trim();
 response = response.replace(/^\s*#\s+[^\n]+\s*(?:\r?\n)+/, '').trim();
-response = response.replace(/\\bBLUF:\\s*/gi, 'Quick answer: ')
-  .replace(/Verified Facts & Editorial Judgement/gi, 'What we checked & our take')
-  .replace(/Editorial note:\\s*/gi, '')
-  .replace(/\\s+—\\s+/g, '. ');
+response = response.split('BLUF:').join('Quick answer: ')
+  .split('Verified Facts & Editorial Judgement').join('What we checked & our take')
+  .split('Editorial note: ').join('')
+  .split(' — ').join('. ');
 try {
   const editorPrompt = `Act as a careful human magazine editor. Polish this draft for clarity, rhythm and warmth. Keep all factual claims, numbers, caveats, citations, URLs, Markdown links, headings, tables and code unchanged in meaning. Do not add facts, benchmarks, prices, quotes or sources. Prefer short, punchy paragraphs, concrete wording and natural contractions. Remove AI clichés (delve, landscape, game-changer, comprehensive guide, in today's fast-paced world), repetitive transitions and em-dash overuse. Keep the existing structure and return only the revised Markdown.\\n\\nDRAFT:\\n` + response;
   const polished = await gemini([{ role: 'user', parts: [{ text: editorPrompt }] }], { temperature: 0.35, maxOutputTokens: 6500 });
