@@ -29,16 +29,16 @@ jobs:
           done
       - name: Verify source image paths and PNG files
         run: node scripts/check-images.mjs
-      - name: Check images and local links
-        run: |
-          npm run check:images
-          npm run check:links:local
+      - name: Check image assets
+        run: npm run check:images
       - name: Build static site
         run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
+      - name: Check local links against built routes
+        run: npm run check:links:local
       - name: Validate rich-image RSS XML
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('dist/rss-social.xml'); print('dist/rss-social.xml is valid XML')"
       - name: Verify built routes, metadata and internal links
