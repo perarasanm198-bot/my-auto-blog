@@ -35,6 +35,22 @@ jobs:
         run: npm run check:links:local
         env:
           SITE_URL: https://techfind360.pages.dev
+      - name: Verify published feeds and sitemap shard
+        run: |
+          python - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          slug = "firecrawl-local-vs-firecrawl-blood-ai-agents"
+          for name in ("rss.xml", "rss-social.xml", "sitemap-0.xml"):
+              path = pathlib.Path("dist") / name
+              if not path.is_file():
+                  raise SystemExit(f"Missing dist/{name}")
+              ET.parse(path)
+              text = path.read_text(encoding="utf-8")
+              if slug not in text:
+                  raise SystemExit(f"{name} does not include the new guide URL")
+              print(f"dist/{name}: valid XML and includes {slug}")
+          PY
       - name: Commit posters and generated article metadata
         run: |
           git config user.name "github-actions[bot]"
