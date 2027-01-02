@@ -51,4 +51,24 @@ jobs:
             exit 0
           fi
           git commit -m "chore: regenerate editorial posters with satori"
-          git push origin HEAD:main
+
+          # Rebase onto the latest main before pushing, and retry if another
+          # workflow or contributor updates main between fetch and push.
+          for attempt in 1 2 3 4 5; do
+            echo "Syncing with origin/main (attempt $attempt/5)..."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::error::Rebase failed; refusing to push a potentially conflicting poster update."
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Poster updates pushed successfully."
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error::Push failed after 5 attempts."
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
