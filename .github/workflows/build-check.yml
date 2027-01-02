@@ -37,6 +37,8 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      - name: Validate rich-image RSS XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('dist/rss-social.xml'); print('dist/rss-social.xml is valid XML')"
       - name: Verify built routes, metadata and internal links
         run: npm run verify:release
 
