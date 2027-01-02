@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import config from '../data/site-config.json';
+---
+<Base title="Contact TechFind360" description="Contact the TechFind360 editorial team with corrections, feedback and business enquiries.">
+  <div class="wrap"><article class="article">
+    <div class="eyebrow">Contact</div>
+    <h1>Talk to the editorial team.</h1>
+    <div class="prose">
+      <p>We welcome factual corrections, suggestions for future guides and feedback about the usefulness of our coverage.</p>
+      <h2>Corrections and feedback</h2>
+      <p>Please include the article URL, the specific statement you are referring to, and a reliable source where possible. We review corrections before changing published content.</p>
+      {config.email ? <p>Email: <a href={`mailto:${config.email}`}>{config.email}</a></p> : <p>Our public editorial email address is being prepared. We will publish it here once it is active.</p>}
+      <h2>Commercial enquiries</h2>
+      <p>Affiliate and partnership enquiries are considered separately from editorial decisions. Paid relationships do not guarantee coverage or a positive recommendation.</p>
+    </div>
+  </article></div>
+</Base>
