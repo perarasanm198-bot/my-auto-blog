@@ -358,7 +358,8 @@ const COVER_STYLES = {
   'lindy-ai-review-2027': 'D',
   'what-are-mcp-servers-guide-free-setups': 'B',
   'ai-automation-basics': 'D',
-  'n8n-vs-make-vs-zapier-ai-automation': 'A'
+  'n8n-vs-make-vs-zapier-ai-automation': 'A',
+  'firecrawl-local-vs-firecrawl-blood-ai-agents': 'A'
 };
 const SHORT_HEADLINES = {
   'ai-agent-security-checklist-before-granting-access': 'Secure AI Agents',
@@ -368,7 +369,8 @@ const SHORT_HEADLINES = {
   'lindy-ai-review-2027': 'Inside Lindy AI',
   'what-are-mcp-servers-guide-free-setups': 'MCP Servers, Explained',
   'ai-automation-basics': 'AI Automation Basics',
-  'n8n-vs-make-vs-zapier-ai-automation': 'Automation Tools Compared'
+  'n8n-vs-make-vs-zapier-ai-agents': 'Automation Tools Compared',
+  'firecrawl-local-vs-firecrawl-blood-ai-agents': 'Firecrawl Local vs Blood'
 };
 const headlineFor = (slug, title) => SHORT_HEADLINES[slug] || cleanText(title, 52).split(/\s+/).slice(0, 6).join(' ');
 const styleFor = (slug) => COVER_STYLES[slug] || (/[vV]s|comparison/i.test(slug) ? 'A' : /security|mcp|server/i.test(slug) ? 'B' : /review|workflow|automation/i.test(slug) ? 'D' : 'C');
@@ -511,7 +513,7 @@ function workflowSvg(title,steps,category) {
   const short=steps.slice(0,4).map((step)=>cleanText(step,54));
   const cards=short.map((step,i)=>node('div',{display:'flex',flexDirection:'column',alignItems:'flex-start',width:240,height:230,padding:22,borderRadius:20,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:18},[
     node('div',{display:'flex',alignItems:'center',justifyContent:'center',width:48,height:48,borderRadius:24,backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],fontSize:20,fontWeight:800,color:'#18181B'},String(i+1)),
-    node('div',{fontSize:20,fontWeight:700,lineHeight:1.25,color:'#27272A'},step)
+    node('div',{fontSize:18,fontWeight:700,lineHeight:1.25,color:'#27272A'},wrapWords(step,18,4).join('\n'))
   ]));
   return posterRoot(1200,900,'#F6F3EC',[
     brandMark(false),
@@ -626,15 +628,15 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
   try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
-  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);
+  const takeaways=extractTakeaways(markdown,guideTitle),steps=extractWorkflowSteps(markdown);\n  const posterTitle=headlineFor(slug,guideTitle);
   const coverImage='/images/generated/'+slug+'/cover-poster.png';
   const insightImage='/images/generated/'+slug+'/insight-poster.png';
   const workflowImage='/images/generated/'+slug+'/workflow-poster.png';
   const pinterestImage='/images/generated/'+slug+'/pinterest-poster.png';
   await Promise.all([
     renderPoster(coverSvg(slug,guideTitle,category,{ tools }),path.join(folder,'cover-poster.png'),1200,675),
-    renderPoster(insightSvg(guideTitle,takeaways,category),path.join(folder,'insight-poster.png'),1200,900),
-    renderPoster(workflowSvg(guideTitle,steps,category),path.join(folder,'workflow-poster.png'),1200,900),
+    renderPoster(insightSvg(posterTitle,takeaways,category),path.join(folder,'insight-poster.png'),1200,900),
+    renderPoster(workflowSvg(posterTitle,steps,category),path.join(folder,'workflow-poster.png'),1200,900),
     renderPoster(pinterestSvg(slug,guideTitle,category,takeaways),path.join(folder,'pinterest-poster.png'),1000,1500)
   ]);
   const coverAlt=styleFor(slug)==='A'?'Minimal white comparison card showing '+headlineFor(slug,guideTitle)+'.':
