@@ -652,7 +652,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
     if(sourceInfo) await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   }
   if(!sourceInfo) sourceInfo={provider:'Satori editorial poster',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:''};
-  await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\\n');
+  await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   const photoInfo=sourceInfo.provider!=='Satori editorial poster'?sourceInfo:null;
   if(photoInfo) await fs.copyFile(photoPath,path.join(sourceDir,'source.jpg'));
   const takeaways=extractTakeaways(markdown,guideTitle);
