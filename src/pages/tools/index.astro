@@ -119,7 +119,7 @@ const description = 'Estimate n8n, Make and Zapier usage, compare workflow billi
         const key = c.value;
         if (key === 'filesystem') config.mcpServers.filesystem = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', path] };
         if (key === 'sqlite') config.mcpServers.sqlite = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-sqlite', path + '/techfind360.sqlite'] };
-        if (key === 'fetch') config.mcpServers.fetch = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-fetch'] };
+        if (key === 'fetch') config.mcpServers.fetch = { command: 'uvx', args: ['mcp-server-fetch'] };
         if (key === 'git') config.mcpServers.git = { command: 'npx', args: ['-y', '@modelcontextprotocol/server-git', path] };
       });
       $('#mcp-json').textContent = JSON.stringify(config, null, 2);
