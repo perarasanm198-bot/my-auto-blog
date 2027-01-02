@@ -318,7 +318,7 @@ async function choosePhoto(root, slug, title, description, destination) {
 }
 
 function node(type, style, children = []) {
-  return { type, props: { style, children } };
+  return { type, props: { style: Array.isArray(children) ? { display: 'flex', ...style } : style, children } };
 }
 const textStyle = { fontFamily: 'Plus Jakarta Sans', color: '#F8FAF4' };
 function badgeNode(category) {
