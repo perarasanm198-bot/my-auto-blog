@@ -5,14 +5,14 @@ pubDate: 2027-01-01
 category: "Automation"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/ai-automation-basics/cover-poster.png"
-coverAlt: "Warm editorial process strip showing four steps for AI Automation Basics."
-coverCaption: "Original TechFind360 editorial graphic."
+coverAlt: "High-contrast magazine cover about AI Automation Basics."
+coverCaption: ""
 proofImage: "/images/generated/ai-automation-basics/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/ai-automation-basics/insight-poster.png"
 workflowImage: "/images/generated/ai-automation-basics/workflow-poster.png"
 pinterestImage: "/images/generated/ai-automation-basics/pinterest-poster.png"
-photoCredit: "Original TechFind360 editorial graphic"
+photoCredit: ""
 photoCreditUrl: ""
 photoLicenseUrl: ""
 ---
@@ -25,7 +25,7 @@ Write down one process that happens repeatedly: sorting enquiries, preparing a f
 
 Avoid automating a process that changes every time, has unclear ownership or makes high-impact decisions without review.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/insight-poster.png" alt="Three key takeaways from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/insight-poster.png" alt="Three key takeaways from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
 
 ## Map the workflow
 
@@ -65,7 +65,7 @@ Use AI for classification, summarisation or drafting when the input is messy or 
 
 Pick one low-risk task, run the manual and automated process side by side, and compare the results over a representative sample. Use synthetic or non-sensitive records at first. Keep the workflow only if the measured benefit exceeds setup, review and maintenance costs. Write down the owner, failure alert and manual fallback before relying on it.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/workflow-poster.png" alt="Four real steps from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/workflow-poster.png" alt="Four real steps from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
 
 ## Frequently asked questions
 

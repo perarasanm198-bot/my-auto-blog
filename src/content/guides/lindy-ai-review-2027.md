@@ -5,13 +5,13 @@ pubDate: 2027-01-02
 category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/lindy-ai-review-2027/cover-poster.png"
-coverAlt: "Warm editorial process strip showing four steps for Inside Lindy AI."
-coverCaption: "Original TechFind360 editorial graphic."
+coverAlt: "High-contrast magazine cover about Inside Lindy AI."
+coverCaption: ""
 proofImage: "/images/generated/lindy-ai-review-2027/insight-poster.png"
 insightImage: "/images/generated/lindy-ai-review-2027/insight-poster.png"
 workflowImage: "/images/generated/lindy-ai-review-2027/workflow-poster.png"
 pinterestImage: "/images/generated/lindy-ai-review-2027/pinterest-poster.png"
-photoCredit: "Original TechFind360 editorial graphic"
+photoCredit: ""
 photoCreditUrl: ""
 photoLicenseUrl: ""
 visualCount: 4
@@ -36,7 +36,7 @@ This guide evaluates whether Lindy’s entry-level plan is worth the investment,
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/insight-poster.png" alt="Three key takeaways from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
 
 ## Understanding Lindy: Pricing, Credits, and Capabilities
 
@@ -125,7 +125,7 @@ For further reading on how automation tools compare when scaling up complex work
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/lindy-ai-review-2027/workflow-poster.png" alt="Four real steps from Lindy AI Review (2027): Is $49.99/Month Worth It Compared With n8n?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
 
 ## Frequently Asked Questions
 

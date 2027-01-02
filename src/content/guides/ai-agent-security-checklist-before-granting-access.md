@@ -5,14 +5,14 @@ pubDate: 2027-01-02
 category: "AI Guides"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/ai-agent-security-checklist-before-granting-access/cover-poster.png"
-coverAlt: "Dark geometric node mosaic representing Secure AI Agents."
-coverCaption: "Original TechFind360 editorial graphic."
+coverAlt: "High-contrast magazine cover about Secure AI Agents."
+coverCaption: ""
 proofImage: "/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png"
 insightImage: "/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png"
 workflowImage: "/images/generated/ai-agent-security-checklist-before-granting-access/workflow-poster.png"
 pinterestImage: "/images/generated/ai-agent-security-checklist-before-granting-access/pinterest-poster.png"
 visualCount: 4
-photoCredit: "Original TechFind360 editorial graphic"
+photoCredit: ""
 photoCreditUrl: ""
 photoLicenseUrl: ""
 ---
@@ -103,7 +103,7 @@ Permissions that were reasonable for a summarization agent may be unsafe after s
 
 Use a lightweight review schedule and remove permissions that are no longer needed. Security is a lifecycle task, not a one-time checkbox.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png" alt="Three key takeaways from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/insight-poster.png" alt="Three key takeaways from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: .</figcaption></figure>
 
 ## A practical four-step rollout for a small team
 
@@ -130,7 +130,7 @@ Ask these questions and do not launch until the important gaps have owners:
 
 If you cannot answer who owns the agent, what it can change or how to revoke its access, keep it in a sandbox.
 
-<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/workflow-poster.png" alt="Four real steps from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: Original TechFind360 editorial graphic.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-agent-security-checklist-before-granting-access/workflow-poster.png" alt="Four real steps from AI Agent Security Checklist: 12 Controls Before Giving an Agent Access" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: .</figcaption></figure>
 
 ## Frequently asked questions
 
