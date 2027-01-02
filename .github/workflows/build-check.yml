@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,20 +24,6 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
-      - name: Generate or verify topic-matched editorial posters for every guide
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-        run: npm run generate:visuals -- --all
-      - name: Export every public SVG as a crisp PNG
-        run: npm run export:pngs
-      - name: Refresh existing social exports without AI calls
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: npm run refresh:social-assets
       - name: Verify source image paths and PNG files
         run: node scripts/check-images.mjs
       - name: Build static site
@@ -50,47 +36,3 @@ jobs:
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('dist/rss-social.xml'); print('dist/rss-social.xml is valid XML')"
       - name: Verify built routes, metadata and internal links
         run: npm run verify:release
-
-      - name: Refresh existing Dev.to articles with the new cover and inline posters
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        run: node scripts/syndicate-devto.mjs --force
-
-      - name: Commit generated posters, guide references and refreshed social packs
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/guides public/images/generated assets/generated-photos social-export src/data/distribution-log.json
-          if git diff --cached --quiet; then
-            echo "All generated posters and social packs are already committed."
-            exit 0
-          fi
-          git commit -m "assets: backfill topic-matched editorial posters"
-          for attempt in 1 2 3; do
-            echo "Syncing with origin/main (attempt $attempt/3)..."
-            git fetch origin main
-            if ! git rebase origin/main; then
-              if [ "$(git diff --name-only --diff-filter=U)" = "src/data/distribution-log.json" ]; then
-                echo "Merging concurrent per-platform distribution log updates."
-                git show origin/main:src/data/distribution-log.json > /tmp/distribution-main.json
-                git show REBASE_HEAD:src/data/distribution-log.json > /tmp/distribution-replayed.json
-                node scripts/merge-distribution-log.mjs /tmp/distribution-main.json /tmp/distribution-replayed.json src/data/distribution-log.json
-                git add src/data/distribution-log.json
-                GIT_EDITOR=true git rebase --continue
-              else
-                git rebase --abort
-                echo "::error::Unexpected rebase conflict; refusing a force push."
-                exit 1
-              fi
-            fi
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "::warning::Push raced with another workflow; retrying after fetch/rebase."
-          done
-          echo "::error::Push failed after 3 fetch/rebase attempts."
-          exit 1
