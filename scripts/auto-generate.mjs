@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { generateArticleVisuals } from './generate-visuals.mjs';
 import { generateSocialPack } from './social-pack.mjs';
+import Parser from 'rss-parser';
 
 const root = process.cwd();
 const queuePath = path.join(root, 'src/data/topic-queue.json');
@@ -43,11 +44,47 @@ function parseJson(text) {
   return JSON.parse(start >= 0 && end > start ? clean.slice(start, end + 1) : clean);
 }
 
+async function collectOfficialRssHints() {
+  const feedConfigPath = path.join(root, 'src/data/trend-feeds.json');
+  let feeds = [];
+  try { feeds = JSON.parse(await fs.readFile(feedConfigPath, 'utf8')).feeds || []; }
+  catch (error) { console.warn('RSS trend configuration unavailable:', error.message); return []; }
+  const parser = new Parser({
+    timeout: 10000,
+    headers: { 'User-Agent': 'TechFind360 Editorial Research/1.0 (+https://techfind360.pages.dev/contact/)' }
+  });
+  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const results = await Promise.allSettled(feeds.filter(feed => feed.enabled !== false).map(async feed => {
+    const parsed = await parser.parseURL(feed.url);
+    return (parsed.items || []).map(item => ({
+      publisher: feed.name,
+      title: String(item.title || '').replace(/\s+/g, ' ').trim().slice(0, 220),
+      url: item.link || item.guid || '',
+      publishedAt: item.isoDate || item.pubDate || '',
+      summary: String(item.contentSnippet || item.summary || item.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 320)
+    })).filter(item => {
+      const timestamp = Date.parse(item.publishedAt);
+      return item.title && /^https:\/\//i.test(item.url) && (!Number.isFinite(timestamp) || timestamp >= cutoff) &&
+        /\b(ai|agent|automation|workflow|mcp|model|developer|api|copilot|llm|n8n|zapier|integration|open.source)\b/i.test(item.title + ' ' + item.summary);
+    });
+  }));
+  const hints = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
+  for (const result of results) if (result.status === 'rejected') console.warn('An official RSS feed was skipped:', result.reason?.message || result.reason);
+  const unique = new Map();
+  for (const item of hints.sort((left, right) => Date.parse(right.publishedAt || 0) - Date.parse(left.publishedAt || 0))) {
+    if (!unique.has(item.url)) unique.set(item.url, item);
+  }
+  const output = [...unique.values()].slice(0, 18);
+  console.log('Collected ' + output.length + ' recent official RSS trend hints.');
+  return output;
+}
+
 let topic = queue.find(item => item.status === 'queued' && !existing.has(String(item.slug).toLowerCase()));
 if (!topic) {
   console.log('No queued topic remains; discovering a fresh AI topic with Google Search grounding.');
   const known = queue.map(item => ({ slug: item.slug, title: item.titleIdea, keyword: item.keyword }));
-  const prompt = `Research current AI tools and workflow automation developments using Google Search. Propose exactly ONE genuinely useful, timely editorial topic for TechFind360, preferably a practical tool comparison or automation workflow. It must not duplicate these existing guide slugs or queued/published topics: ${JSON.stringify([...existing])}; known queue: ${JSON.stringify(known)}. Return only JSON: {"titleIdea":"...","keyword":"...","intent":"comparison|tutorial|best-for|explainer|troubleshooting","category":"AI Tools|Automation|Comparisons|AI Guides","monetizationAngle":"...","slug":"lowercase-hyphenated-slug"}. Use a factual, specific topic; no speculative product announcements or invented capabilities.`;
+  const rssHints = await collectOfficialRssHints();
+  const prompt = `Research current AI tools and workflow automation developments using Google Search. Use these recent official publisher RSS headlines as topic-discovery hints, not as independently verified claims: ${JSON.stringify(rssHints)}. Open and verify any source you rely on; do not copy headlines as article claims. Prefer a useful tutorial, comparison or implementation guide based on a real product/documentation change. Propose exactly ONE genuinely useful, timely editorial topic for TechFind360, preferably a practical tool comparison or automation workflow. It must not duplicate these existing guide slugs or queued/published topics: ${JSON.stringify([...existing])}; known queue: ${JSON.stringify(known)}. Return only JSON: {"titleIdea":"...","keyword":"...","intent":"comparison|tutorial|best-for|explainer|troubleshooting","category":"AI Tools|Automation|Comparisons|AI Guides","monetizationAngle":"...","slug":"lowercase-hyphenated-slug"}. Use a factual, specific topic; no speculative product announcements or invented capabilities.`;
   let discovered;
   for (let attempt = 0; attempt < 3; attempt++) {
     const raw = await gemini([{ role: 'user', parts: [{ text: prompt }] }], { temperature: 0.45, responseMimeType: 'application/json', maxOutputTokens: 1200 }, [{ google_search: {} }]);

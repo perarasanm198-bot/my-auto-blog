@@ -1,0 +1,36 @@
+name: Scheduled broken-link audit
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: techfind360-link-audit
+  cancel-in-progress: true
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build site for local asset validation
+        run: npm run build
+        env:
+          SITE_URL: \${{ vars.SITE_URL }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: \${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GSC_VERIFICATION: \${{ vars.GSC_VERIFICATION }}
+      - name: Fail only on broken internal links and local assets
+        run: npm run check:links:local
+        env:
+          SITE_URL: \${{ vars.SITE_URL }}
+      - name: Check external citations and report without blocking deployments
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --max-concurrency 8 --max-retries 2 --timeout 20 --accept 200,206,429 './src/content/guides/**/*.md' './dist/**/*.html'
+          fail: false
+          jobSummary: true
