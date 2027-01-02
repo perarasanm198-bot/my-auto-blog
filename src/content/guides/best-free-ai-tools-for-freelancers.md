@@ -4,11 +4,17 @@ description: "A practical guide to choosing free AI tools for writing, research,
 pubDate: 2027-01-02
 category: "AI Tools"
 author: "TechFind360 Editorial"
-coverImage: "/images/editorial/hero-workspace.svg"
-coverAlt: "A calm editorial workspace for evaluating practical AI tools for freelance work"
-coverCaption: "Choose tools by the work they help you finish, not by launch-day hype."
-proofImage: "/images/editorial/pricing-proof.svg"
-visualCount: 3
+coverImage: "/images/generated/best-free-ai-tools-for-freelancers/cover-poster.png"
+coverAlt: "Sunlit editorial poster for The Best Free AI Tools for Freelancers: What Is Actually Useful?"
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Top Down Tech · CC0 1.0 · Openverse."
+proofImage: "/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png"
+visualCount: 4
+insightImage: "/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png"
+workflowImage: "/images/generated/best-free-ai-tools-for-freelancers/workflow-poster.png"
+pinterestImage: "/images/generated/best-free-ai-tools-for-freelancers/pinterest-poster.png"
+photoCredit: "Photo by Top Down Tech · CC0 1.0 · Openverse"
+photoCreditUrl: "https://stocksnap.io/photo/top-workspace-MY9TVNEESX"
+photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Freelancers do not need a dozen AI subscriptions to work faster. A small set of tools can help with first drafts, research, visual assets and repetitive admin—but only when the free plan fits the job and the output is checked before it reaches a client.
@@ -27,7 +33,7 @@ The most useful way to choose is by task, not by hype. Start with the bottleneck
 
 Free-plan features change frequently. Treat the table as a shortlist of categories to evaluate, not a promise that a particular feature is currently unlimited or free.
 
-<figure class="editorial-figure"><img src="/images/editorial/pricing-proof.svg" alt="A side-by-side plan verification workspace for checking AI tool pricing and free-tier limits" width="1200" height="900" loading="lazy" /><figcaption>Check current usage caps, exports, privacy terms and commercial rights.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png" alt="Three key takeaways from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://stocksnap.io/photo/top-workspace-MY9TVNEESX" rel="nofollow noopener noreferrer">Photo by Top Down Tech · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## 1. Writing and brainstorming assistants
 
@@ -108,7 +114,7 @@ Never paste passwords, API keys, private customer records or confidential client
 
 AI-generated output also needs human review. Check originality, factual accuracy, calculations, image rights and whether the final result follows the client's instructions. You remain responsible for the work you deliver.
 
-<figure class="editorial-figure"><img src="/images/diagrams/best-free-ai-tools-for-freelancers-flow.svg" alt="Four-step workflow diagram for Define the real task, Check free-plan limits, Test with real examples, Keep the useful tool" width="1200" height="900" loading="lazy" /><figcaption>Define the real task · Check free-plan limits · Test with real examples · Keep the useful tool.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/workflow-poster.png" alt="Four real steps from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://stocksnap.io/photo/top-workspace-MY9TVNEESX" rel="nofollow noopener noreferrer">Photo by Top Down Tech · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently asked questions
 

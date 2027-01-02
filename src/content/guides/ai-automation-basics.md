@@ -4,12 +4,19 @@ description: "A practical starting point for choosing a repeatable business task
 pubDate: 2027-01-01
 category: "Automation"
 author: "TechFind360 Editorial"
-coverImage: "/images/editorial/hero-workspace.svg"
-coverAlt: "A clean editorial workspace for planning a small business AI automation workflow"
-coverCaption: "Start with one repeatable task and make the outcome measurable."
-proofImage: "/images/editorial/workflow-review.svg"
-visualCount: 3
+coverImage: "/images/generated/ai-automation-basics/cover-poster.png"
+coverAlt: "Sunlit editorial poster for AI Automation for Small Businesses: Start With One Reliable Workflow"
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Clemenspool · CC0 1.0 · Openverse."
+proofImage: "/images/generated/ai-automation-basics/insight-poster.png"
+visualCount: 4
+insightImage: "/images/generated/ai-automation-basics/insight-poster.png"
+workflowImage: "/images/generated/ai-automation-basics/workflow-poster.png"
+pinterestImage: "/images/generated/ai-automation-basics/pinterest-poster.png"
+photoCredit: "Photo by Clemenspool · CC0 1.0 · Openverse"
+photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=132339799"
+photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en/"
 ---
+
 AI automation is most useful when it removes repetitive work without hiding important decisions. The best first project is usually not a fully autonomous agent. It is a small workflow with clear inputs, a predictable output and a human review step.
 
 ## Start with a task, not a tool
@@ -18,7 +25,7 @@ Write down one process that happens repeatedly: sorting enquiries, preparing a f
 
 Avoid automating a process that changes every time, has unclear ownership or makes high-impact decisions without review.
 
-<figure class="editorial-figure"><img src="/images/editorial/workflow-review.svg" alt="A workflow review desk showing an automation process with a human verification step" width="1200" height="900" loading="lazy" /><figcaption>Keep the workflow observable, with a clear review and recovery path.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/insight-poster.png" alt="Three key takeaways from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Map the workflow
 
@@ -46,7 +53,7 @@ Use AI for classification, summarisation or drafting when the input is messy. Ke
 
 Pick one low-risk task, run the manual and automated process side by side for a week, and compare the results. Keep the workflow only if the measured benefit exceeds setup, review and maintenance costs.
 
-<figure class="editorial-figure"><img src="/images/diagrams/ai-automation-basics-flow.svg" alt="Four-step workflow diagram for Choose one task, Map inputs and review, Connect the tools, Measure the result" width="1200" height="900" loading="lazy" /><figcaption>Choose one task · Map inputs and review · Connect the tools · Measure the result.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/ai-automation-basics/workflow-poster.png" alt="Four real steps from AI Automation for Small Businesses: Start With One Reliable Workflow" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=132339799" rel="nofollow noopener noreferrer">Photo by Clemenspool · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently asked questions
 
