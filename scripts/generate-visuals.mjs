@@ -172,25 +172,55 @@ async function unsplashPhoto(query, destination) {
   return { provider: 'Unsplash', license: 'Unsplash License', creator, sourceUrl: photo.links?.html || 'https://unsplash.com/', credit: 'Photo by ' + creator + ' via Unsplash' };
 }
 async function openversePhoto(query, destination) {
-  const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) + '&license_type=commercial&aspect_ratio=wide&page_size=20';
-  const data = await jsonRequest(url, { headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' } });
-  const allowed = new Set(['cc0', 'pdm', 'by', 'by-sa']);
-  const results = (data.results || []).filter((item) => item.url && allowed.has(String(item.license || '').toLowerCase()) &&
-    (!item.width || item.width >= 800) && (!item.height || item.height >= 350));
-  if (!results.length) throw new Error('Openverse returned no suitable commercially licensed landscape photo.');
+  const words = String(query || '').split(/\s+/).filter(Boolean);
+  const searchTerms = [...new Set([
+    query,
+    words.slice(0, 3).join(' '),
+    words.slice(0, 2).join(' ') + ' workspace',
+    'technology workspace laptop',
+    'modern sunlit office computer'
+  ].map((term) => term.trim()).filter(Boolean))];
+  const allowed = new Set(['cc0', 'pdm', 'by', 'by-sa', 'sampling+']);
   let lastError;
-  for (const photo of results.slice(0, 5)) {
+  let rejected = [];
+  for (const term of searchTerms) {
+    const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(term) +
+      '&license_type=commercial&aspect_ratio=wide&page_size=20';
+    let data;
     try {
-      await downloadImage(photo.url, destination);
-      const creator = photo.creator || 'Openverse contributor';
-      const landing = photo.foreign_landing_url || photo.detail_url || 'https://openverse.org/';
-      const license = String(photo.license || '').toUpperCase() + (photo.license_version ? ' ' + photo.license_version : '');
-      return { provider: 'Openverse', license, creator, sourceUrl: landing,
-        licenseUrl: photo.license_url || ('https://creativecommons.org/licenses/' + String(photo.license).toLowerCase() + '/' + (photo.license_version || '4.0') + '/'),
-        credit: 'Photo by ' + creator + ' · ' + license + ' · Openverse' };
-    } catch (error) { lastError = error; }
+      data = await jsonRequest(url, {
+        headers: { 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)' }
+      });
+    } catch (error) { lastError = error; continue; }
+    const results = (data.results || []).filter((item) => {
+      const license = String(item.license || '').toLowerCase();
+      return item.url && allowed.has(license) &&
+        (!item.width || Number(item.width) >= 800) &&
+        (!item.height || Number(item.height) >= 350);
+    });
+    rejected = (data.results || []).slice(0, 3).map((item) => ({
+      license: item.license, category: item.category, width: item.width, height: item.height
+    }));
+    if (!results.length) continue;
+    for (const photo of results.slice(0, 8)) {
+      try {
+        await downloadImage(photo.url, destination);
+        const creator = photo.creator || 'Openverse contributor';
+        const landing = photo.foreign_landing_url || photo.detail_url || 'https://openverse.org/';
+        const license = String(photo.license || '').toUpperCase() + (photo.license_version ? ' ' + photo.license_version : '');
+        return {
+          provider: 'Openverse',
+          license,
+          creator,
+          sourceUrl: landing,
+          licenseUrl: photo.license_url || ('https://creativecommons.org/licenses/' + String(photo.license).toLowerCase() + '/' + (photo.license_version || '4.0') + '/'),
+          credit: 'Photo by ' + creator + ' · ' + license + ' · Openverse'
+        };
+      } catch (error) { lastError = error; }
+    }
   }
-  throw lastError || new Error('Openverse images could not be downloaded.');
+  if (lastError) throw lastError;
+  throw new Error('Openverse returned no suitable commercial wide photographs. Sample rejected results: ' + JSON.stringify(rejected));
 }
 async function stockPhoto(root, slug, destination) {
   const stockDir = path.join(root, 'public/images/stock');
