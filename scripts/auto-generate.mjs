@@ -203,6 +203,11 @@ const visuals = await generateArticleVisuals({
   category: topic.category,
   description: 'A practical guide to ' + topic.keyword + ' with clear steps and honest trade-offs.'
 });
+for (const asset of [visuals.coverImage, visuals.insightImage, visuals.workflowImage, visuals.pinterestImage]) {
+  if (!asset || !asset.startsWith('/images/')) throw new Error('Editorial quality gate: missing local visual asset path.');
+  await fs.access(path.join(root, 'public', asset.slice(1)));
+}
+
 const htmlEscape = value => String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const photoCredit = visuals.creditUrl
   ? 'Photo credit: <a href="' + htmlEscape(visuals.creditUrl) + '" rel="nofollow noopener noreferrer">' + htmlEscape(visuals.creditText) + '</a>' + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.')
