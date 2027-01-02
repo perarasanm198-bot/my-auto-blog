@@ -82,7 +82,7 @@ Do not purchase a domain or change DNS until the owner explicitly approves the p
 When ready:
 
 1. Buy the chosen domain and configure DNS / Cloudflare Pages custom-domain verification.
-2. Update the GitHub Actions repository variable `SITE_URL` to the final HTTPS origin, for example `https://www.example.com` (replace with the domain actually purchased).
+2. Update the GitHub Actions repository variable `SITE_URL` to the final HTTPS origin, for example `https://www.yourbrand.com` (replace with the domain actually purchased).
 3. Update `siteUrl` in `src/data/site-config.json` to the same canonical origin. Keep the trailing slash convention consistent (the build normalises it).
 4. Configure permanent **301** redirects from every old `https://techfind360.pages.dev/*` path to the matching new-domain path. Preserve guide slugs, trailing-slash behaviour and query strings where possible. Do not redirect every URL to the homepage.
 5. Verify HTTPS, canonical tags, sitemap, RSS, Pinterest RSS, `llms.txt`, robots.txt, internal links and all guide URLs on the new domain.
