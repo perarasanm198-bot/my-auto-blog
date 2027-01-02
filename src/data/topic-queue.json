@@ -37,8 +37,9 @@
     "intent": "explainer",
     "category": "AI Guides",
     "monetizationAngle": "AdSense traffic and AI infrastructure",
-    "status": "queued",
-    "seededAt": "2027-01-02T00:00:00.000Z"
+    "status": "published",
+    "seededAt": "2027-01-02T00:00:00.000Z",
+    "publishedAt": "2027-01-02T09:10:23.162Z"
   },
   {
     "slug": "gumloop-vs-make-vs-zapier-10000-ai-tasks",

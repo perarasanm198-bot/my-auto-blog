@@ -33,6 +33,14 @@
       "sha256": "112f3f0a46208c195e8e4731983c66271ec758971561cb149461fa56d01fc515"
     },
     {
+      "source": "/images/diagrams/what-are-mcp-servers-guide-free-setups-flow.svg",
+      "output": "/images/png/diagrams/what-are-mcp-servers-guide-free-setups-flow.png",
+      "width": 1200,
+      "height": 900,
+      "bytes": 94383,
+      "sha256": "c0523926ebdc8345447a57f5ce0a5cc040fd954b9a4c350cfa636fb74892df7a"
+    },
+    {
       "source": "/images/editorial/comparison-desk.svg",
       "output": "/images/png/editorial/comparison-desk.png",
       "width": 1200,
