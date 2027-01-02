@@ -22,7 +22,7 @@ const existing = new Set(files.map(file => file.replace(/\.md$/i, '').toLowerCas
 const normalize = value => String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const safeSlug = value => String(value ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 72);
 const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\\/+$/, '');
+const siteUrl = (process.env.SITE_URL || config.siteUrl || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 
 async function gemini(contents, generationConfig = {}, tools) {
   const body = { contents, generationConfig };
