@@ -37,7 +37,7 @@ async function walk(dir) {
   return results;
 }
 const htmlFiles = (await walk(dist)).filter((file) => file.endsWith('.html'));
-const forbidden = [['perarasanm198', 'gmail.com'].join('@'), 'example.com'];
+const forbidden = [['perarasanm198', 'gmail.com'].join('@'), ['example', 'com'].join('.')];
 for (const file of htmlFiles) {
   const html = await fs.readFile(file, 'utf8');
   for (const token of forbidden) if (html.toLowerCase().includes(token)) throw new Error('Forbidden placeholder or private email found in ' + file);
