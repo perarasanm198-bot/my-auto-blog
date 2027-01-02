@@ -14,8 +14,8 @@ for (const file of files) {
   const refs = [];
   if (frontmatter) {
     for (const key of ['coverImage', 'heroImage', 'proofImage']) {
-      const match = frontmatter[1].match(new RegExp('^' + key + ':\\s*["\\']?([^"\\'\\n]+)', 'm'));
-      if (match) refs.push(match[1].trim());
+      const line = frontmatter[1].split(/\\r?\\n/).find(item => item.startsWith(key + ':'));
+      if (line) refs.push(line.slice(key.length + 1).trim().replace(/^['\"]|['\"]$/g, ''));
     }
   }
   for (const match of source.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) refs.push(match[1].trim().split(/[?#]/)[0]);
