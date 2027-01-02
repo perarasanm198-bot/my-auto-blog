@@ -431,61 +431,61 @@ function comparisonVisual(slug, title, explicitTools = '') {
   const labels=slug==='firecrawl-local-vs-firecrawl-blood-ai-agents' ? ['Firecrawl Local','Firecrawl Blood'] : (tools.length >= 2 ? tools : ['Tool A','Tool B','Tool C']);
   const rows=isCost ? labels.map((name,i)=>[name,['10k runs','10k ops','10k tasks'][i] || 'Usage varies',['credits','operations','tasks'][i] || 'check plan']) :
     labels.map((name,i)=>[name,['Primary workflow','Alternative workflow','Third option'][i] || 'Compare fit']);
-  return node('div',{display:'flex',flexDirection:'column',width:440,padding:24,gap:18,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E5E2DC',boxShadow:'0 12px 28px rgba(24,24,27,.08)'},[
+  return node('div',{display:'flex',flexDirection:'column',width:440,padding:24,gap:18,borderRadius:24,backgroundColor:'#1E293B',border:'1px solid #334155',boxShadow:'0 12px 28px rgba(24,24,27,.08)'},[
     node('div',{display:'flex',justifyContent:'space-between',alignItems:'center'},[
-      node('div',{fontSize:13,fontWeight:800,color:'#71717A',letterSpacing:1},isCost?'10,000-RUN COST CHECK':'TOOL SHORTLIST'),
+      node('div',{fontSize:13,fontWeight:800,color:'#CBD5E1',letterSpacing:1},isCost?'10,000-RUN COST CHECK':'TOOL SHORTLIST'),
       node('div',{width:10,height:10,borderRadius:5,backgroundColor:'#16A34A'})
     ]),
     ...rows.map((row,i)=>node('div',{display:'flex',alignItems:'center',padding:'15px 16px',borderRadius:14,backgroundColor:i===0?'#F0FDF4':'#FAFAF9',border:'1px solid #E7E5E4',gap:12},[
-      node('div',{display:'flex',width:34,height:34,borderRadius:10,backgroundColor:['#DCFCE7','#E0F2FE','#FEF3C7'][i],alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:800,color:'#18181B'},String(i+1)),
+      node('div',{display:'flex',width:34,height:34,borderRadius:10,backgroundColor:['#DCFCE7','#E0F2FE','#FEF3C7'][i],alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:800,color:'#F8FAFC'},String(i+1)),
       node('div',{display:'flex',flexDirection:'column',flex:1,gap:4},[
         node('div',{fontSize:18,fontWeight:800,color:'#18181B'},row[0]),
         node('div',{fontSize:12,color:'#71717A'},row[2])
       ]),
-      node('div',{fontSize:13,fontWeight:700,color:'#52525B'},row[1])
+      node('div',{fontSize:13,fontWeight:700,color:'#CBD5E1'},row[1])
     ]))
   ]);
 }
 function processVisual(slug) {
   const steps=slug==='lindy-ai-review-2027'?['Trigger','AI Agent','Human Review','Output']:['Connect','Set Trigger','Run Flow','Review'];
   return node('div',{display:'flex',flexDirection:'row',alignItems:'center',gap:10},steps.flatMap((label,i)=>[
-    node('div',{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',width:118,height:118,borderRadius:24,backgroundColor:'#FFFFFF',border:'1px solid #E7E5E4',gap:10},[
+    node('div',{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',width:118,height:118,borderRadius:24,backgroundColor:'#1E293B',border:'1px solid #334155',gap:10},[
       node('div',{display:'flex',width:38,height:38,borderRadius:19,alignItems:'center',justifyContent:'center',backgroundColor:['#DCFCE7','#DBEAFE','#FEF3C7','#F3E8FF'][i],color:'#18181B',fontSize:18,fontWeight:800},String(i+1)),
-      node('div',{fontSize:13,fontWeight:800,color:'#27272A',textAlign:'center'},label)
+      node('div',{fontSize:13,fontWeight:800,color:'#F8FAFC',textAlign:'center'},label)
     ]),
     ...(i<3?[node('div',{fontSize:20,color:'#A1A1AA',fontWeight:800},'→')]:[])
   ]));
 }
 function coverSvg(slug,title,category,frontmatter = {}) {
   const style=styleFor(slug), headline=headlineFor(slug,title);
-  if(style==='B') return posterRoot(1200,675,'#09090B',[
+  if(style==='B') return posterRoot(1200,675,'#0F172A',[
     brandMark(true),
     node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',flex:1,marginTop:36},[
       node('div',{display:'flex',flexDirection:'column',gap:18,width:610},[
         node('div',{fontSize:14,fontWeight:800,letterSpacing:2,color:'#A1A1AA'},cleanText(category,28).toUpperCase()),
-        node('div',{fontFamily:'Fraunces',fontSize:58,fontWeight:700,lineHeight:1.08,color:'#FAFAFA'},headline),
+        node('div',{fontFamily:'Plus Jakarta Sans',fontSize:58,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline),
         node('div',{fontSize:17,color:'#A1A1AA'},'A clear, practical field guide')
       ]),
       mosaic(slug)
     ]),
     node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
   ],64);
-  if(style==='A') return posterRoot(1200,675,'#FAF9F6',[
+  if(style==='A') return posterRoot(1200,675,'#0F172A',[
     node('div',{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',padding:20,border:'1px solid #E5E2DC',borderRadius:22,flex:1},[
       node('div',{display:'flex',flexDirection:'column',width:540,gap:22},[
         brandMark(false),
         node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#71717A'},'INDEPENDENT TOOL COMPARISON'),
-        node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#18181B'},headline),
+        node('div',{fontFamily:'Plus Jakarta Sans',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#18181B'},headline),
         node('div',{fontSize:13,color:'#71717A',marginTop:'auto'},'techfind360.pages.dev')
       ]),
       comparisonVisual(slug,title,frontmatter.tools)
     ])
   ],28);
-  if(style==='D') return posterRoot(1200,675,'#F6F3EC',[
+  if(style==='D') return posterRoot(1200,675,'#0F172A',[
     brandMark(false),
     node('div',{display:'flex',flexDirection:'column',gap:14,marginTop:36},[
-      node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#78716C'},'THE PROCESS, MADE CLEAR'),
-      node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#1C1917'},headline)
+      node('div',{fontSize:13,fontWeight:800,letterSpacing:2,color:'#CBD5E1'},'THE PROCESS, MADE CLEAR'),
+      node('div',{fontFamily:'Fraunces',fontSize:54,fontWeight:700,lineHeight:1.08,color:'#F8FAFC'},headline)
     ]),
     node('div',{display:'flex',alignItems:'center',justifyContent:'center',marginTop:'auto',marginBottom:24},[processVisual(slug)]),
     node('div',{fontSize:13,color:'#78716C'},'techfind360.pages.dev')
@@ -538,7 +538,7 @@ function workflowSvg(title,steps,category) {
 }
 function pinterestSvg(slug,title,category,insights) {
   const style=styleFor(slug);
-  const palette=style==='B'?{bg:'#09090B',fg:'#FAFAFA',muted:'#A1A1AA',accent:'#34D399'}:{bg:'#FAF9F6',fg:'#18181B',muted:'#71717A',accent:'#16A34A'};
+  const palette={bg:'#0F172A',fg:'#F8FAFC',muted:'#CBD5E1',accent:'#34D399'};
   return posterRoot(1000,1500,palette.bg,[
     brandMark(style==='B'),
     node('div',{display:'flex',flexDirection:'column',gap:24,marginTop:170},[
@@ -636,8 +636,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   const sourceDir=path.join(root,'assets/generated-photos',slug);
   await fs.mkdir(sourceDir,{recursive:true});
   const photoPath=path.join(root,'public/images/guides',slug+'.jpg');
-  const photoInfo=await choosePhoto(root,slug,guideTitle,description,photoPath).catch(error=>{console.warn('Photo tier skipped for '+slug+': '+error.message);return null;});
-  const sourceInfo=photoInfo || {provider:'Satori editorial poster',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:''};
+  const photoInfo=sourceInfo.provider !== 'Satori editorial poster' ? sourceInfo : null;
   await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   try { await fs.rm(path.join(sourceDir,'source.jpg'),{force:true}); } catch {}
   try { await fs.rm(path.join(root,'public/images/stock',slug+'.jpg'),{force:true}); } catch {}
@@ -654,7 +653,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
     renderPoster(workflowSvg(posterTitle,steps,category),path.join(folder,'workflow-poster.png'),1200,900),
     renderPoster(pinterestSvg(slug,guideTitle,category,takeaways),path.join(folder,'pinterest-poster.png'),1000,1500)
   ]);
-  const coverAlt=styleFor(slug)==='A'?'Minimal white comparison card showing '+headlineFor(slug,guideTitle)+'.':
+  const coverAlt=styleFor(slug)==='A'?'High-contrast cobalt and emerald comparison cover for '+headlineFor(slug)+'.':
     styleFor(slug)==='B'?'Dark geometric node mosaic representing '+headlineFor(slug,guideTitle)+'.':
     styleFor(slug)==='D'?'Warm editorial process strip showing four steps for '+headlineFor(slug,guideTitle)+'.':
     'Bright ivory editorial feature card about '+headlineFor(slug,guideTitle)+'.';
@@ -694,7 +693,7 @@ export async function backfillAllGuides({ root = process.cwd(), force = false, o
     const current = readFrontmatter(source);
     const hasRefs = current.raw.includes('pinterestImage:') && current.raw.includes('workflowImage:') &&
       current.raw.includes('photoLicenseUrl:') &&
-      current.coverImage === '/images/generated/' + slug + '/cover-poster.png';
+      (current.coverImage === '/images/generated/' + slug + '/cover-poster.png' || current.coverImage === '/images/guides/' + slug + '.jpg');
     if (complete && hasRefs && !force && !COVER_STYLES[slug]) {
       if (cachedSource?.sourceUrl) seenPhotoSources.add(cachedSource.sourceUrl);
       console.log('Poster set already complete for ' + slug);
