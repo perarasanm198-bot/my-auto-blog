@@ -1,0 +1,82 @@
+name: Regenerate comparison posters
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-visuals.mjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: techfind360-comparison-poster-refresh
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Regenerate the three Style A comparison posters
+        run: |
+          node scripts/generate-visuals.mjs --slug n8n-vs-make-vs-zapier-ai-automation --force
+          node scripts/generate-visuals.mjs --slug gumloop-vs-make-vs-zapier-10000-ai-tasks --force
+          node scripts/generate-visuals.mjs --slug best-relay-app-alternatives-2027 --force
+      - name: Build site
+        run: npm run build
+        env:
+          SITE_URL: https://techfind360.pages.dev
+      - name: Validate regenerated PNG posters
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs/promises';
+          import sharp from 'sharp';
+          const slugs = [
+            'n8n-vs-make-vs-zapier-ai-automation',
+            'gumloop-vs-make-vs-zapier-10000-ai-tasks',
+            'best-relay-app-alternatives-2027'
+          ];
+          const specs = [
+            ['cover-poster.png',1200,675],
+            ['insight-poster.png',1200,900],
+            ['workflow-poster.png',1200,900],
+            ['pinterest-poster.png',1000,1500]
+          ];
+          for (const slug of slugs) for (const [name,width,height] of specs) {
+            const file = `public/images/generated/${slug}/${name}`;
+            const stat = await fs.stat(file);
+            const meta = await sharp(file).metadata();
+            if (stat.size <= 10 * 1024 || meta.format !== 'png' || meta.width !== width || meta.height !== height) {
+              throw new Error(`Invalid poster ${file}: ${stat.size} bytes, ${JSON.stringify(meta)}`);
+            }
+            console.log(`PASS ${file}: ${stat.size} bytes, image/png, ${width}x${height}`);
+          }
+          NODE
+      - name: Commit regenerated posters
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/guides/n8n-vs-make-vs-zapier-ai-automation.md src/content/guides/gumloop-vs-make-vs-zapier-10000-ai-tasks.md src/content/guides/best-relay-app-alternatives-2027.md public/images/generated
+          if git diff --cached --quiet; then
+            echo "No poster changes to commit."
+            exit 0
+          fi
+          git commit -m "visuals: regenerate dynamic comparison posters"
+          for attempt in 1 2 3; do
+            echo "Syncing with origin/main (attempt ${attempt}/3)..."
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "::warning::Poster commit push raced with main; retrying after rebase."
+          done
+          echo "::error::Poster commit push failed after three rebase attempts."
+          exit 1
