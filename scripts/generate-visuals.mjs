@@ -454,8 +454,8 @@ function pinterestSvg(title, category, insights, verdict, credit) {
 let posterFontsPromise;
 async function loadPosterFonts() {
   if (!posterFontsPromise) posterFontsPromise = Promise.all([
-    fs.readFile(new URL('../assets/fonts/Fraunces-VF.ttf.b64', import.meta.url), 'utf8'),
-    fs.readFile(new URL('../assets/fonts/PlusJakartaSans-VF.ttf.b64', import.meta.url), 'utf8')
+    fs.readFile(new URL('../assets/fonts/Fraunces-Bold.ttf.b64', import.meta.url), 'utf8'),
+    fs.readFile(new URL('../assets/fonts/PlusJakartaSans-Bold.ttf.b64', import.meta.url), 'utf8')
   ]).then(([fraunces, jakarta]) => [
     { name: 'Fraunces', data: Buffer.from(fraunces.trim(), 'base64'), weight: 700, style: 'normal' },
     { name: 'Plus Jakarta Sans', data: Buffer.from(jakarta.trim(), 'base64'), weight: 700, style: 'normal' }
