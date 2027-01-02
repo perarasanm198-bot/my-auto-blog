@@ -29,6 +29,10 @@ jobs:
           done
       - name: Verify source image paths and PNG files
         run: node scripts/check-images.mjs
+      - name: Check images and local links
+        run: |
+          npm run check:images
+          npm run check:links:local
       - name: Build static site
         run: npm run build
         env:
