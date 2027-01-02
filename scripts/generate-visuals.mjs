@@ -173,35 +173,35 @@ async function geminiPhoto(prompt, destination) {
   await saveImageBuffer(Buffer.from(encoded, 'base64'), destination);
   return { provider: 'Gemini', license: 'AI-generated', creator: 'TechFind360', sourceUrl: '', credit: '' };
 }
-async function pexelsPhoto(query, destination) {
+async function pexelsPhoto(query, destination, slug = '') {
   const key = process.env.PEXELS_API_KEY;
   if (!key) throw new Error('PEXELS_API_KEY not configured');
   const data = await jsonRequest('https://api.pexels.com/v1/search?query=' + encodeURIComponent(query) + '&orientation=landscape&per_page=12', {
     headers: { Authorization: key, 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0' }
   });
-  const photo = (data.photos || []).find((item) => item.src?.landscape || item.src?.large);
+  const photos = (data.photos || []).filter((item) => item.src?.landscape || item.src?.large);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 11);\n  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Pexels returned no landscape photographs.');
   await downloadImage(photo.src.landscape || photo.src.large, destination);
   const creator = photo.photographer || 'Pexels photographer';
   return { provider: 'Pexels', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', creator, sourceUrl: photo.url || 'https://www.pexels.com/', credit: 'Photo by ' + creator + ' via Pexels' };
 }
-async function pixabayPhoto(query, destination) {
+async function pixabayPhoto(query, destination, slug = '') {
   const key = process.env.PIXABAY_API_KEY;
   if (!key) throw new Error('PIXABAY_API_KEY not configured');
   const data = await jsonRequest('https://pixabay.com/api/?key=' + encodeURIComponent(key) + '&q=' + encodeURIComponent(query) + '&image_type=photo&orientation=horizontal&safesearch=true&per_page=30&min_width=1200', {});
-  const photo = (data.hits || []).find((item) => item.largeImageURL && item.imageWidth >= 1200);
+  const photos = (data.hits || []).filter((item) => item.largeImageURL && item.imageWidth >= 1200);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 23);\n  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Pixabay returned no high-resolution landscape photographs.');
   await downloadImage(photo.largeImageURL, destination);
   const creator = photo.user || 'Pixabay contributor';
   return { provider: 'Pixabay', license: 'Pixabay Content License', licenseUrl: 'https://pixabay.com/service/license-summary/', creator, sourceUrl: photo.pageURL || 'https://pixabay.com/', credit: 'Photo by ' + creator + ' via Pixabay', sourceId: String(photo.id) };
 }
-async function unsplashPhoto(query, destination) {
+async function unsplashPhoto(query, destination, slug = '') {
   const key = process.env.UNSPLASH_ACCESS_KEY;
   if (!key) throw new Error('UNSPLASH_ACCESS_KEY not configured');
   const data = await jsonRequest('https://api.unsplash.com/search/photos?query=' + encodeURIComponent(query) + '&orientation=landscape&per_page=12&content_filter=high', {
     headers: { Authorization: 'Client-ID ' + key, 'Accept-Version': 'v1' }
   });
-  const photo = (data.results || []).find((item) => item.urls?.regular);
+  const photos = (data.results || []).filter((item) => item.urls?.regular);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 37);\n  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Unsplash returned no landscape photographs.');
   if (photo.links?.download_location) {
     try { await jsonRequest(photo.links.download_location, { headers: { Authorization: 'Client-ID ' + key, 'Accept-Version': 'v1' } }); }
@@ -317,15 +317,15 @@ async function choosePhoto(root, slug, title, description, destination) {
     'The laptop screen must be completely blank and unlit. Strictly NO text, letters, numbers, diagrams, annotations, labels, logos, watermarks, signage, posters, UI screenshots or readable marks anywhere in the image.'
   ].join(' ');
   if (process.env.PEXELS_API_KEY) {
-    try { return await pexelsPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
+    try { return await pexelsPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination, slug); }
     catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
   }
   if (process.env.PIXABAY_API_KEY) {
-    try { return await pixabayPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination); }
+    try { return await pixabayPhoto(photoKeywords(title, description, slug) + ' warm editorial workspace', destination, slug); }
     catch (error) { console.warn('Pixabay photo fallback for ' + slug + ': ' + error.message); }
   }
   if (process.env.UNSPLASH_ACCESS_KEY) {
-    try { return await unsplashPhoto(photoKeywords(title, description, slug) + ' natural editorial photography', destination); }
+    try { return await unsplashPhoto(photoKeywords(title, description, slug) + ' natural editorial photography', destination, slug); }
     catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
   }
   try { return await geminiPhoto(prompt, destination); }
