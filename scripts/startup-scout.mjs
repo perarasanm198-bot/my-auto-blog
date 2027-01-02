@@ -7,7 +7,7 @@ const EMAIL = 'techfind360.team@gmail.com';
 const SITE = 'https://techfind360.pages.dev';
 const queuePath = path.join(ROOT, 'src/data/topic-queue.json');
 const pitchesDir = path.join(ROOT, 'exports/pitches');
-const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {
@@ -125,7 +125,6 @@ Thanks for your time,
       scoutGenerated: true,
       scoutMix: type,
       startupSlug: slug,
-      scoutGenerated: true,
       status: 'queued',
       discoveredAt: new Date().toISOString()
     });
