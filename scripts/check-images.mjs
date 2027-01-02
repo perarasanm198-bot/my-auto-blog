@@ -44,7 +44,17 @@ for (const file of guideFiles) {
   if (!match) throw new Error('Missing frontmatter in ' + file);
   for (const key of Object.keys(posterSpecs)) {
     const value = valueFromFrontmatter(match[1], key);
-    posterBytes += await verifyPoster(slug, key, value);
+    if (key === 'coverImage' && value === '/images/guides/' + slug + '.jpg') {
+      const fallbackCover = '/images/generated/' + slug + '/cover-poster.png';
+      posterBytes += await verifyPoster(slug, key, fallbackCover);
+      const photoPath = path.join(publicDir, value.slice(1));
+      const [stat, metadata] = await Promise.all([fs.stat(photoPath), sharp(photoPath).metadata()]);
+      if (stat.size <= MIN_BYTES || metadata.format !== 'jpeg' || metadata.width < 1200 || metadata.height < 675) {
+        throw new Error('Invalid local editorial photograph: ' + photoPath + ' (' + JSON.stringify(metadata) + ')');
+      }
+    } else {
+      posterBytes += await verifyPoster(slug, key, value);
+    }
     postersChecked++;
   }
   const refs = [];
