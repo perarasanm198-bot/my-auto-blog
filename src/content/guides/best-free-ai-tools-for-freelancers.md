@@ -27,7 +27,6 @@ The most useful way to choose is by task, not by hype. Start with the bottleneck
 
 Free-plan features change frequently. Treat the table as a shortlist of categories to evaluate, not a promise that a particular feature is currently unlimited or free.
 
-
 <figure class="editorial-figure"><img src="/images/editorial/pricing-proof.svg" alt="A side-by-side plan verification workspace for checking AI tool pricing and free-tier limits" width="1200" height="900" loading="lazy" /><figcaption>Check current usage caps, exports, privacy terms and commercial rights.</figcaption></figure>
 
 ## 1. Writing and brainstorming assistants
@@ -109,9 +108,8 @@ Never paste passwords, API keys, private customer records or confidential client
 
 AI-generated output also needs human review. Check originality, factual accuracy, calculations, image rights and whether the final result follows the client's instructions. You remain responsible for the work you deliver.
 
-
-
 <figure class="editorial-figure"><img src="/images/diagrams/best-free-ai-tools-for-freelancers-flow.svg" alt="Four-step workflow diagram for Define the real task, Check free-plan limits, Test with real examples, Keep the useful tool" width="1200" height="900" loading="lazy" /><figcaption>Define the real task · Check free-plan limits · Test with real examples · Keep the useful tool.</figcaption></figure>
+
 ## Frequently asked questions
 
 ### Are free AI tools enough for freelancers?
