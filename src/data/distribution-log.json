@@ -29,9 +29,35 @@
     },
     "ai-automation-basics": {
       "devto": {
+        "status": "published",
+        "id": 5441570,
+        "url": "https://dev.to/perarasanm198bot/ai-automation-for-small-businesses-start-with-one-reliable-workflow-359p",
+        "at": "2027-01-02T17:11:42.795Z"
+      },
+      "hashnode": {
         "status": "skipped",
-        "reason": "no_existing_published_article_found_no_duplicate_created",
-        "at": "2027-01-02T14:46:42.206Z"
+        "reason": "credentials_not_configured",
+        "at": "2027-01-02T17:11:42.795Z"
+      },
+      "bluesky": {
+        "status": "skipped",
+        "reason": "credentials_not_configured",
+        "at": "2027-01-02T17:11:42.796Z"
+      },
+      "mastodon": {
+        "status": "skipped",
+        "reason": "credentials_not_configured",
+        "at": "2027-01-02T17:11:42.796Z"
+      },
+      "telegram": {
+        "status": "skipped",
+        "reason": "credentials_not_configured",
+        "at": "2027-01-02T17:11:42.796Z"
+      },
+      "discord": {
+        "status": "skipped",
+        "reason": "webhook_not_configured",
+        "at": "2027-01-02T17:11:42.796Z"
       }
     },
     "best-free-ai-tools-for-freelancers": {
