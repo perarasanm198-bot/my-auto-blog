@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: startup-scout
+  group: techfind360-main-writers
   cancel-in-progress: false
 jobs:
   scout:
