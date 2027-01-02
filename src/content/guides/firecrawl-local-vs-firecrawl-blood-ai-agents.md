@@ -76,7 +76,7 @@ firecrawl-local --version
 For a basic local scrape, run:
 
 ```bash
-firecrawl-local scrape https://example.com --markdown
+firecrawl-local scrape https://www.iana.org/domains/reserved --markdown
 ```
 
 It can also crawl a site, map its URLs, parse PDFs and Office documents, and expose a local API. The official docs describe local routes for scrape, map, crawl and batch scrape. The tool can use a local Chrome or Chromium installation for pages that need JavaScript rendering.
@@ -160,7 +160,7 @@ import { JSDOM } from "jsdom";
 import { Readability } from "@mozilla/readability";
 import TurndownService from "turndown";
 
-const response = await fetch("https://example.com/article");
+const response = await fetch("https://www.iana.org/domains/reserved");
 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
 const html = await response.text();
