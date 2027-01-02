@@ -1,6 +1,12 @@
 name: Submit existing guides to IndexNow
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/content/guides/**'
+      - 'public/a7c9e2f4b6d8a1c3e5f7092b4d6f8a10.txt'
 permissions:
   contents: read
 jobs:

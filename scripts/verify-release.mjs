@@ -45,8 +45,29 @@ for (const slug of published) {
   if (/(?:^|\s)\/guides\/[a-z0-9-]+\/?(?=$|[\s,.;!?])/m.test(prose)) {
     throw new Error('Raw /guides/ URL remains in body prose for ' + slug);
   }
+  const uniqueInternalSlugs = new Set(links.map((match) => match[3]));
+  if (uniqueInternalSlugs.size < 2) {
+    throw new Error('Published guide needs at least two contextual sibling-guide links: ' + slug);
+  }
   const output = path.join(dist, 'guides', slug, 'index.html');
   try { await fs.access(output); } catch { throw new Error('Published guide output missing: ' + output); }
+  const html = await fs.readFile(output, 'utf8');
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  if (h1Count !== 1) throw new Error('Published guide must have exactly one H1: ' + slug);
+  const schemaBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const schemaTypes = [];
+  for (const block of schemaBlocks) {
+    let parsed;
+    try { parsed = JSON.parse(block[1]); } catch { throw new Error('Invalid JSON-LD in published guide: ' + slug); }
+    const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+    for (const entity of graph) if (entity && entity['@type']) schemaTypes.push(entity['@type']);
+  }
+  if (!schemaTypes.includes('Article') || !schemaTypes.includes('BreadcrumbList')) {
+    throw new Error('Published guide is missing Article or BreadcrumbList JSON-LD: ' + slug);
+  }
+  if (/^##\s+Frequently Asked Questions?\s*$/im.test(body) && !schemaTypes.includes('FAQPage')) {
+    throw new Error('Guide with a correctly structured FAQ section must emit FAQPage JSON-LD: ' + slug);
+  }
 }
 
 async function walk(dir) {

@@ -124,6 +124,12 @@ Usually, expect to rebuild and test the workflow. Triggers, data structures, app
 
 Self-hosting can avoid a hosted subscription for the software edition you deploy, but infrastructure, backups, security and maintenance still have costs. Check n8n's current licence and terms for your intended use.
 
+
+
+## Related guides
+
+For a related workflow perspective, read [the small-business AI automation starter guide](/guides/ai-automation-basics/); [the usage-model comparison for 10,000 workflow runs](/guides/gumloop-vs-make-vs-zapier-10000-ai-tasks/); [the Relay.app replacement guide](/guides/best-relay-app-alternatives-2027/).
+
 ## Conclusion
 
 Zapier is a sensible starting point for teams prioritising convenience. Make is attractive when visual branching and data handling matter. n8n suits teams that want deeper control and can take responsibility for technical operations. Build one small, low-risk workflow, measure its full cost and choose the platform that your team can reliably maintain.

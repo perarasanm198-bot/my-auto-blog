@@ -134,6 +134,19 @@ That depends on the tool's current terms, the client's contract and the type of 
 
 Use AI to draft or classify messages first, but keep a person in the approval loop. Automated replies can misunderstand context, make commitments or expose information if the workflow is poorly configured.
 
+
+
+## Related guides
+
+For the next step, explore [a simple AI automation workflow](/guides/ai-automation-basics/); [the guide to MCP servers and local integrations](/guides/what-are-mcp-servers-guide-free-setups/); [a comparison of automation platforms](/guides/n8n-vs-make-vs-zapier-ai-automation/).
+
 ## Conclusion
 
 The best free AI toolkit is the smallest one that reliably improves your work. Test tools by task, check the limits and commercial terms, protect client information and measure the time saved after review. Add another tool only when a real workflow needs it—not because a new AI launch is trending.
+
+## Sources and further reading
+
+- [ChatGPT Free plan information](https://chatgpt.com/plans/free/)
+- [Canva plans and pricing for India](https://www.canva.com/en_in/pricing/)
+
+Free-plan availability, usage limits, feature access and commercial terms can vary by country and change over time. Recheck the terms before client work.

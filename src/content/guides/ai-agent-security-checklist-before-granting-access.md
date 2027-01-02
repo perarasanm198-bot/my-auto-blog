@@ -148,6 +148,12 @@ MCP itself is a protocol, not a guarantee that a server is safe or unsafe. Risk 
 
 A small business can still benefit from a dedicated account or service identity. It makes actions easier to attribute and access easier to revoke. If the platform cannot provide a separate identity, reduce the agent's permissions and avoid giving it an employee's full account access.
 
+
+
+## Related guides
+
+For the next step, explore [a practical first AI automation workflow](/guides/ai-automation-basics/).
+
 ## The bottom line
 
 Treat an AI agent like a new digital worker with a specific job—not like a trusted administrator. Give it a named owner, a separate identity, limited tools, short-lived credentials and a clear approval boundary. Test how it handles hostile input, log what it does and know how to stop it. Start small, prove the controls work, and expand access only when the task genuinely needs it.
