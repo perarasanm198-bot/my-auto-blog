@@ -154,6 +154,21 @@ for (let attempt = 0; attempt < 3; attempt++) {
 if (!response) throw lastError || new Error('Article generation failed.');
 response = response.replace(/^\`\`\`(?:markdown)?\s*/i, '').replace(/\s*\`\`\`$/, '').trim();
 response = response.replace(/^\s*#\s+[^\n]+\s*(?:\r?\n)+/, '').trim();
+response = response.replace(/\\bBLUF:\\s*/gi, 'Quick answer: ')
+  .replace(/Verified Facts & Editorial Judgement/gi, 'What we checked & our take')
+  .replace(/Editorial note:\\s*/gi, '')
+  .replace(/\\s+—\\s+/g, '. ');
+try {
+  const editorPrompt = `Act as a careful human magazine editor. Polish this draft for clarity, rhythm and warmth. Keep all factual claims, numbers, caveats, citations, URLs, Markdown links, headings, tables and code unchanged in meaning. Do not add facts, benchmarks, prices, quotes or sources. Prefer short, punchy paragraphs, concrete wording and natural contractions. Remove AI clichés (delve, landscape, game-changer, comprehensive guide, in today's fast-paced world), repetitive transitions and em-dash overuse. Keep the existing structure and return only the revised Markdown.\\n\\nDRAFT:\\n` + response;
+  const polished = await gemini([{ role: 'user', parts: [{ text: editorPrompt }] }], { temperature: 0.35, maxOutputTokens: 6500 });
+  if (polished && polished.length > response.length * 0.55) {
+    response = polished.replace(/^\\`\\`\\`(?:markdown)?\\s*/i, '').replace(/\\s*\\`\\`\\`$/, '').trim();
+    response = response.replace(/^\\s*#\\s+[^\\n]+\\s*(?:\\r?\\n)+/, '').trim();
+    console.log('Human-editor polish pass applied.');
+  }
+} catch (error) {
+  console.warn('Human-editor polish skipped; original draft retained:', error.message);
+}
 const internalLinks = [...response.matchAll(/\]\((\/guides\/([a-z0-9-]+)\/?)(?:#[^)]+)?\)/g)].map(match => match[2]);
 const validInternal = new Set(existingGuides.map(item => item.slug));
 const safeLinks = [...new Set(internalLinks)].filter(slug => validInternal.has(slug));
@@ -178,7 +193,7 @@ const visuals = await generateArticleVisuals({
 const htmlEscape = value => String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const photoCredit = visuals.creditUrl
   ? 'Photo credit: <a href="' + htmlEscape(visuals.creditUrl) + '" rel="nofollow noopener noreferrer">' + htmlEscape(visuals.creditText) + '</a>' + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.')
-  : 'Photo credit: ' + htmlEscape(visuals.creditText) + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.');
+  : (visuals.creditText ? 'Photo by ' + htmlEscape(visuals.creditText) + (visuals.licenseUrl ? ' · <a href="' + htmlEscape(visuals.licenseUrl) + '" rel="nofollow noopener noreferrer">photo licence</a>.' : '.') : '');
 const insightFigure = '<figure class="editorial-figure"><img src="' + visuals.insightImage + '" alt="Three key takeaways from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. ' + photoCredit + '</figcaption></figure>';
 const workflowFigure = '<figure class="editorial-figure"><img src="' + visuals.workflowImage + '" alt="Four real steps from ' + htmlEscape(topic.titleIdea) + '" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. ' + photoCredit + '</figcaption></figure>';
 response = response.replace(/<figure\b[\s\S]*?<\/figure>/gi, '').replace(/\n{3,}/g, '\n\n').trim();
@@ -201,7 +216,7 @@ response = response.replace(/(^|\s)\/guides\/([a-z0-9-]+)\/?(?=$|[\s,.;!?])/gm, 
   const natural = titleBySlug.get(slug) || slug.replace(/-/g, ' ');
   return prefix + '[' + natural + '](/guides/' + slug + '/)';
 });
-const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visuals.coverImage)}\ncoverAlt: ${JSON.stringify('Clean editorial cover card for ' + topic.titleIdea)}\ncoverCaption: ${JSON.stringify('A topic-matched editorial photo and practical takeaway. ' + visuals.creditText)}\nproofImage: ${JSON.stringify(visuals.insightImage)}\ninsightImage: ${JSON.stringify(visuals.insightImage)}\nworkflowImage: ${JSON.stringify(visuals.workflowImage)}\npinterestImage: ${JSON.stringify(visuals.pinterestImage)}\nphotoCredit: ${JSON.stringify(visuals.creditText)}\nphotoCreditUrl: ${JSON.stringify(visuals.creditUrl)}\nphotoLicenseUrl: ${JSON.stringify(visuals.licenseUrl)}\nvisualCount: 4\n---\n\n`;
+const frontmatter = `---\ntitle: ${JSON.stringify(topic.titleIdea)}\ndescription: ${JSON.stringify(`A practical, balanced guide to ${topic.keyword}, including trade-offs and steps.`)}\npubDate: ${new Date().toISOString().slice(0, 10)}\ncategory: ${JSON.stringify(topic.category)}\nauthor: "TechFind360 Editorial"\ncoverImage: ${JSON.stringify(visuals.coverImage)}\ncoverAlt: ${JSON.stringify('Clean editorial cover card for ' + topic.titleIdea)}\ncoverCaption: ${JSON.stringify(visuals.creditText || '')}\nproofImage: ${JSON.stringify(visuals.insightImage)}\ninsightImage: ${JSON.stringify(visuals.insightImage)}\nworkflowImage: ${JSON.stringify(visuals.workflowImage)}\npinterestImage: ${JSON.stringify(visuals.pinterestImage)}\nphotoCredit: ${JSON.stringify(visuals.creditText)}\nphotoCreditUrl: ${JSON.stringify(visuals.creditUrl)}\nphotoLicenseUrl: ${JSON.stringify(visuals.licenseUrl)}\nvisualCount: 4\n---\n\n`;
 await fs.writeFile(path.join(guidesDir, topic.slug + '.md'), frontmatter + response + '\n', 'utf8');
 topic.status = 'published';
 topic.publishedAt = new Date().toISOString();
