@@ -208,9 +208,14 @@ async function openversePhoto(query, destination, slug = '') {
       'User-Agent': 'TechFind360 Editorial Visual Bot/1.0 (+https://techfind360.pages.dev/contact/)'
     }
   });
-  const results = (data.results || []).filter((item) => item.url &&
-    ['cc0', 'pdm', 'by'].includes(String(item.license || '').toLowerCase()) &&
-    Number(item.width || 0) >= 800 && Number(item.height || 0) >= 350);
+  const blocked = /\\b(architecture|architectural|building|buildings|landmark|monument|church|temple|museum|storefront|shopfront|shopping|crowd|crowds|street|cityscape|skyline|tower|bridge)\\b/i;
+  const workspace = /\\b(workspace|workstation|desk|laptop|computer|keyboard|monitor|office|home office|desktop)\\b/i;
+  const results = (data.results || []).filter((item) => {
+    const text = [item.title, ...(item.tags || []).map((tag) => tag.name)].join(' ');
+    return item.url && ['cc0', 'pdm', 'by'].includes(String(item.license || '').toLowerCase()) &&
+      Number(item.width || 0) >= 800 && Number(item.height || 0) >= 350 &&
+      !blocked.test(text) && workspace.test(text);
+  });
   if (!results.length) throw new Error('Openverse returned no large CC0, PDM or CC BY wide photographs for ' + query + '.');
 
   const terms = String(query).toLowerCase().split(/\s+/).filter(Boolean);
@@ -290,22 +295,22 @@ async function choosePhoto(root, slug, title, description, destination) {
   const query = photoKeywords(title, description, slug);
   const prompt = [
     'Create a premium realistic editorial photograph for a technology publication about: ' + title + '.',
-    'Show a warm, sunlit modern workspace with believable topic-specific objects, morning window light, tactile natural materials, balanced composition and realistic photographic detail.',
-    'Make the objects and scene clearly match this topic: ' + query + '. Use warm ivory, natural wood and subtle emerald accents.',
-    'Landscape 16:9 composition, with the subject on the right and calm darker negative space on the left for later typography.',
-    'Strictly NO text, NO letters, NO numbers, NO logos, NO labels, NO watermarks, NO UI screenshots and NO typography inside the image.'
+    'Show a warm sunlit minimalist desk workspace with a laptop, clean modern desk, morning window light and natural wood.',
+    'Keep topic-specific objects subtle and believable: ' + query + '. Warm ivory, natural wood and restrained neutral charcoal accents.',
+    'Landscape 16:9 composition, subject on the right and calm negative space on the left.',
+    'Strictly NO text, letters, numbers, logos, labels, watermarks or UI screenshots.'
   ].join(' ');
   try { return await geminiPhoto(prompt, destination); }
   catch (error) { console.warn('Gemini photo fallback for ' + slug + ': ' + error.message); }
   if (process.env.PEXELS_API_KEY) {
-    try { return await pexelsPhoto(query, destination); }
+    try { return await pexelsPhoto('sunlit minimalist desk laptop workspace', destination); }
     catch (error) { console.warn('Pexels photo fallback for ' + slug + ': ' + error.message); }
   }
   if (process.env.UNSPLASH_ACCESS_KEY) {
-    try { return await unsplashPhoto(query, destination); }
+    try { return await unsplashPhoto('sunlit minimalist desk laptop workspace', destination); }
     catch (error) { console.warn('Unsplash photo fallback for ' + slug + ': ' + error.message); }
   }
-  try { return await openversePhoto(query, destination, slug); }
+  try { return await openversePhoto('sunlit minimalist desk laptop workspace', destination, slug); }
   catch (error) { console.warn('Openverse photo fallback for ' + slug + ': ' + error.message); }
   return stockPhoto(root, slug, destination);
 }
@@ -341,7 +346,7 @@ function insightSvg(title, insights, category, credit) {
     '<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B1D" stop-opacity=".6"/><stop offset="1" stop-color="#031B13" stop-opacity=".86"/></linearGradient></defs>' +
     '<rect width="1200" height="900" fill="url(#shade)"/>' + badgeSvg(category, 76, 58) +
     '<text x="76" y="210" fill="#A7F3D0" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">THE TAKEAWAYS</text>' +
-    '<text x="76" y="255" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="38" font-weight="700">' + xml(wrapWords(title, 54, 1)[0] || title) + '</text>' +
+    wrapSvgText(title, 1048, 38, 3).lines.map((line, i) => '<text x="76" y="' + (255 + i * 43) + '" fill="#FFFFFF" font-family="DejaVu Serif,Georgia,serif" font-size="' + wrapSvgText(title, 1048, 38, 3).fontSize + '" font-weight="700">' + xml(line) + '</text>').join('') +
     cards + photoFooter(credit, 1124, 866) + '</svg>';
 }
 function workflowSvg(title, steps, category, credit) {
