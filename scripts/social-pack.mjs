@@ -57,41 +57,59 @@ export function fitPostWithUrl(text, url, maxLen) {
 }
 
 export async function toDevtoMarkdown(md, site) {
-  let body = md.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
-  const pngUrl = async (raw) => {
-    const absolute = new URL(raw, site).href;
-    const pathname = new URL(absolute).pathname;
-    if (absolute.origin !== siteOrigin || !pathname.startsWith('/images/') || !pathname.toLowerCase().endsWith('.svg')) return absolute;
-    return new URL(await ensurePngCopy(pathname), site).href;
+  const siteOrigin = new URL(site).origin;
+  const normalizeUrl = (raw) => {
+    const value = String(raw || '').trim();
+    const absolute = new URL(value, siteOrigin);
+    if (absolute.hostname === 'techfind360.pages.dev' && siteOrigin !== 'https://techfind360.pages.dev') {
+      absolute.host = new URL(siteOrigin).host;
+    }
+    return absolute;
   };
+  const pngUrl = async (raw) => {
+    const absolute = normalizeUrl(raw);
+    if (absolute.origin === siteOrigin && absolute.pathname.startsWith('/images/') && absolute.pathname.toLowerCase().endsWith('.svg')) {
+      absolute.pathname = await ensurePngCopy(absolute.pathname);
+    }
+    return absolute.href;
+  };
+
+  let body = String(md || '').replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
+  const figures = [...body.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/gi)];
+  for (const match of figures.reverse()) {
+    const img = match[1].match(/<img\b([^>]*)>/i);
+    const src = img?.[1].match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    const alt = img?.[1].match(/\balt=["']([^"']*)["']/i)?.[1] || '';
+    const caption = match[1].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1]
+      ?.replace(/<[^>]+>/g, '').trim() || '';
+    const image = src ? '![' + alt + '](' + await pngUrl(src) + ')' : '';
+    const converted = [image, caption ? '_' + caption + '_' : ''].filter(Boolean).join('\n\n');
+    body = body.slice(0, match.index) + converted + body.slice(match.index + match[0].length);
+  }
+
   const htmlImages = [...body.matchAll(/<img\b([^>]*)>/gi)];
   for (const match of htmlImages.reverse()) {
     const src = match[1].match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    if (!src) continue;
     const alt = match[1].match(/\balt=["']([^"']*)["']/i)?.[1] || '';
-    const url = await pngUrl(src);
-    body = body.slice(0, match.index) + '<img src="' + url + '" alt="' + alt.replace(/["<>]/g, '') + '">' + body.slice(match.index + match[0].length);
+    const converted = src ? '![' + alt + '](' + await pngUrl(src) + ')' : '';
+    body = body.slice(0, match.index) + converted + body.slice(match.index + match[0].length);
   }
-  body = body.replace(/<figure\b[^>]*>\s*<img\b([^>]*)>\s*<figcaption>([\s\S]*?)<\/figcaption>\s*<\/figure>/gi, (_, attrs, caption) => {
-    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
-    return src ? '![' + alt + '](' + src + ')\n\n_' + caption.replace(/<[^>]+>/g, '').trim() + '_' : caption;
-  });
-  body = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, '');
-  body = body.replace(/<img\b([^>]*)>/gi, (_, attrs) => {
-    const src = attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    const alt = attrs.match(/\balt=["']([^"']*)["']/i)?.[1] || '';
-    return src ? '![' + alt + '](' + src + ')' : '';
-  });
+
   const markdownImages = [...body.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
   for (const match of markdownImages.reverse()) {
-    const url = await pngUrl(match[2]);
-    body = body.slice(0, match.index) + '![' + match[1] + '](' + url + ')' + body.slice(match.index + match[0].length);
+    const raw = match[2].trim().split(/\s+["']/)[0];
+    body = body.slice(0, match.index) + '![' + match[1] + '](' + await pngUrl(raw) + ')' + body.slice(match.index + match[0].length);
   }
-  body = body.replace(/\]\((\/[^)]+)\)/g, (_, href) => '](' + new URL(href, site).href + ')');
+
+  body = body.replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, label) => {
+    const cleanLabel = label.replace(/<[^>]+>/g, '').trim();
+    return cleanLabel ? '[' + cleanLabel + '](' + normalizeUrl(href).href + ')' : normalizeUrl(href).href;
+  });
+  body = body.replace(/\]\((\/(?:guides|tools|images)\/[^)\s]+)(\s+"[^"]*")?\)/g,
+    (_, href, title = '') => '](' + normalizeUrl(href).href + title + ')');
+  body = body.replace(/https:\/\/techfind360\.pages\.dev/g, siteOrigin);
   return body.replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
 }
-
 function extractHeadings(markdown) {
   return [...markdown.matchAll(/^##\s+(.+)$/gm)].slice(0, 2).map((match) => match[1].trim());
 }
