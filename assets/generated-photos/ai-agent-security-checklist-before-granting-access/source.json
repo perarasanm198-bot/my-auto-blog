@@ -1,8 +1,8 @@
 {
-  "provider": "Openverse",
+  "provider": "Bundled stock photo",
   "license": "CC0 1.0",
-  "creator": "Negative Space",
-  "sourceUrl": "https://stocksnap.io/photo/macbook-laptop-UNB7V2H5L4",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit": "Photo by Negative Space · CC0 1.0 · Openverse"
+  "creator": "Clemenspool",
+  "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=132339799",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+  "credit": "Photo by Clemenspool · CC0 1.0 · Openverse · local stock copy"
 }

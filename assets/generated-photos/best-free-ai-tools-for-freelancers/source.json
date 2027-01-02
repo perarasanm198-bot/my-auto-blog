@@ -1,8 +1,8 @@
 {
-  "provider": "Openverse",
-  "license": "CC0 1.0",
-  "creator": "Top Down Tech",
-  "sourceUrl": "https://stocksnap.io/photo/top-workspace-MY9TVNEESX",
-  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "credit": "Photo by Top Down Tech · CC0 1.0 · Openverse"
+  "provider": "Bundled stock photo",
+  "license": "BY 2.0",
+  "creator": "Jorge Láscar from Australia",
+  "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=31949344",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "credit": "Photo by Jorge Láscar from Australia · BY 2.0 · Openverse · local stock copy"
 }

@@ -6,14 +6,14 @@ category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/best-relay-app-alternatives-2027/cover-poster.png"
 coverAlt: "Sunlit editorial poster for Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Jorge Láscar from Australia · BY 2.0 · Openverse."
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy."
 proofImage: "/images/generated/best-relay-app-alternatives-2027/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/best-relay-app-alternatives-2027/insight-poster.png"
 workflowImage: "/images/generated/best-relay-app-alternatives-2027/workflow-poster.png"
 pinterestImage: "/images/generated/best-relay-app-alternatives-2027/pinterest-poster.png"
-photoCredit: "Photo by Jorge Láscar from Australia · BY 2.0 · Openverse"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=31949344"
+photoCredit: "Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy"
+photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=114935704"
 photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
@@ -27,7 +27,7 @@ If you are searching for the **best Relay.app alternatives 2027**, you likely ne
 
 ***
 
-<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/insight-poster.png" alt="Three key takeaways from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/insight-poster.png" alt="Three key takeaways from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Why Look for Relay.app Alternatives?
 
@@ -134,7 +134,7 @@ When moving away from Relay.app, you must weigh convenience against capability:
 
 ---
 
-<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/workflow-poster.png" alt="Four real steps from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-relay-app-alternatives-2027/workflow-poster.png" alt="Four real steps from Best Relay.app Alternatives in 2027: Gumloop vs n8n vs Lindy" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently Asked Questions
 

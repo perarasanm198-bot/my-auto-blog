@@ -6,14 +6,14 @@ category: "Comparisons"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/n8n-vs-make-vs-zapier-ai-automation/cover-poster.png"
 coverAlt: "Sunlit editorial poster for n8n vs Make vs Zapier: Which Automation Tool Fits a Small Business?"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse."
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Michael Hicks from Saint Paul, MN, USA · BY 2.0 · Openverse · local stock copy."
 proofImage: "/images/generated/n8n-vs-make-vs-zapier-ai-automation/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/n8n-vs-make-vs-zapier-ai-automation/insight-poster.png"
 workflowImage: "/images/generated/n8n-vs-make-vs-zapier-ai-automation/workflow-poster.png"
 pinterestImage: "/images/generated/n8n-vs-make-vs-zapier-ai-automation/pinterest-poster.png"
-photoCredit: "Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse"
-photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=114935704"
+photoCredit: "Photo by Michael Hicks from Saint Paul, MN, USA · BY 2.0 · Openverse · local stock copy"
+photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=32789996"
 photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
@@ -29,7 +29,7 @@ This guide evaluates **n8n vs Make vs Zapier for small business** use cases, bre
 - **Make:** Best for teams that want visual, multi-step logic and can spend time learning its canvas. Avoid it if you require self-hosting or strict control over data location.
 - **n8n:** Best for technical teams that value flexibility and self-hosting options. Avoid it if nobody can maintain the server, credentials and integrations.
 
-<figure class="editorial-figure"><img src="/images/generated/n8n-vs-make-vs-zapier-ai-automation/insight-poster.png" alt="Three key takeaways from n8n vs Make vs Zapier: Which Automation Tool Fits a Small Business?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/n8n-vs-make-vs-zapier-ai-automation/insight-poster.png" alt="Three key takeaways from n8n vs Make vs Zapier: Which Automation Tool Fits a Small Business?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=32789996" rel="nofollow noopener noreferrer">Photo by Michael Hicks from Saint Paul, MN, USA · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Understanding the contenders
 
@@ -104,7 +104,7 @@ n8n is a strong candidate when your team can manage technical operations and nee
 
 Pipedream may suit developers who want code alongside integrations. Workato is positioned for more complex business automation and may be more than a small team needs. Native features inside a CRM, form tool or project-management app can be enough for simple tasks. Compare alternatives only after writing down the requirements; a fourth platform is not automatically an improvement.
 
-<figure class="editorial-figure"><img src="/images/generated/n8n-vs-make-vs-zapier-ai-automation/workflow-poster.png" alt="Four real steps from n8n vs Make vs Zapier: Which Automation Tool Fits a Small Business?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=114935704" rel="nofollow noopener noreferrer">Photo by Martin Cooper from Ipswich, UK · BY 2.0 · Openverse</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/n8n-vs-make-vs-zapier-ai-automation/workflow-poster.png" alt="Four real steps from n8n vs Make vs Zapier: Which Automation Tool Fits a Small Business?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=32789996" rel="nofollow noopener noreferrer">Photo by Michael Hicks from Saint Paul, MN, USA · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently asked questions
 

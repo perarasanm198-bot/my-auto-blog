@@ -6,15 +6,15 @@ category: "AI Tools"
 author: "TechFind360 Editorial"
 coverImage: "/images/generated/best-free-ai-tools-for-freelancers/cover-poster.png"
 coverAlt: "Sunlit editorial poster for The Best Free AI Tools for Freelancers: What Is Actually Useful?"
-coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Top Down Tech · CC0 1.0 · Openverse."
+coverCaption: "A topic-matched editorial photo and practical takeaway. Photo by Jorge Láscar from Australia · BY 2.0 · Openverse · local stock copy."
 proofImage: "/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png"
 visualCount: 4
 insightImage: "/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png"
 workflowImage: "/images/generated/best-free-ai-tools-for-freelancers/workflow-poster.png"
 pinterestImage: "/images/generated/best-free-ai-tools-for-freelancers/pinterest-poster.png"
-photoCredit: "Photo by Top Down Tech · CC0 1.0 · Openverse"
-photoCreditUrl: "https://stocksnap.io/photo/top-workspace-MY9TVNEESX"
-photoLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+photoCredit: "Photo by Jorge Láscar from Australia · BY 2.0 · Openverse · local stock copy"
+photoCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=31949344"
+photoLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Freelancers do not need a dozen AI subscriptions to work faster. A small set of tools can help with first drafts, research, visual assets and repetitive admin—but only when the free plan fits the job and the output is checked before it reaches a client.
@@ -33,7 +33,7 @@ The most useful way to choose is by task, not by hype. Start with the bottleneck
 
 Free-plan features change frequently. Treat the table as a shortlist of categories to evaluate, not a promise that a particular feature is currently unlimited or free.
 
-<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png" alt="Three key takeaways from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://stocksnap.io/photo/top-workspace-MY9TVNEESX" rel="nofollow noopener noreferrer">Photo by Top Down Tech · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/insight-poster.png" alt="Three key takeaways from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>Three takeaways from the guide. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## 1. Writing and brainstorming assistants
 
@@ -114,7 +114,7 @@ Never paste passwords, API keys, private customer records or confidential client
 
 AI-generated output also needs human review. Check originality, factual accuracy, calculations, image rights and whether the final result follows the client's instructions. You remain responsible for the work you deliver.
 
-<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/workflow-poster.png" alt="Four real steps from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://stocksnap.io/photo/top-workspace-MY9TVNEESX" rel="nofollow noopener noreferrer">Photo by Top Down Tech · CC0 1.0 · Openverse</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
+<figure class="editorial-figure"><img src="/images/generated/best-free-ai-tools-for-freelancers/workflow-poster.png" alt="Four real steps from The Best Free AI Tools for Freelancers: What Is Actually Useful?" width="1200" height="900" loading="lazy" /><figcaption>A four-step workflow drawn from the article. Photo credit: <a href="https://commons.wikimedia.org/w/index.php?curid=31949344" rel="nofollow noopener noreferrer">Photo by Jorge Láscar from Australia · BY 2.0 · Openverse · local stock copy</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="nofollow noopener noreferrer">photo licence</a>.</figcaption></figure>
 
 ## Frequently asked questions
 
