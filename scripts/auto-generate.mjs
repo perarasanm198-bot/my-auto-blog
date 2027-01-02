@@ -79,6 +79,16 @@ async function collectOfficialRssHints() {
   return output;
 }
 
+// Reconcile stale queue entries against files already present before selecting work.
+let queueReconciled = false;
+for (const item of queue) {
+  if (item.status === 'queued' && existing.has(String(item.slug).toLowerCase())) {
+    item.status = 'published';
+    item.publishedAt = item.publishedAt || new Date().toISOString();
+    queueReconciled = true;
+  }
+}
+if (queueReconciled) await fs.writeFile(queuePath, JSON.stringify(queue, null, 2) + '\\n', 'utf8');
 let topic = queue.find(item => item.status === 'queued' && !existing.has(String(item.slug).toLowerCase()));
 if (!topic) {
   console.log('No queued topic remains; discovering a fresh AI topic with Google Search grounding.');
@@ -103,9 +113,14 @@ if (!topic) {
   if (!topic) throw new Error('Trend discovery could not produce a unique valid topic after 3 attempts.');
 }
 
-const affiliateCatalog = (Array.isArray(config.affiliateCatalog) ? config.affiliateCatalog : [])
-  .filter(item => typeof item.url === 'string' && /^https:\/\//i.test(item.url) && !/AFFILIATE_URL|example\.com|placeholder/i.test(item.url))
-  .map(item => ({ name: item.name || item.title || 'Approved tool', url: item.url, description: item.description || '' }));
+const affiliateRegistryPath = path.join(root, 'src/data/affiliates.json');
+let affiliateRegistry = [];
+try { affiliateRegistry = JSON.parse(await fs.readFile(affiliateRegistryPath, 'utf8')).programs || []; }
+catch (error) { console.warn('Affiliate registry unavailable; affiliate links remain disabled:', error.message); }
+const affiliateCatalog = affiliateRegistry
+  .filter(item => item.enabled === true && typeof item.url === 'string' &&
+    /^https:\/\//i.test(item.url) && !/AFFILIATE_URL|example\.com|placeholder/i.test(item.url))
+  .map(item => ({ name: item.name || item.provider || 'Approved tool', url: item.url, description: item.description || '' }));
 const existingGuides = await Promise.all(files.map(async file => {
   const slug = file.replace(/\.md$/i, '');
   const source = await fs.readFile(path.join(guidesDir, file), 'utf8');
