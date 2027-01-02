@@ -179,7 +179,9 @@ async function pexelsPhoto(query, destination, slug = '') {
   const data = await jsonRequest('https://api.pexels.com/v1/search?query=' + encodeURIComponent(query) + '&orientation=landscape&per_page=12', {
     headers: { Authorization: key, 'User-Agent': 'TechFind360 Editorial Visual Bot/1.0' }
   });
-  const photos = (data.photos || []).filter((item) => item.src?.landscape || item.src?.large);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 11);\n  const photo = photos.length ? photos[hash % photos.length] : null;
+  const photos = (data.photos || []).filter((item) => item.src?.landscape || item.src?.large);
+  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 11);
+  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Pexels returned no landscape photographs.');
   await downloadImage(photo.src.landscape || photo.src.large, destination);
   const creator = photo.photographer || 'Pexels photographer';
@@ -189,7 +191,9 @@ async function pixabayPhoto(query, destination, slug = '') {
   const key = process.env.PIXABAY_API_KEY;
   if (!key) throw new Error('PIXABAY_API_KEY not configured');
   const data = await jsonRequest('https://pixabay.com/api/?key=' + encodeURIComponent(key) + '&q=' + encodeURIComponent(query) + '&image_type=photo&orientation=horizontal&safesearch=true&per_page=30&min_width=1200', {});
-  const photos = (data.hits || []).filter((item) => item.largeImageURL && item.imageWidth >= 1200);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 23);\n  const photo = photos.length ? photos[hash % photos.length] : null;
+  const photos = (data.hits || []).filter((item) => item.largeImageURL && item.imageWidth >= 1200);
+  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 23);
+  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Pixabay returned no high-resolution landscape photographs.');
   await downloadImage(photo.largeImageURL, destination);
   const creator = photo.user || 'Pixabay contributor';
@@ -201,7 +205,9 @@ async function unsplashPhoto(query, destination, slug = '') {
   const data = await jsonRequest('https://api.unsplash.com/search/photos?query=' + encodeURIComponent(query) + '&orientation=landscape&per_page=12&content_filter=high', {
     headers: { Authorization: 'Client-ID ' + key, 'Accept-Version': 'v1' }
   });
-  const photos = (data.results || []).filter((item) => item.urls?.regular);\n  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 37);\n  const photo = photos.length ? photos[hash % photos.length] : null;
+  const photos = (data.results || []).filter((item) => item.urls?.regular);
+  const hash = [...String(slug)].reduce((value, char) => ((value * 31) + char.charCodeAt(0)) >>> 0, 37);
+  const photo = photos.length ? photos[hash % photos.length] : null;
   if (!photo) throw new Error('Unsplash returned no landscape photographs.');
   if (photo.links?.download_location) {
     try { await jsonRequest(photo.links.download_location, { headers: { Authorization: 'Client-ID ' + key, 'Accept-Version': 'v1' } }); }
