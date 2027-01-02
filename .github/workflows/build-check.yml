@@ -15,6 +15,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Check automation script syntax
+        run: |
+          node --check scripts/auto-generate.mjs
+          node --check scripts/self-learn.mjs
+          node --check scripts/indexnow.mjs
       - name: Build static site
         run: npm run build
       - name: Verify production assets
