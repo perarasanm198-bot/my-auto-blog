@@ -5,6 +5,9 @@ import { generateSocialPack } from './social-pack.mjs';
 const apiKey = process.env.DEVTO_API_KEY;
 const site = (process.env.SITE_URL || 'https://techfind360.pages.dev').replace(/\/+$/, '');
 const force = process.argv.includes('--force');
+const slugIndex = process.argv.indexOf('--slug');
+const requestedSlug = slugIndex >= 0 ? process.argv[slugIndex + 1] || '' : '';
+if (requestedSlug && !/^[a-z0-9-]{2,72}$/.test(requestedSlug)) throw new Error('Invalid --slug value.');
 const guidesDir = path.join(process.cwd(), 'src/content/guides');
 const exportDir = path.join(process.cwd(), 'social-export');
 const logPath = path.join(process.cwd(), 'src/data/distribution-log.json');
@@ -52,7 +55,8 @@ let log = { articles: {} };
 try { log = JSON.parse(await fs.readFile(logPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 log.articles ||= {};
 
-const guides = (await fs.readdir(guidesDir)).filter((file) => file.endsWith('.md')).sort();
+const guides = (await fs.readdir(guidesDir)).filter((file) => file.endsWith('.md') && (!requestedSlug || file === requestedSlug + '.md')).sort();
+if (requestedSlug && !guides.length) throw new Error('Requested guide not found: ' + requestedSlug);
 let published = [];
 for (let page = 1; page <= 20; page++) {
   const batch = await request('https://dev.to/api/articles/me/published?per_page=100&page=' + page, { headers: {} });
@@ -95,12 +99,6 @@ for (const file of guides) {
     continue;
   }
   const existing = matches[0];
-  if (!existing) {
-    state.devto = { status: 'skipped', reason: 'no_existing_published_article_found_no_duplicate_created', at: new Date().toISOString() };
-    log.articles[slug] = state;
-    console.log('Skipping ' + slug + ': no existing published Dev.to article found; not creating a duplicate.');
-    continue;
-  }
   const payload = {
     article: {
       title: item.title,
@@ -112,6 +110,17 @@ for (const file of guides) {
       description: item.summary
     }
   };
+  if (!existing) {
+    const created = await request('https://dev.to/api/articles', {
+      method: 'POST', body: JSON.stringify(payload)
+    });
+    if (!created.url || created.canonical_url !== url) throw new Error('Dev.to create response did not preserve the canonical article URL for ' + slug);
+    state.devto = { status: 'published', id: created.id, url: created.url, at: new Date().toISOString(), synced: true, created: true };
+    log.articles[slug] = state;
+    published.push({ id: created.id, canonical_url: url });
+    console.log('Published new Dev.to canonical article: ' + created.url);
+    continue;
+  }
   const updated = await request('https://dev.to/api/articles/' + existing.id, {
     method: 'PUT', body: JSON.stringify(payload)
   });
