@@ -45,7 +45,6 @@ Do not connect an agent to an entire mailbox, cloud drive or production database
 
 For a safer first configuration, use the [TechFind360 MCP Server Config JSON Builder](/tools/#mcp-builder) to create a starter JSON scoped to a dedicated project folder. Treat the output as a starting point only: inspect each server's actual tools and permissions before approving access.
 
-
 Treat these as different levels:
 
 | Permission level | Example | Sensible default |
