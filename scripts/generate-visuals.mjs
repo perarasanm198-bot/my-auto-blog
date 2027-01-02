@@ -292,7 +292,7 @@ async function stockPhoto(root, slug, destination) {
   return { provider: 'Bundled sunlit fallback scene', license: 'Original TechFind360 artwork', creator: 'TechFind360', sourceUrl: '', licenseUrl: '', credit: 'Original TechFind360 sunlit fallback artwork' };
 }
 async function choosePhoto(root, slug, title, description, destination) {
-  const query = photoKeywords(title, description, slug);
+  const query = 'sunlit minimalist desk laptop workspace';
   const prompt = [
     'Create a premium realistic editorial photograph for a technology publication about: ' + title + '.',
     'Show a warm sunlit minimalist desk workspace with a laptop, clean modern desk, morning window light and natural wood.',
