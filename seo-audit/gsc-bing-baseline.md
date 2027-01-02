@@ -62,3 +62,35 @@
 **Bing:** `Bing-Search-Performance-28d.csv` (if available), `Bing-Sitemap-Status.png`, `Bing-IndexNow-Status.png`, and the 16 URL Inspection results.
 
 Do not send account passwords, API keys or other credentials. Screenshots/exports should show property and date range but can hide unrelated account identifiers.
+
+
+## Live account observations — 2 January 2027
+
+Observed directly in the verified Google Search Console URL-prefix property `https://techfind360.pages.dev/` on 2 January 2027:
+
+- **Ownership:** verified owner; property selected and accessible.
+- **Sitemap index:** submitted 2 January 2027; status **Couldn't fetch**; last-read date blank; discovered pages 0; discovered videos 0. The separately submitted `sitemap-0.xml` also showed **Couldn't fetch**, blank last-read date and 0 discovered pages/videos.
+- **Public endpoint cross-check:** at the time of this update, the sitemap index endpoint returned a sitemap index pointing to `sitemap-0.xml`; the child sitemap endpoint returned a sitemap containing exactly 16 URLs. This public fetch does not override the Search Console status; investigate Google's fetch failure and recheck after the property has processed.
+- **Indexing → Pages:** Search Console displayed “Processing data, please check again in a day or so.” Indexed and not-indexed totals were not available. Therefore the indexed baseline is **unavailable / 16**, not a guessed count.
+- **Performance → Search results:** the longest available range was Last 16 months (2025-08-02 through 2027-01-02). Search Console displayed “Processing data, please check again in a day or so”; clicks and impressions were unavailable, and the Queries table showed “No data.” No clicks or impressions have been inferred.
+- **Eight guide URL inspections:** all eight returned “URL is not on Google” / “URL is unknown to Google”; no referring sitemap or referring page was detected in the inspection details.
+- **Request indexing:** attempts for `/guides/ai-agent-security-checklist-before-granting-access/`, `/guides/n8n-vs-make-vs-zapier-ai-automation/` and `/guides/what-are-mcp-servers-guide-free-setups/` returned **Quota Exceeded**. Requests were not submitted. The remaining five guide URLs were inspected but not successfully submitted for indexing.
+
+### Live GSC baseline summary
+
+| Metric | Observed value |
+|---|---|
+| Property ownership | Verified owner |
+| Sitemap index status | Couldn't fetch |
+| Sitemap discovered URLs | 0 (GSC report) |
+| Public child sitemap URLs | 16 |
+| Indexed pages | Not yet reported; Pages report processing |
+| Clicks | Not yet reported; Performance report processing |
+| Impressions | Not yet reported; Performance report processing |
+| Guide URLs inspected | 8 |
+| Guide URLs reported indexed | 0 of 8 |
+| Successful indexing requests | 0; quota exceeded on attempted requests |
+| Bing sitemap / indexing / performance | Not yet inspected in this live session |
+| Pinterest RSS auto-publish | Not yet connected or verified |
+
+**Next action:** investigate why Google reports “Couldn't fetch” despite the public sitemap endpoints responding, then revisit GSC after its processing delay. Do not repeatedly spend URL-inspection requests while the property-level quota is exhausted. Bing and Pinterest remain owner-login-dependent and are not marked complete.
