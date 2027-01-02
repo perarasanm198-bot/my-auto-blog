@@ -21,13 +21,13 @@ jobs:
       - name: Build site for local asset validation
         run: npm run build
         env:
-          SITE_URL: \${{ vars.SITE_URL }}
-          PUBLIC_GOOGLE_SITE_VERIFICATION: \${{ vars.GOOGLE_SITE_VERIFICATION }}
-          GSC_VERIFICATION: \${{ vars.GSC_VERIFICATION }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
       - name: Fail only on broken internal links and local assets
         run: npm run check:links:local
         env:
-          SITE_URL: \${{ vars.SITE_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
       - name: Check external citations and report without blocking deployments
         uses: lycheeverse/lychee-action@v2
         with:
