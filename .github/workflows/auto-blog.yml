@@ -22,10 +22,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-      - run: npm run build
+      - name: Build site
+        run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-      - name: Commit generated content
+      - name: Commit generated content and notify IndexNow
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -33,4 +36,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "content: publish scheduled AI guide"
             git push
+            NEW_GUIDE=$(git diff-tree --no-commit-id --name-only -r HEAD -- 'src/content/guides/*.md' | head -n 1)
+            if [ -n "$NEW_GUIDE" ]; then
+              node scripts/indexnow.mjs "$NEW_GUIDE" || echo "::warning::IndexNow notification failed; the site deployment can still succeed."
+            fi
           fi
