@@ -645,7 +645,7 @@ export async function generateArticleVisuals({ root = process.cwd(), slug, title
   } catch {}
   if(!sourceInfo) {
     sourceInfo=await choosePhoto(root,slug,guideTitle,description,photoPath).catch(error=>{console.warn('Photo tier skipped for '+slug+': '+error.message);return null;});
-    if(sourceInfo) await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\\n');
+    if(sourceInfo) await fs.writeFile(path.join(sourceDir,'source.json'),JSON.stringify(sourceInfo,null,2)+'\n');
   }
   if(!sourceInfo) sourceInfo={provider:'Satori editorial poster',license:'Original artwork',creator:'TechFind360',sourceUrl:'',licenseUrl:'',credit:''};
   const photoInfo=sourceInfo.provider!=='Satori editorial poster'?sourceInfo:null;
